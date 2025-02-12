@@ -1,0 +1,49 @@
+// _variables.scss
+
+
+// Colores base (del logo)
+$primary-blue: #1e90ff; // Azul principal
+$secondary-gray: #6c757d; // Gris medio
+$light-gray: #f5f5f5; // Gris claro
+$dark-gray: #343a40; // Gris oscuro
+
+// Variaciones del azul
+$blue-light: #66b2ff; // Azul claro
+$blue-dark: #0056b3; // Azul intenso
+
+// Colores complementarios
+$accent-orange: #ff6f00; // Naranja vibrante para destacar
+$success-green: #28a745; // Verde agradable para estados de éxito
+$warning-yellow: #ffc107; // Amarillo para advertencias
+$error-red: #dc3545; // Rojo para errores
+
+// Fondo y texto
+$background-color: #f4f4f9; // Fondo general claro
+$text-color: #333333; // Texto principal
+$text-secondary-color: #6c757d; // Texto secundario
+
+// Colores de elementos específicos
+$button-bg: $primary-blue; // Fondo para botones principales
+$button-hover: $blue-dark; // Fondo para hover en botones
+$card-bg: #ffffff; // Fondo para tarjetas
+$border-color: #e9ecef; // Color de bordes suaves
+
+// Transparencias
+$overlay-color: rgba(0, 0, 0, 0.5); // Fondo para overlays
+$shadow-color: rgba(0, 0, 0, 0.1); // Sombra de elementos
+
+
+$background-color: white;
+$text-color: #333;
+$primary-color: #007bff;
+$sidebar-bg: #2c3e50;
+$footer-bg: $secondary-gray;
+$footer-text-color: white;
+
+// Breakpoints
+$breakpoints: (
+  'sm': 576px,
+  'md': 768px,
+  'lg': 992px,
+  'xl': 1200px
+);

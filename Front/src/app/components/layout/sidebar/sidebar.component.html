@@ -1,0 +1,29 @@
+
+<aside class="sidebar" [ngClass]="{'hidden': isLoginPage}">
+  <h2>Tecnophone</h2>
+  <ul class="menu-list">
+    <li>
+      <a routerLink="/dashboard">
+        <i class="fa fa-home"></i> Menu
+      </a>
+    </li>
+    <li>
+      <a routerLink="/cliente">
+        <i class="fa fa-users"></i> Clientes
+      </a>
+    </li>
+    <li>
+      <a href="#">
+        <i class="fa fa-tools"></i> Reparaciones
+      </a>
+    </li>
+  </ul>
+  <div class="logout-section">
+    <a (click)="logOut()">
+      <i class="fa fa-sign-out-alt"></i> Cerrar Sesión
+    </a>
+  </div>
+</aside>
+
+
+

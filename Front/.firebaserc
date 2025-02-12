@@ -1,0 +1,14 @@
+{
+  "targets": {
+    "tecnophone-d871f": {
+      "hosting": {
+        "Front": [
+          "tecnophone-d871f"
+        ]
+      }
+    }
+  },
+  "projects": {
+    "default": "tecnophone-d871f"
+  }
+}

@@ -1,0 +1,98 @@
+.sidebar {
+  display: block; // Visible por defecto
+
+  &.hidden {
+    display: none; // Oculta el sidebar si tiene la clase "hidden"
+  }
+
+  width: 250px;
+  height: calc(100vh - 64px); /* Altura total menos el footer */
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.sidebar h2 {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #ecf0f1;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-list li {
+  margin-bottom: 1rem;
+}
+
+.menu-list a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ecf0f1;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.menu-list a i {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.menu-list a:hover {
+  background-color: #34495e;
+  color: #1abc9c;
+  cursor: pointer;
+}
+
+.logout-section {
+  margin-top: auto; /* Empuja al final del sidebar */
+}
+
+.logout-section a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #e74c3c;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.logout-section a i {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.logout-section a:hover {
+  background-color: #c0392b;
+  color: #ecf0f1;
+  cursor: pointer;
+}
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 200px; /* Ancho reducido */
+      transform: translateX(-100%); /* Inicialmente oculto fuera de pantalla */
+    }
+  
+    .sidebar.open {
+      transform: translateX(0); /* Visible cuando se activa */
+    }
+  }
+  

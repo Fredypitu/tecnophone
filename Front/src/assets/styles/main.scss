@@ -1,0 +1,12 @@
+// main.scss
+@import 'base/reset';
+@import 'base/variables';
+@import 'base/mixins';
+@import 'globals';
+@import 'layout/sidebar';
+@import 'layout/footer';
+@import 'layout/main';
+@import 'layout/login';
+@import 'layout/dashboard';
+@import 'layout/cards';
+@import 'components/table';

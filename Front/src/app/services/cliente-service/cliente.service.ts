@@ -1,0 +1,43 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { catchError, Observable, throwError } from 'rxjs';
+import { Cliente } from '../../models/cliente';
+import { environment } from 'src/environments/environment';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ClienteService {
+  private baseUrl: string;
+  private myApiUrl: string;
+  
+  constructor(private http: HttpClient) {
+    this.baseUrl = environment.endpoint;
+    this.myApiUrl = '/api/Clientes';
+  }
+
+  // Obtener todos los clientes
+  getClientes(): Observable<Cliente[]> {
+    return this.http.get<Cliente[]>(this.baseUrl+this.myApiUrl);
+  }
+
+  // Obtener un cliente por ID
+  getClienteById(clientId: string): Observable<Cliente> {
+    return this.http.get<Cliente>(`${this.baseUrl+this.myApiUrl}/${clientId}`);
+  }
+
+  // Crear un nuevo cliente
+  addCliente(cliente: Cliente): Observable<Cliente> {
+    return this.http.post<Cliente>(this.baseUrl + this.myApiUrl, cliente)
+  }
+
+  // Actualizar un cliente existente
+  updateCliente(clientId: string, cliente: Cliente): Observable<Cliente> {
+    return this.http.put<Cliente>(`${this.baseUrl+this.myApiUrl}/${clientId}`, cliente);
+  }
+
+  // Eliminar un cliente
+  deleteCliente(clientId: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl+this.myApiUrl}/${clientId}`);
+  }
+}

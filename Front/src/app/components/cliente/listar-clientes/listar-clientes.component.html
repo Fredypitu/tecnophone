@@ -1,0 +1,29 @@
+<div class="container">
+    <h1>Datos del cliente</h1>
+<div class="listar-container">
+    <table>
+    <thead>
+        <tr>
+        <th>Id</th>
+        <th>DNI</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let cliente of clientes">
+        <td>{{ cliente.clienteId }}</td>
+        <td>{{ cliente.dni }}</td>
+        <td>{{ cliente.nombre }}</td>
+        <td>{{ cliente.apellido }}</td>
+        <td>{{ cliente.email }}</td>
+        <td>{{ cliente.telefono }}</td>
+        <td>{{ cliente.direccion }}</td>
+        </tr>
+    </tbody>
+    </table>
+</div>
+</div>

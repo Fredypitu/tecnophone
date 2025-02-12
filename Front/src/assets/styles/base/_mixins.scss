@@ -1,0 +1,17 @@
+// _mixins.scss
+@mixin media-query($type, $size) {
+    @if map-has-key($breakpoints, $size) {
+      $breakpoint: map-get($breakpoints, $size);
+  
+      @if $type == 'max-width' {
+        @media (max-width: $breakpoint) {
+          @content;
+        }
+      } @else if $type == 'min-width' {
+        @media (min-width: $breakpoint) {
+          @content;
+        }
+      }
+    }
+  }
+  

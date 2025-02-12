@@ -1,0 +1,23 @@
+// _globals.scss
+@import 'base/variables';
+@import 'base/reset';
+@import 'base/mixins';
+@import 'ngx-toastr/toastr';
+
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color:  $light-gray; // Define este color en _variables.scss
+  color: $text-color; // Define este color también
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
