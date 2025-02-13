@@ -18,7 +18,6 @@ public class ClientesController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize]
     public async Task<ActionResult<IEnumerable<ClienteDto>>> GetClientes()
     {
         var clientes = await _clienteService.GetAllClientesAsync();
