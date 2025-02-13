@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login.component';
-import { DashboardComponent } from './components/layout/dashboard/dashboard.component';
-import { authGuard } from './services/auth/auth.guard';
 import { LayoutComponent } from './components/layout/layout.component';
 
 const routes: Routes = [
