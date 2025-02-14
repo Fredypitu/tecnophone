@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using AutoMapper;
+using back.Core.Entities;
 using Back.Core.DTOs;
 using Back.Core.Entities;
 using Back.Core.Exceptions;
@@ -15,7 +12,6 @@ public class ClienteService : IClienteService
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-
     public ClienteService(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
@@ -85,6 +81,12 @@ public class ClienteService : IClienteService
 
         _unitOfWork.ClienteRepository.Delete(cliente);
         await _unitOfWork.CompleteAsync();
+    }
+
+
+    public async Task<PagedResponse<Cliente>> GetClientesPaginados(PaginationRequest request)
+    {
+        return await _unitOfWork.ClienteRepository.GetClientesPaginados(request);
     }
 
     public Task<ClienteDto> GetByDniAsync(string dni)

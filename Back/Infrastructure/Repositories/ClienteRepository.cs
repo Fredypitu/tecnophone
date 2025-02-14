@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using back.Core.Entities;
 using Back.Core.Entities;
 using Back.Core.Interfaces.SpecificEntityRepositoryInterfaces;
 using Back.Infrastructure.Data;
@@ -23,4 +24,16 @@ public class ClienteRepository : BaseRepository<Cliente>, IClienteRepository
         return cliente;
     }
 
+    public async Task<PagedResponse<Cliente>> GetClientesPaginados(PaginationRequest request)
+    {
+        var query = _context.Clientes.AsQueryable();
+
+        var totalRecords = await query.CountAsync();
+        var clientes = await query
+            .Skip((request.PageNumber - 1) * request.PageSize)
+            .Take(request.PageSize)
+            .ToListAsync();
+
+        return new PagedResponse<Cliente>(clientes, request.PageNumber, request.PageSize, totalRecords);
+    }
 }

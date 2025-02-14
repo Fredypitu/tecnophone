@@ -1,7 +1,7 @@
+using back.Core.Entities;
 using Back.Core.DTOs;
 using Back.Core.Exceptions;
 using Back.Core.Services.Interfaces;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Back.Controllers;
@@ -22,6 +22,13 @@ public class ClientesController : ControllerBase
     {
         var clientes = await _clienteService.GetAllClientesAsync();
         return Ok(clientes);
+    }
+
+    [HttpGet("paginados")]
+    public async Task<IActionResult> GetClientesPaginados([FromQuery] PaginationRequest request)
+    {
+        var result = await _clienteService.GetClientesPaginados(request);
+        return Ok(result);
     }
 
     [HttpGet("{id}")]
