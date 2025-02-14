@@ -13,7 +13,11 @@ export class ListarClientesComponent implements OnInit {
   clientes: Cliente[] = [];
   filteredClientes: Cliente[] = [];
   searchForm: FormGroup;
-
+  pageNumber = 1;
+  pageSize = 10;
+  totalRecords = 0;
+  totalPages = 0;
+  
   constructor(private clienteService: ClienteService, private fb: FormBuilder) {
     this.searchForm = this.fb.group({
       searchTerm: ['']
@@ -35,7 +39,7 @@ export class ListarClientesComponent implements OnInit {
   }
 
   // Obtener todos los clientes
-  obtenerClientes(): void {
+/*   obtenerClientes(): void {
     this.clienteService.getClientes().subscribe({
       next: (data) => {
         this.clientes = data;
@@ -43,13 +47,32 @@ export class ListarClientesComponent implements OnInit {
       },
       error: (err) => console.error('Error al obtener clientes', err),
     });
-  }
+  } */
 
-  // Filtrar clientes por DNI
-  filtrarClientes(term: string): void {
-    this.filteredClientes = this.clientes.filter(cliente =>
-      cliente.dni.toLowerCase().includes(term.toLowerCase())
-    );
+    obtenerClientes(): void {
+      this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize).subscribe(
+        (response: any) => {
+          this.clientes = response.data;
+          this.filteredClientes = response.data;
+          this.totalRecords = response.totalRecords;
+          this.totalPages = response.totalPages;
+        },
+        (error) => {
+          console.error('Error al cargar clientes', error);
+        }
+      );
+    }
+
+    cambiarPagina(page: number): void {
+      this.pageNumber = page;
+      this.obtenerClientes();
+    }
+
+    // Filtrar clientes por DNI
+    filtrarClientes(term: string): void {
+      this.filteredClientes = this.clientes.filter(cliente =>
+        cliente.dni.toLowerCase().includes(term.toLowerCase())
+      );
   }
 
   // Editar cliente

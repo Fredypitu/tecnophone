@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
 import { Cliente } from '../../models/cliente';
 import { environment } from 'src/environments/environment';
@@ -39,5 +39,13 @@ export class ClienteService {
   // Eliminar un cliente
   deleteCliente(clientId: string): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl+this.myApiUrl}/${clientId}`);
+  }
+
+  getClientesPaginados(pageNumber: number, pageSize: number): Observable<any> {
+    const params = new HttpParams()
+      .set('pageNumber', pageNumber.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.http.get(`${this.baseUrl+this.myApiUrl}/paginados`, { params });
   }
 }
