@@ -1,5 +1,5 @@
 export class Cliente {
-    clienteId?:string;
+    clienteId:number;
     dni:string;
     nombre:string;
     apellido:string;
@@ -7,7 +7,7 @@ export class Cliente {
     direccion:string;
     email:string;
 
-    constructor(clienteId:string, dni: string, nombre: string, apellido: string, telefono: string, direccion: string,  email: string
+    constructor(clienteId:number, dni: string, nombre: string, apellido: string, telefono: string, direccion: string,  email: string
       ) {
         this.clienteId = clienteId;
         this.dni = dni;

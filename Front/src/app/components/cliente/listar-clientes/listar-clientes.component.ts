@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
 import { Cliente } from 'src/app/models/cliente';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-listar-clientes',
@@ -18,7 +19,7 @@ export class ListarClientesComponent implements OnInit {
   totalRecords = 0;
   totalPages = 0;
   
-  constructor(private clienteService: ClienteService, private fb: FormBuilder) {
+  constructor(private clienteService: ClienteService, private fb: FormBuilder, private router: Router) {
     this.searchForm = this.fb.group({
       searchTerm: ['']
     });
@@ -50,17 +51,20 @@ export class ListarClientesComponent implements OnInit {
   } */
 
     obtenerClientes(): void {
-      this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize).subscribe(
-        (response: any) => {
+      this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize).subscribe({
+        next: (response: any) => {
           this.clientes = response.data;
           this.filteredClientes = response.data;
           this.totalRecords = response.totalRecords;
           this.totalPages = response.totalPages;
         },
-        (error) => {
+        error: (error) => {
           console.error('Error al cargar clientes', error);
+        },
+        complete: () => {
+          console.log('Carga de clientes completada');
         }
-      );
+      });
     }
 
     cambiarPagina(page: number): void {
@@ -83,13 +87,26 @@ export class ListarClientesComponent implements OnInit {
 
   // Eliminar cliente
   eliminarCliente(cliente: Cliente): void {
-    // Lógica para eliminar cliente
-    console.log('Eliminar cliente:', cliente);
+    if (confirm('¿Estás seguro de que deseas eliminar este cliente?')) {
+      this.clienteService.deleteCliente(cliente.clienteId).subscribe({
+        next: () => {
+          // Eliminar el cliente de la lista local
+          this.clientes = this.clientes.filter(c => c.clienteId !== cliente.clienteId);
+          console.log('Cliente eliminado:', cliente);
+        },
+        error: (error) => {
+          console.error('Error al eliminar cliente:', error);
+        },
+        complete: () => {
+          console.log('Operación de eliminación completada');
+          this.obtenerClientes();
+        }
+      });
+    }
   }
 
   // Volver
   volver(): void {
-    // Lógica para volver
-    console.log('Volver');
+    this.router.navigate(['/cliente']);
   }
 }

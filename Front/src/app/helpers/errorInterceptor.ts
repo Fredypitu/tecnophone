@@ -11,7 +11,6 @@ export class ErrorInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => {
-        debugger;
         let errorMessage = 'Ocurrió un error inesperado';
         let errorType = 'ERROR_DESCONOCIDO';
 

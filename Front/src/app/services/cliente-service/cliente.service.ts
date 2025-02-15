@@ -37,7 +37,7 @@ export class ClienteService {
   }
 
   // Eliminar un cliente
-  deleteCliente(clientId: string): Observable<void> {
+  deleteCliente(clientId: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl+this.myApiUrl}/${clientId}`);
   }
 

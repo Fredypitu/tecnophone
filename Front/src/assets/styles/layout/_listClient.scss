@@ -14,7 +14,7 @@ $border-color: #ddd; // Color de bordes
     align-items: center;
     gap: 1.875rem;
     padding: 20px;
-    margin-left: 250px;
+    margin: 0 0 50px 250px;
   }
 
 /* Sección de búsqueda */
@@ -72,11 +72,12 @@ $border-color: #ddd; // Color de bordes
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     overflow-x: auto;
     padding: 1rem;
+    margin-bottom: 40px;
 
     table {
         width: 100%;
         border-collapse: collapse;
-
+        margin-bottom: 10px;
         th, td {
             padding: 1rem;
             text-align: left;
