@@ -4,22 +4,26 @@ import { CommonModule } from '@angular/common';
 import { SharedRoutingModule } from './shared-routing.module';
 import { LoadingComponent } from './loading/loading.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
+import { EditClienteDialogComponent } from './edit-cliente-dialog/edit-cliente-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
     LoadingComponent,
+    EditClienteDialogComponent,
   ],
   imports: [
     CommonModule,
     SharedRoutingModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    MatDialogModule,
   ],
   exports:[
     LoadingComponent,
     ReactiveFormsModule,
-    FormsModule
-  ]
+    FormsModule,
+    EditClienteDialogComponent
+  ],
 })
 export class SharedModule { }

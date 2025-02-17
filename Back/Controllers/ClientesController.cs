@@ -47,21 +47,20 @@ public class ClientesController : ControllerBase
 
     [HttpPost]
     public async Task<ActionResult<ClienteDto>> CreateCliente(ClienteDto clienteDto)
-    
     {
-    try
+        try
         {
             await _clienteService.AddClienteAsync(clienteDto);
             return Ok(new { Message = "Cliente dado de alta con éxito", Cliente = clienteDto });
         }
-    catch (CustomException ex)
-    {
-        return BadRequest(new { Message = ex.Message, ErrorType = ex.ErrorType });
-    }
-    catch (Exception)
-    {
-        return BadRequest(new { Message = "Ocurrió un error inesperado", ErrorType = "ERROR_DESCONOCIDO" });
-    }
+        catch (CustomException ex)
+        {
+            return BadRequest(new { Message = ex.Message, ErrorType = ex.ErrorType });
+        }
+        catch (Exception)
+        {
+            return BadRequest(new { Message = "Ocurrió un error inesperado", ErrorType = "ERROR_DESCONOCIDO" });
+        }
     }
 
     [HttpPut("{id}")]

@@ -1,9 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, OnInit, Signal, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop'; // Para convertir observables en señales
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
 import { Cliente } from 'src/app/models/cliente';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { EditClienteDialogComponent } from 'src/app/shared/edit-cliente-dialog/edit-cliente-dialog.component';
 
 @Component({
   selector: 'app-listar-clientes',
@@ -19,7 +22,7 @@ export class ListarClientesComponent implements OnInit {
   totalRecords = 0;
   totalPages = 0;
   
-  constructor(private clienteService: ClienteService, private fb: FormBuilder, private router: Router) {
+  constructor(private clienteService: ClienteService, private fb: FormBuilder, private router: Router, private dialog: MatDialog) {
     this.searchForm = this.fb.group({
       searchTerm: ['']
     });
@@ -39,22 +42,12 @@ export class ListarClientesComponent implements OnInit {
       });
   }
 
-  // Obtener todos los clientes
-/*   obtenerClientes(): void {
-    this.clienteService.getClientes().subscribe({
-      next: (data) => {
-        this.clientes = data;
-        this.filteredClientes = data; // Inicializar la lista filtrada
-      },
-      error: (err) => console.error('Error al obtener clientes', err),
-    });
-  } */
-
     obtenerClientes(): void {
       this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize).subscribe({
         next: (response: any) => {
           this.clientes = response.data;
           this.filteredClientes = response.data;
+          this.filteredClientes.sort((a, b) => a.dni.localeCompare(b.dni));
           this.totalRecords = response.totalRecords;
           this.totalPages = response.totalPages;
         },
@@ -79,10 +72,18 @@ export class ListarClientesComponent implements OnInit {
       );
   }
 
-  // Editar cliente
-  editarCliente(cliente: Cliente): void {
-    // Lógica para editar cliente
-    console.log('Editar cliente:', cliente);
+  openEditDialog(cliente: Cliente): void {
+    const dialogRef = this.dialog.open(EditClienteDialogComponent, {
+      data: { cliente }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.clienteService.updateCliente(result.clienteId, result).subscribe(updatedCliente => {
+          this.obtenerClientes();
+        });
+      }
+    });
   }
 
   // Eliminar cliente

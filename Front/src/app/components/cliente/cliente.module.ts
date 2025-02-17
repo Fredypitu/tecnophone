@@ -5,6 +5,7 @@ import { ClienteRoutingModule } from './cliente-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AltaClienteComponent } from './alta-cliente/alta-cliente.component';
 import { ListarClientesComponent } from './listar-clientes/listar-clientes.component';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 @NgModule({
@@ -16,7 +17,8 @@ import { ListarClientesComponent } from './listar-clientes/listar-clientes.compo
     CommonModule,
     ClienteRoutingModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    SharedModule
   ]
 })
 export class ClienteModule { }

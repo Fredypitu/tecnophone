@@ -14,15 +14,10 @@ public class ClienteRepository : BaseRepository<Cliente>, IClienteRepository
 {
     public ClienteRepository(ApplicationDbContext context) : base(context) { }
 
-    public async Task<Cliente> GetByDniAsync(string dni)
-    {
-        var cliente = await _context.Clientes.FirstOrDefaultAsync(c => c.Dni == dni);
-        if (cliente == null)
-        {
-            throw new KeyNotFoundException($"No se encontró un cliente con DNI: {dni}");
-        }
-        return cliente;
-    }
+public async Task<Cliente> GetByDniAsync(string dni)
+{
+    return await _context.Clientes.FirstOrDefaultAsync(c => c.Dni == dni);
+}
 
     public async Task<PagedResponse<Cliente>> GetClientesPaginados(PaginationRequest request)
     {

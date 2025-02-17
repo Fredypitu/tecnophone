@@ -16,7 +16,6 @@
         <table>
             <thead>
                 <tr>
-                    <th>Id</th>
                     <th>DNI</th>
                     <th>Nombre</th>
                     <th>Apellido</th>
@@ -29,7 +28,6 @@
             </thead>
             <tbody>
                 <tr *ngFor="let cliente of filteredClientes">
-                    <td>{{ cliente.clienteId }}</td>
                     <td>{{ cliente.dni }}</td>
                     <td>{{ cliente.nombre }}</td>
                     <td>{{ cliente.apellido }}</td>
@@ -37,9 +35,7 @@
                     <td>{{ cliente.telefono }}</td>
                     <td>{{ cliente.direccion }}</td>
                     <td class="actions">
-                        <!-- <i class="fas fa-edit" (click)="editarCliente(cliente)"></i>-->
-                        <i class="fas fa-edit"></i>
-                        <!--<i class="fas fa-trash-alt" (click)="eliminarCliente(cliente)"></i> -->
+                        <i class="fas fa-edit" (click)="openEditDialog(cliente)"></i>
                     </td>
                     <td class="actions">
                         <i class="fas fa-trash-alt" (click)="eliminarCliente(cliente)"></i>
@@ -67,5 +63,4 @@
                     </button>
             </div>
     </div>
-
 </div>

@@ -22,7 +22,7 @@ export class ClienteService {
   }
 
   // Obtener un cliente por ID
-  getClienteById(clientId: string): Observable<Cliente> {
+  getClienteById(clientId: number): Observable<Cliente> {
     return this.http.get<Cliente>(`${this.baseUrl+this.myApiUrl}/${clientId}`);
   }
 
@@ -32,7 +32,8 @@ export class ClienteService {
   }
 
   // Actualizar un cliente existente
-  updateCliente(clientId: string, cliente: Cliente): Observable<Cliente> {
+  updateCliente(clientId: number, cliente: Cliente): Observable<Cliente> {
+    debugger
     return this.http.put<Cliente>(`${this.baseUrl+this.myApiUrl}/${clientId}`, cliente);
   }
 
