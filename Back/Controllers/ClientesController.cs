@@ -1,4 +1,4 @@
-using back.Core.Entities;
+using Back.Core.Entities;
 using Back.Core.DTOs;
 using Back.Core.Exceptions;
 using Back.Core.Services.Interfaces;

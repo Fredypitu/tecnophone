@@ -1,5 +1,4 @@
 using AutoMapper;
-using back.Core.Entities;
 using Back.Core.DTOs;
 using Back.Core.Entities;
 using Back.Core.Exceptions;
