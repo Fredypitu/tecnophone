@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Back.Core.Interfaces;
 using Back.Core.Interfaces.SpecificEntityRepositoryInterfaces;
 using Back.Infrastructure.Data;
@@ -19,6 +15,7 @@ public class UnitOfWork : IUnitOfWork
     }
 
     public IClienteRepository ClienteRepository => new ClienteRepository(_context);
+    public IOrdenDeReparacionRepository OrdenDeReparacionRepository => new OrdenDeReparacionRepository(_context);
 
     public async Task CompleteAsync()
     {

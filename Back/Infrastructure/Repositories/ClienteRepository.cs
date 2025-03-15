@@ -9,7 +9,7 @@ public class ClienteRepository : BaseRepository<Cliente>, IClienteRepository
 {
     public ClienteRepository(ApplicationDbContext context) : base(context) { }
 
-public async Task<Cliente> GetByDniAsync(string dni)
+    public async Task<Cliente> GetByDniAsync(string dni)
 {
     return await _context.Clientes.FirstOrDefaultAsync(c => c.Dni == dni);
 }

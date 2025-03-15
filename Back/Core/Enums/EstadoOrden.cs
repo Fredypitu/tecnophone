@@ -5,7 +5,11 @@ using System.Threading.Tasks;
 
 namespace Back.Core.Enums;
 
-public class EstadoOrden
+public enum EstadoOrden
 {
-    
+    EnReparacion,
+    EnEsperaDeRepuesto,
+    Arreglado,
+    SinSolucion,
+    Entregado
 }

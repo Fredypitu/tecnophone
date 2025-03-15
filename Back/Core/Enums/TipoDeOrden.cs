@@ -5,7 +5,9 @@ using System.Threading.Tasks;
 
 namespace Back.Core.Enums;
 
-public class TipoReparacion
+public enum TipoDeOrden
 {
-    
+	Base, // Valor para la clase base
+	Celular,
+	Pc
 }

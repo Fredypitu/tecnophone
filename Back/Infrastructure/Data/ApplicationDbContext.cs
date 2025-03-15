@@ -1,8 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+
 using Back.Core.Entities;
+using Back.Core.Enums;
 using Back.Infrastructure.Data.Configurations;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,13 +11,16 @@ public class ApplicationDbContext : DbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     public DbSet<Cliente> Clientes { get; set; }
-    //public DbSet<OrdenDeReparacion> OrdenesDeReparacion { get; set; }
+    public DbSet<OrdenDeReparacion> OrdenesDeReparacion { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfiguration(new ClienteConfiguration());
-        //modelBuilder.ApplyConfiguration(new OrdenReparacionCelularConfiguration());
-        //modelBuilder.ApplyConfiguration(new OrdenReparacionPCConfiguration());
+        modelBuilder.Entity<OrdenDeReparacion>()
+            .HasDiscriminator<TipoDeOrden>("TipoDeOrden") // Columna discriminadora
+            .HasValue<OrdenDeReparacion>(TipoDeOrden.Base) // Valor para la clase base
+            .HasValue<OrdenDeReparacionCelular>(TipoDeOrden.Celular) // Valor para Celular
+            .HasValue<OrdenDeReparacionPc>(TipoDeOrden.Pc); // Valor para Pc
     }
 }

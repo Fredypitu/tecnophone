@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Back.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250218124151_OrdenReparacion")]
-    partial class OrdenReparacion
+    [Migration("20250315224409_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -82,15 +82,9 @@ namespace Back.Migrations
                     b.Property<double>("CostoRepuesto")
                         .HasColumnType("float");
 
-                    b.Property<string>("DetalleOrden")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
                     b.Property<string>("DetalleReparacion")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Estado")
                         .HasColumnType("int");
@@ -109,16 +103,13 @@ namespace Back.Migrations
 
                     b.Property<string>("Proveedor")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<double>("Seña")
                         .HasColumnType("float");
 
-                    b.Property<string>("TipoOrden")
-                        .IsRequired()
-                        .HasMaxLength(21)
-                        .HasColumnType("nvarchar(21)");
+                    b.Property<int>("TipoDeOrden")
+                        .HasColumnType("int");
 
                     b.HasKey("OrdenDeReparacionId");
 
@@ -126,7 +117,7 @@ namespace Back.Migrations
 
                     b.ToTable("OrdenesDeReparacion");
 
-                    b.HasDiscriminator<string>("TipoOrden").HasValue("OrdenDeReparacion");
+                    b.HasDiscriminator<int>("TipoDeOrden").HasValue(0);
 
                     b.UseTphMappingStrategy();
                 });
@@ -171,7 +162,7 @@ namespace Back.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasDiscriminator().HasValue("Celular");
+                    b.HasDiscriminator().HasValue(1);
                 });
 
             modelBuilder.Entity("Back.Core.Entities.OrdenDeReparacionPc", b =>
@@ -194,18 +185,16 @@ namespace Back.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasDiscriminator().HasValue("PC");
+                    b.HasDiscriminator().HasValue(2);
                 });
 
             modelBuilder.Entity("Back.Core.Entities.OrdenDeReparacion", b =>
                 {
-                    b.HasOne("Back.Core.Entities.Cliente", "Cliente")
+                    b.HasOne("Back.Core.Entities.Cliente", null)
                         .WithMany("OrdenesDeReparacion")
                         .HasForeignKey("ClienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Cliente");
                 });
 
             modelBuilder.Entity("Back.Core.Entities.Cliente", b =>

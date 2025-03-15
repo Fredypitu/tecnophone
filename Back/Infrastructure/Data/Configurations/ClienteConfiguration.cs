@@ -15,8 +15,5 @@ public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
         builder.Property(c => c.Email).IsRequired().HasMaxLength(100);
         builder.Property(c => c.Dni).IsRequired().HasMaxLength(20);
         builder.Property(c => c.Direccion).IsRequired().HasMaxLength(100);
-        builder.HasMany(c => c.OrdenesDeReparacion)
-               .WithOne(o => o.Cliente)
-               .HasForeignKey(o => o.ClienteId);
     }
 }
