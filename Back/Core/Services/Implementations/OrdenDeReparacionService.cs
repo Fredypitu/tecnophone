@@ -57,4 +57,18 @@ public class OrdenDeReparacionService : IOrdenDeReparacionService
             await _unitOfWork.CompleteAsync();
         }
     }
+
+    public async Task AddOrdenCelularAsync(OrdenDeReparacionCelularDto celularDto)
+    {
+        var orden = _mapper.Map<OrdenDeReparacionCelular>(celularDto);
+        await _unitOfWork.OrdenDeReparacionRepository.AddAsync(orden);
+        await _unitOfWork.CompleteAsync();
+    }
+
+    public async Task AddOrdenPcAsync(OrdenDeReparacionPcDto pcDto)
+    {
+        var orden = _mapper.Map<OrdenDeReparacionPc>(pcDto);
+        await _unitOfWork.OrdenDeReparacionRepository.AddAsync(orden);
+        await _unitOfWork.CompleteAsync();
+    }
 }

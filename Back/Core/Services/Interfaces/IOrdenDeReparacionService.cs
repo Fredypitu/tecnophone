@@ -9,4 +9,6 @@ public interface IOrdenDeReparacionService
         Task AddOrdenAsync(OrdenDeReparacionDto ordenDto);
         Task UpdateOrdenAsync(OrdenDeReparacionDto ordenDto);
         Task DeleteOrdenAsync(int id);
+        Task AddOrdenCelularAsync(OrdenDeReparacionCelularDto celularDto);
+        Task AddOrdenPcAsync (OrdenDeReparacionPcDto pcDto);
 }

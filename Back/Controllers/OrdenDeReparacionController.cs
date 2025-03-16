@@ -1,6 +1,8 @@
 using Back.Core.DTOs;
+using Back.Core.Enums;
 using Back.Core.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 
 namespace Back.Controllers;
 
@@ -40,7 +42,41 @@ public class OrdenDeReparacionController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult> Add(OrdenDeReparacionDto ordenDto)
+    public async Task<IActionResult> CreateOrden([FromBody] OrdenDeReparacionDto ordenDto)
+    {
+        if (ordenDto == null)
+        {
+            return BadRequest("El DTO de la orden no puede ser nulo.");
+        }
+
+        try
+        {
+            if (ordenDto.TipoDeOrden == TipoDeOrden.Celular)
+            {
+                // Convertir el DTO base en un DTO específico para Celular
+            var celularDto = JsonConvert.DeserializeObject<OrdenDeReparacionCelularDto>(JsonConvert.SerializeObject(ordenDto));
+            await _ordenService.AddOrdenCelularAsync(celularDto);
+            }
+            else if (ordenDto.TipoDeOrden == TipoDeOrden.Pc)
+            {
+                // Convertir el DTO base en un DTO específico para Pc
+                var pcDto = JsonConvert.DeserializeObject<OrdenDeReparacionPcDto>(JsonConvert.SerializeObject(ordenDto));
+
+                await _ordenService.AddOrdenPcAsync(pcDto);
+            }
+            else
+            {
+                return BadRequest("Tipo de orden no válido.");
+            }
+
+            return Ok();
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+/*     public async Task<ActionResult> Add(OrdenDeReparacionDto ordenDto)
     {
         await _ordenService.AddOrdenAsync(ordenDto);
         return CreatedAtAction(nameof(GetById), new { id = ordenDto }, ordenDto);
@@ -56,7 +92,7 @@ public class OrdenDeReparacionController : ControllerBase
 
         await _ordenService.UpdateOrdenAsync(ordenDto);
         return NoContent();
-    }
+    } */
 
     [HttpDelete("{id}")]
     public async Task<ActionResult> Delete(int id)
