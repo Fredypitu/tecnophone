@@ -1,0 +1,108 @@
+
+// *************************
+//      Color Global 
+// *************************
+
+/*
+  1. Declaracion de colores segun paleta MPA.
+  2. Identificamos los colores de la escala que se usan realmente y damos un nombre descriptivo
+  3. Luego de la declaración, vamos variable a variable según bootstrap.
+*/
+
+$white:    #fff !default;
+$black:    #000 !default;
+
+$basic-white: #FFFFFF !default;
+$basic-black: #000000 !default;
+
+// grises
+$gray-10: #F4F4F4 !default;
+$gray-20: #EAEBEA !default;
+$gray-30: #DDDEDD !default;
+$gray-40: #D3D4D3 !default;
+$gray-50: #B6B7B7 !default;
+$gray-60: #94979A !default;
+$gray-70: #86888C !default;
+$gray-80: #6C6E72 !default;
+$gray-90: #4A4D4F !default;
+$gray-100: #3A3C3F !default;
+
+// amarillos
+$primary-yellow-10: #FEFCE6 !default;
+$primary-yellow-20: #FEF6BF !default;
+$primary-yellow-30: #FDEF95 !default;
+$primary-yellow-40: #FCEA69 !default;
+$primary-yellow-50: #F9E245 !default;
+$primary-yellow-60: #F8DD05 !default;
+$primary-yellow-70: #FFD102 !default;
+$primary-yellow-80: #F0C400 !default;
+$primary-yellow-90: #DBB300 !default;
+$primary-yellow-100: #CCA700 !default;
+
+// azules
+$primary-blue-10: #ECF6FE !default;
+$primary-blue-20: #C6E5FB !default;
+$primary-blue-30: #95CFF8 !default;
+$primary-blue-40: #61B8F5 !default;
+$primary-blue-50: #3AA8F4 !default;
+$primary-blue-60: #019BF2 !default;
+$primary-blue-70: #008CE4 !default;
+$primary-blue-80: #007AD2 !default;
+$primary-blue-90: #0069C0 !default;
+$primary-blue-100: #004BA1 !default;
+
+// rojos
+$monza-10: #FFEAED !default;
+$monza-20: #FFCBD0 !default;
+$monza-30: #F69695 !default;
+$monza-40: #EE6C6C !default;
+$monza-50: #F84746 !default;
+$monza-60: #FD3027 !default;
+$monza-70: #EF2327 !default;
+$monza-80: #DD1322 !default;
+$monza-90: #D0021A !default;
+$monza-100: #B20009 !default;
+
+// dorados
+$gold-10: #FBF3DF !default;
+$gold-20: #FBEED0 !default;
+$gold-30: #F8E4B4 !default;
+$gold-40: #F4D886 !default;
+$gold-50: #F1CF6A !default;
+$gold-60: #EEC64E !default;
+$gold-70: #EBBE1D !default;
+$gold-80: #EAAD11 !default;
+$gold-90: #E9A100 !default;
+$gold-100: #E67600 !default;
+
+// verdes
+$fern-10: #E7F4EA !default;
+$fern-20: #C5E5CC !default;
+$fern-30: #9FD4AC !default;
+$fern-40: #79C48C !default;
+$fern-50: #5CB774 !default;
+$fern-60: #3EAB5C !default;
+$fern-70: #379C53 !default;
+$fern-80: #2D8A47 !default;
+$fern-90: #25793D !default;
+$fern-100: #175A2A !default;
+
+// turquesa
+$turquoise-10: #E7F7FD !default;
+$turquoise-20: #C6EBFB !default;
+$turquoise-30: #AAE2F8 !default;
+$turquoise-40: #6AD1F1 !default;
+$turquoise-50: #36BCEC !default;
+$turquoise-60: #159DC6 !default;
+$turquoise-70: #127B96 !default;
+$turquoise-80: #10657E !default;
+$turquoise-90: #0F4F67 !default;
+$turquoise-100: #0C3B4F !default;
+
+
+// ************************************************
+// Implementación de colores y sistema de diseño
+// ************************************************
+
+$body-bg: $gray-10 !default;
+$body-color: $gray-100 !default;

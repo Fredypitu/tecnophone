@@ -1,0 +1,109 @@
+.detail {
+    /* Specific Web/Detail (12-16) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    font-size: $font-size-2;
+    line-height: rem(16px);
+    letter-spacing: 0;
+}
+
+.body-s {
+    /* Specific Web / Body S (14-20) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    font-size: $font-size-3;
+    line-height: rem(20px);
+    letter-spacing: 0;
+}
+
+.body-m {
+    /* Specific Web / Body M (16-22) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    font-size: $font-size-4;
+    line-height: rem(22px);
+    letter-spacing: 0;
+}
+
+.button {
+    /* Specific Web/Button (16-22) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-4;
+    line-height: rem(22px);
+    letter-spacing: 0;
+}
+
+.action-button-s {
+    /* Specific Web/Button Action S (14-20) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    font-size: $font-size-3;
+    line-height: rem(20px);
+    letter-spacing: 0;
+}
+
+.action-button-m {
+    /* Specific Web/Button Action M (16-22) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    font-size: $font-size-4;
+    line-height: rem(22px);
+    letter-spacing: 0;
+}
+
+.action-button-l {
+    /* Specific Web/Button Action L (18-24) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-regular;
+    font-size: $font-size-5;
+    line-height: rem(24px);
+    letter-spacing: 0;
+}
+
+.heading-s {
+    /* Specific Web/Heading S (14-20) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-3;
+    line-height: rem(20px);
+    letter-spacing: 0;
+}
+
+.heading-m {
+    /* Specific Web/Heading M (16-22) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-4;
+    line-height: rem(22px);
+    letter-spacing: 0;
+}
+
+.heading-l {
+    /* Specific Web/Heading L (18-24) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-5;
+    line-height: rem(24px);
+    letter-spacing: 0;
+}
+
+.heading-xl {
+    /* Specific Web/Heading XL (20-28) */
+    font-family: $font-family-primary;
+    font-style: normal;
+    font-weight: $font-weight-bold;
+    font-size: $font-size-6;
+    line-height: rem(28px);
+    letter-spacing: 0;
+}
