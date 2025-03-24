@@ -1,0 +1,161 @@
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #007bff;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+  }
+  
+  input.ng-invalid.ng-touched {
+    border-color: #dc3545;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+  }
+  
+  .btn-accept:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  
+  .icon {
+    position: absolute;
+    right: 10px;
+    top: 35px;
+    color: #666;
+  }
+  
+.alta-form {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    height: 50%;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); // Tres columnas
+    gap: 25px; // Espacio entre elementos
+
+    .form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    label {
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333333;
+        font-size: 0.9rem;
+    }
+
+    .mat-datepicker-toggle {
+        color: #3f51b5; /* Cambia el color del ícono del calendario */
+    }
+      
+    .mat-form-field {
+        width: 100%; /* Asegura que el campo de fecha ocupe todo el ancho */
+    }
+
+    input {
+        padding: 10px;
+        padding-right: 40px; // Espacio para el ícono
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        outline: none;
+
+        &:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
+        }
+    }
+
+    input[type="text"], textarea, select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+    }
+    
+    input[type="checkbox"] {
+        margin-right: 10px;
+    }
+
+    .icon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        color: #6c757d;
+        font-size: 1.2rem;
+    }
+    }
+
+    .form-buttons {
+    grid-column: span 3; // Los botones ocupan las tres columnas
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 10px;
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+
+        &-accept {
+        background-color: #28a745;
+        color: #ffffff;
+
+        &:hover {
+            background-color: darken(#28a745, 10%);
+            transform: scale(1.05);
+        }
+        }
+
+        &-cancel {
+        background-color: #dc3545;
+        color: #ffffff;
+
+        &:hover {
+            background-color: darken(#dc3545, 10%);
+            transform: scale(1.05);
+        }
+        }
+
+        &-modify {
+        background-color: #007bff;
+        color: #ffffff;
+
+        &:hover {
+            background-color: darken(#007bff, 10%);
+            transform: scale(1.05);
+        }
+        }
+    }
+    }
+}
+
+@media (max-width: 768px) {
+    .alta-orden-form {
+        grid-template-columns: 1fr; // Una columna para móviles
+    }
+
+    .form-buttons {
+        grid-column: span 1; // Botones ocupan todo el ancho en móviles
+        flex-direction: column;
+        gap: 10px;
+
+        .btn {
+        width: 100%; // Botones a lo ancho
+        }
+    }
+}

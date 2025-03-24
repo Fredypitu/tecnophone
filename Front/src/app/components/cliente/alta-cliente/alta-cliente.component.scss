@@ -32,7 +32,7 @@ h1 {
     color: #666;
   }
   
-.alta-cliente-form {
+  .alta-form {
     background: #ffffff;
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -55,6 +55,14 @@ h1 {
         font-size: 0.9rem;
     }
 
+    .mat-datepicker-toggle {
+        color: #3f51b5; /* Cambia el color del ícono del calendario */
+    }
+      
+    .mat-form-field {
+        width: 100%; /* Asegura que el campo de fecha ocupe todo el ancho */
+    }
+
     input {
         padding: 10px;
         padding-right: 40px; // Espacio para el ícono
@@ -67,6 +75,17 @@ h1 {
         border-color: #007bff;
         box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
         }
+    }
+
+    input[type="text"], textarea, select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+    }
+    
+    input[type="checkbox"] {
+        margin-right: 10px;
     }
 
     .icon {
@@ -124,7 +143,6 @@ h1 {
     }
     }
 }
-
 
 @media (max-width: 768px) {
     .alta-cliente-form {

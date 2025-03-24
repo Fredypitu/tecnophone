@@ -17,6 +17,7 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { ErrorInterceptor } from './helpers/errorInterceptor';
+import { OrdenReparacionComponent } from './components/orden-reparacion/orden-reparacion.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { ErrorInterceptor } from './helpers/errorInterceptor';
     SidebarComponent,
     FooterComponent,
     ClienteComponent,
-    LayoutComponent, 
+    LayoutComponent,
+    OrdenReparacionComponent,
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,124 @@
+<div class="container">
+    <h1>Datos de la orden</h1>
+    <form class="alta-form" [formGroup]="ordenForm" (ngSubmit)="onSubmit()">
+        
+        <div class="form-group">
+            <label for="clienteId">Cliente Nº:</label>
+            <input type="text" id="clienteId" [value]="clientId" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="fechaIngreso">Fecha de Ingreso</label>
+            <input type="text" id="fechaIngreso" formControlName="fechaIngreso" [value]="getCurrentDate()" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input type="text" id="precio" placeholder="Ingrese costo de la reparación" formControlName="precio">
+            <i class="fa fa-user icon"></i>
+            <div *ngIf="ordenForm.get('precio')?.invalid && (ordenForm.get('precio')?.dirty || ordenForm.get('precio')?.touched)" class="error-message">
+                <div *ngIf="ordenForm.get('precio')?.errors?.['required']">El precio es requerido</div>
+              </div>
+        </div>
+
+        <div class="form-group">
+            <label for="estado">Estado</label>
+            <input type="text" id="estado" placeholder="Estado" formControlName="estado">
+            <i class="fa fa-user icon"></i>
+        </div>
+
+        <div class="form-group">
+            <label for="presupuesto">Presupuesto</label>
+            <input type="text" id="presupuesto" placeholder="Ingrese el teléfono" formControlName="presupuesto">
+            <i class="fa fa-phone icon"></i>
+        </div>
+
+        <div class="form-group">
+            <label for="seña">Seña</label>
+            <input type="text" id="seña" placeholder="Ingrese la dirección" formControlName="seña">
+        </div>
+
+        <div class="form-group">
+            <label for="tipoOrden">Tipo de Orden</label>
+            <select id="tipoOrden" formControlName="tipoOrden" (change)="onTipoOrdenChange($event)">
+                <option value="">Seleccione un tipo</option>
+                <option value="celular">Celular</option>
+                <option value="pc">PC</option>
+            </select>
+        </div>
+
+        <!-- Campos condicionales para Celular -->
+        <div *ngIf="tipoOrden === 'celular'">
+            <div class="form-group">
+                <label for="marcaCelular">Marca Celular</label>
+                <input type="text" id="marcaCelular" placeholder="Ingrese la marca del celular" formControlName="marcaCelular">
+            </div>
+        
+            <div class="form-group">
+                <label for="modeloCelular">Modelo Celular</label>
+                <input type="text" id="modeloCelular" placeholder="Ingrese el modelo del celular" formControlName="modeloCelular">
+            </div>
+        
+            <div class="form-group">
+                <label for="versionCelular">Versión Celular</label>
+                <input type="text" id="versionCelular" placeholder="Ingrese la versión del celular" formControlName="versionCelular">
+            </div>
+            <div class="form-group">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" placeholder="Ingrese la empresa" formControlName="empresa">
+            </div>
+            <div class="form-group">
+                <label for="enciende">Enciende</label>
+                <input type="checkbox" id="enciende" formControlName="enciende">
+            </div>
+            <div class="form-group">
+                <label for="chip">Chip</label>
+                <input type="checkbox" id="chip" formControlName="chip">
+            </div>
+            <div class="form-group">
+                <label for="tarjetaSD">Tarjeta SD</label>
+                <input type="checkbox" id="tarjetaSD" formControlName="tarjetaSD">
+            </div>
+            <div class="form-group">
+                <label for="pin">Pin</label>
+                <input type="text" id="pin" placeholder="Ingrese el pin" formControlName="pin">
+            </div>
+            <div class="form-group">
+                <label for="patron">Patrón</label>
+                <input type="text" id="patron" placeholder="Ingrese el patrón" formControlName="patron">
+            </div>      
+            <div class="form-group">
+                <label for="diagnosticoCelular">Diagnóstico Celular</label>
+                <textarea id="diagnosticoCelular" placeholder="Ingrese el diagnóstico del celular" formControlName="diagnosticoCelular"></textarea>
+            </div>
+        </div>
+
+        <!-- Campos condicionales para PC -->
+        <div *ngIf="tipoOrden === 'pc'">
+            <div class="form-group">
+                <label for="diagnosticoPC">Diagnóstico PC</label>
+                <textarea id="diagnosticoPC" placeholder="Ingrese el diagnóstico de la PC" formControlName="diagnosticoPC"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="marcaPC">Marca PC</label>
+                <input type="text" id="marcaPC" placeholder="Ingrese la marca de la PC" formControlName="marcaPC">
+            </div>
+
+            <div class="form-group">
+                <label for="modeloPC">Modelo PC</label>
+                <input type="text" id="modeloPC" placeholder="Ingrese el modelo de la PC" formControlName="modeloPC">
+            </div>
+
+            <div class="form-group">
+                <label for="versionPC">Versión PC</label>
+                <input type="text" id="versionPC" placeholder="Ingrese la versión de la PC" formControlName="versionPC">
+            </div>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn btn-accept"  [disabled]="!ordenForm.valid">Aceptar</button>
+            <button type="button" class="btn btn-cancel"  (click)="onCancel()" routerLink="/orden">Cancelar</button>
+        </div>
+    </form>
+</div>

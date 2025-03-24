@@ -9,6 +9,8 @@ const routes: Routes = [
   { path: 'dashboard' , component: LayoutComponent },
   { path: 'cliente' , loadChildren: () => import('./components/cliente/cliente.module')
   .then(x => x.ClienteModule) },
+  { path: 'orden' , loadChildren: () => import('./components/orden-reparacion/orden-reparacion.module')
+  .then(x => x.OrdenReparacionModule) },
   { path: '**', redirectTo: '/login', pathMatch: 'full' } 
 ];
 

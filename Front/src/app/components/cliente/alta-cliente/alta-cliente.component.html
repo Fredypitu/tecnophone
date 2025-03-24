@@ -1,7 +1,7 @@
 <div class="container">
   <h1>Datos del cliente</h1>
 
-  <form class="alta-cliente-form" [formGroup]="clienteForm" (ngSubmit)="onSubmit()">
+  <form class="alta-form" [formGroup]="clienteForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
       <label for="nombre">Nombre</label>
       <input type="text" id="nombre" placeholder="Ingrese el nombre" formControlName="nombre">
