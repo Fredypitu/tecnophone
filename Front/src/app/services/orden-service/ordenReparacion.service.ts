@@ -13,7 +13,7 @@ export class OrdenReparacionService {
   
   constructor(private http: HttpClient) {
     this.baseUrl = environment.endpoint;
-    this.myApiUrl = '/api/OrdenReparacion';
+    this.myApiUrl = '/api/OrdenDeReparacion';
   }
 
     // Crear un nuevo cliente

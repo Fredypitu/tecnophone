@@ -1,8 +1,9 @@
 import { OrdenReparacion } from './../../../models/ordenReparacion';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { EstadoOrden, EstadoOrdenAlta } from 'src/app/models/estadoOrden';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 
 @Component({
@@ -12,8 +13,32 @@ import { OrdenReparacionService } from 'src/app/services/orden-service/ordenRepa
 })
 export class AltaOrdenComponent  implements OnInit {
   ordenForm: FormGroup;
-  tipoOrden: string = '';
+  tipoOrden: 'celular' | 'pc' = 'celular';
   clientId: string | null = null;
+  estados = EstadoOrdenAlta;
+  private readonly ESTADO_ORDEN_MAP: Record<EstadoOrdenAlta, number> = {
+    [EstadoOrdenAlta.EnReparacion]: 0,
+    [EstadoOrdenAlta.EnEsperaDeRepuesto]: 1,
+  };
+
+  private readonly TIPO_ORDEN_MAP: { celular: number; pc: number } = {
+    'celular': 1,
+    'pc': 2
+  };
+
+  estadosOrdenLegibles = Object.values(EstadoOrdenAlta).map(estado => ({
+    valor: estado,
+    texto: this.estadoToText(estado),
+    codigo: this.ESTADO_ORDEN_MAP[estado]
+  }));
+
+  private estadoToText(estado: EstadoOrdenAlta): string {
+    const textos = {
+      [EstadoOrdenAlta.EnReparacion]: 'En reparación',
+      [EstadoOrdenAlta.EnEsperaDeRepuesto]: 'Esperando repuestos'
+    };
+    return textos[estado];
+  }
 
   constructor(
     private fb: FormBuilder,
@@ -35,11 +60,11 @@ export class AltaOrdenComponent  implements OnInit {
     this.ordenForm = this.fb.group({
       fechaIngreso: [this.getCurrentDate()],
       precio: [''],
-      estado: [''],
-      presupuesto: [''],
-      seña: [''],
+      estado: [EstadoOrden.EnReparacion],
+      presupuesto: ['0'],
+      seña: ['0'],
       clienteId: [this.clientId],
-      tipoOrden: [0],
+      tipoDeOrden: ['celular'],
       empresa: [''],
       chip: [false],
       tarjetaSD: [false],
@@ -50,6 +75,7 @@ export class AltaOrdenComponent  implements OnInit {
       versionCelular: [''],
       enciende: [false],
       diagnosticoCelular: [''],
+      detalleReparacion: [''],
       diagnosticoPC: [''],
       marcaPC: [''],
       modeloPC: [''],
@@ -66,8 +92,12 @@ export class AltaOrdenComponent  implements OnInit {
         this.markFormAsTouched();
         return;
       }
-      
-      const ordenData: OrdenReparacion = this.ordenForm.value;
+      const ordenData = {
+        ...this.ordenForm.value,
+        tipoDeOrden: this.TIPO_ORDEN_MAP[this.tipoOrden],
+        estado: this.ESTADO_ORDEN_MAP[this.ordenForm.value.estado as EstadoOrdenAlta]
+      };
+
       this.agregarOrdenReparacion(ordenData);
     }
 
@@ -110,13 +140,13 @@ export class AltaOrdenComponent  implements OnInit {
       } */
     }
 
-  getCurrentDate(): string {
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0'); // Meses van de 0 a 11
-    const day = String(today.getDate()).padStart(2, '0');
-    return `${day}-${month}-${year}`;
-  }
+    getCurrentDate(): string {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
 
   onTipoOrdenChange(event: any) {
     this.tipoOrden = event.target.value;

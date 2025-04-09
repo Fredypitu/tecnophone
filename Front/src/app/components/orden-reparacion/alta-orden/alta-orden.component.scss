@@ -43,6 +43,7 @@ h1 {
     grid-template-columns: repeat(3, 1fr); // Tres columnas
     gap: 25px; // Espacio entre elementos
 
+    
     .form-group {
     display: flex;
     flex-direction: column;
@@ -53,14 +54,6 @@ h1 {
         font-weight: bold;
         color: #333333;
         font-size: 0.9rem;
-    }
-
-    .mat-datepicker-toggle {
-        color: #3f51b5; /* Cambia el color del ícono del calendario */
-    }
-      
-    .mat-form-field {
-        width: 100%; /* Asegura que el campo de fecha ocupe todo el ancho */
     }
 
     input {
@@ -149,6 +142,10 @@ h1 {
         grid-template-columns: 1fr; // Una columna para móviles
     }
 
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .form-buttons {
         grid-column: span 1; // Botones ocupan todo el ancho en móviles
         flex-direction: column;
@@ -157,5 +154,11 @@ h1 {
         .btn {
         width: 100%; // Botones a lo ancho
         }
+    }
+}
+
+@media (max-width: 480px) {
+    .form-grid {
+        grid-template-columns: 1fr;
     }
 }
