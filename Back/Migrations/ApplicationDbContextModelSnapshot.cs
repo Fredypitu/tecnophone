@@ -76,15 +76,16 @@ namespace Back.Migrations
                     b.Property<int>("ClienteId")
                         .HasColumnType("int");
 
-                    b.Property<double>("CostoRepuesto")
+                    b.Property<double?>("CostoRepuesto")
                         .HasColumnType("float");
 
                     b.Property<string>("DetalleReparacion")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Estado")
-                        .HasColumnType("int");
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("FechaEgreso")
                         .HasColumnType("datetime2");
@@ -95,18 +96,18 @@ namespace Back.Migrations
                     b.Property<double>("Precio")
                         .HasColumnType("float");
 
-                    b.Property<double>("Presupuesto")
+                    b.Property<double?>("Presupuesto")
                         .HasColumnType("float");
 
                     b.Property<string>("Proveedor")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("Seña")
+                    b.Property<double?>("Seña")
                         .HasColumnType("float");
 
-                    b.Property<int>("TipoDeOrden")
-                        .HasColumnType("int");
+                    b.Property<string>("TipoDeOrden")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("OrdenDeReparacionId");
 
@@ -114,7 +115,7 @@ namespace Back.Migrations
 
                     b.ToTable("OrdenesDeReparacion");
 
-                    b.HasDiscriminator<int>("TipoDeOrden").HasValue(0);
+                    b.HasDiscriminator<string>("TipoDeOrden").HasValue("Base");
 
                     b.UseTphMappingStrategy();
                 });
@@ -146,10 +147,9 @@ namespace Back.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Patron")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Pin")
+                    b.Property<int?>("Pin")
                         .HasColumnType("int");
 
                     b.Property<bool>("TarjetaSD")
@@ -159,7 +159,7 @@ namespace Back.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasDiscriminator().HasValue(1);
+                    b.HasDiscriminator().HasValue("Celular");
                 });
 
             modelBuilder.Entity("Back.Core.Entities.OrdenDeReparacionPc", b =>
@@ -182,7 +182,7 @@ namespace Back.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasDiscriminator().HasValue(2);
+                    b.HasDiscriminator().HasValue("Pc");
                 });
 
             modelBuilder.Entity("Back.Core.Entities.OrdenDeReparacion", b =>

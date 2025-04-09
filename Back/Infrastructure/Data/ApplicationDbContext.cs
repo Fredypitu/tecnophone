@@ -13,14 +13,25 @@ public class ApplicationDbContext : DbContext
     public DbSet<Cliente> Clientes { get; set; }
     public DbSet<OrdenDeReparacion> OrdenesDeReparacion { get; set; }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfiguration(new ClienteConfiguration());
-        modelBuilder.Entity<OrdenDeReparacion>()
-            .HasDiscriminator<TipoDeOrden>("TipoDeOrden") // Columna discriminadora
-            .HasValue<OrdenDeReparacion>(TipoDeOrden.Base) // Valor para la clase base
-            .HasValue<OrdenDeReparacionCelular>(TipoDeOrden.Celular) // Valor para Celular
-            .HasValue<OrdenDeReparacionPc>(TipoDeOrden.Pc); // Valor para Pc
-    }
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    base.OnModelCreating(modelBuilder);
+    modelBuilder.ApplyConfiguration(new ClienteConfiguration());
+
+    // Configuración del enum Estado como string
+    modelBuilder.Entity<OrdenDeReparacion>()
+        .Property(o => o.Estado)
+        .HasConversion<string>(); // Guarda el enum como texto ("EnReparacion", etc.)
+        
+    modelBuilder.Entity<OrdenDeReparacion>()
+        .Property(o => o.TipoDeOrden)
+        .HasConversion<string>();
+
+    // Configuración del discriminador para la herencia
+    modelBuilder.Entity<OrdenDeReparacion>()
+        .HasDiscriminator<TipoDeOrden>("TipoDeOrden") // Columna discriminadora
+        .HasValue<OrdenDeReparacion>(TipoDeOrden.Base) // Valor para la clase base
+        .HasValue<OrdenDeReparacionCelular>(TipoDeOrden.Celular) // Valor para Celular
+        .HasValue<OrdenDeReparacionPc>(TipoDeOrden.Pc); // Valor para Pc
+}
 }
