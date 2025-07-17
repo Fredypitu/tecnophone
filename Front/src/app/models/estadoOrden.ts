@@ -4,9 +4,9 @@ export enum EstadoOrdenAlta {
 }
 
 export enum EstadoOrden {
-    EnReparacion = 'EnReparacion',
-    EnEsperaDeRepuesto = 'EnEsperaDeRepuesto',
-    Arreglado = 'Arreglado',
-    SinSolucion = 'SinSolucion',
-    Entregado = 'Entregado'
+  EnReparacion = 'EnReparacion',
+  EnEsperaDeRepuesto = 'EnEsperaDeRepuesto',
+  Arreglado = 'Arreglado',
+  SinSolucion = 'SinSolucion',
+  Entregado = 'Entregado'
 }

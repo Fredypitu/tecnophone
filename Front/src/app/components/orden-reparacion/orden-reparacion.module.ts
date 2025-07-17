@@ -7,10 +7,14 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ReactiveFormsModule  } from '@angular/forms';
+import { EstadoOrdenPipe } from 'src/app/pipes/estado-orden.pipe';
+import { ListarOrdenesComponent } from './listar-ordenes/listar-ordenes.component';
 
 @NgModule({
   declarations: [
-    AltaOrdenComponent
+    AltaOrdenComponent,
+    ListarOrdenesComponent,
+    EstadoOrdenPipe
   ],
   imports: [
     CommonModule,
@@ -19,6 +23,9 @@ import { ReactiveFormsModule  } from '@angular/forms';
     MatDatepickerModule,
     MatInputModule,
     MatNativeDateModule
+],
+  exports: [
+    ListarOrdenesComponent
   ]
 })
 export class OrdenReparacionModule { }

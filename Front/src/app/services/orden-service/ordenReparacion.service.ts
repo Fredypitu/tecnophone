@@ -16,9 +16,14 @@ export class OrdenReparacionService {
     this.myApiUrl = '/api/OrdenDeReparacion';
   }
 
-    // Crear un nuevo cliente
-    addCliente(ordenReparacion: OrdenReparacion): Observable<OrdenReparacion> {
+    // Crear un nueva orden
+  addOrdenReparacion(ordenReparacion: OrdenReparacion): Observable<OrdenReparacion> {
       return this.http.post<OrdenReparacion>(this.baseUrl + this.myApiUrl, ordenReparacion)
+  }
+
+    // Obtener todas las ordenes
+  getOrdenesAll(): Observable<OrdenReparacion[]> {
+    return this.http.get<OrdenReparacion[]>(this.baseUrl+this.myApiUrl);
   }
 
 }

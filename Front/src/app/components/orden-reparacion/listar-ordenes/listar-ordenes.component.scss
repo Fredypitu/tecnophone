@@ -1,0 +1,26 @@
+/* Para que la fila cambie color según el estado */
+.en-reparacion {
+  background-color: #e3f2fd;
+  color: #1e88e5;
+}
+
+.espera-repuesto {
+  background-color: #fff8e1;
+  color: #f9a825;
+}
+
+.arreglado {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.sin-solucion {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.entregado {
+  background-color: #f3e5f5;
+  color: #6a1b9a;
+}
+

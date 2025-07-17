@@ -18,6 +18,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { ErrorInterceptor } from './helpers/errorInterceptor';
 import { OrdenReparacionComponent } from './components/orden-reparacion/orden-reparacion.component';
+import { OrdenReparacionModule } from './components/orden-reparacion/orden-reparacion.module';
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import { OrdenReparacionComponent } from './components/orden-reparacion/orden-re
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     ReactiveFormsModule,
+    OrdenReparacionModule,
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },

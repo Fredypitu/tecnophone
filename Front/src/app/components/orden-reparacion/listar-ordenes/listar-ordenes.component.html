@@ -1,0 +1,64 @@
+<div class="container">
+    
+    <!-- Sección de búsqueda dinámica -->
+    <div class="search-container">
+        <h1>Listado de ordenes</h1>
+<!--         <form [formGroup]="searchForm">
+            <div class="input-group">
+                <input type="text" formControlName="searchTerm" placeholder="Buscar por DNI" />
+                <i class="fas fa-search"></i>
+            </div>
+        </form> -->
+    </div>
+
+    <!-- Listado de ordenes de reparación -->
+    <div class="listar-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nº Orden</th>
+                    <th>F. Ingreso</th>
+                    <th>Tipo</th>
+                    <th>Estado</th>
+                    <th>F. Egreso</th>
+                    <th>Editar</th>
+                    <th>Datos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let orden of ordenes" [ngClass]="obtenerClaseEstado(orden.estado)">
+                    <td>{{ orden.ordenReparacionId }}</td>
+                    <td>{{ orden.fechaIngreso | date:'dd-MM-yyyy' }}</td>
+                    <td>{{ orden.tipoDeOrden == '1' ? 'Celular' : (orden.tipoDeOrden == '2' ? 'PC' : 'Tipo desconocido') }}</td>
+                    <td><span class="estado">{{ orden.estado | estadoOrden }}</span></td>
+                    <td>{{ orden.fechaEgreso | date:'dd-MM-yyyy' }}</td>
+                    <td class="actions">
+                        <i class="fas fa-edit"></i>  <!-- (click)="openEditDialog(cliente)" -->
+                    </td>
+                    <td class="actions">
+                        <i class="fas fa-plus"></i> <!-- (click)="navigateToAltaOrden(cliente.clienteId)" -->
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="pagination">
+<!--             <button
+              class="pagination-button"
+              (click)="cambiarPagina(pageNumber - 1)"
+              [disabled]="pageNumber === 1"
+            >
+              <i class="fas fa-chevron-left"></i></button>
+            <span class="pagination-info">Página {{ pageNumber }} de {{ totalPages }}</span>
+            <button
+              class="pagination-button"
+              (click)="cambiarPagina(pageNumber + 1)"
+              [disabled]="pageNumber === totalPages"
+            >
+              <i class="fas fa-chevron-right"></i></button> -->
+              <!-- Botón de volver -->
+              <button class="btn-volver">  <!-- (click)="volver()" -->
+                      <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+            </div>
+    </div>
+</div>

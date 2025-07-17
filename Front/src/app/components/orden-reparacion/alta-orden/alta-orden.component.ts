@@ -108,7 +108,7 @@ export class AltaOrdenComponent  implements OnInit {
     }
 
     agregarOrdenReparacion(ordenReparacion: OrdenReparacion): void {
-      this.OrdenReparacionService.addCliente(ordenReparacion).subscribe({
+      this.OrdenReparacionService.addOrdenReparacion(ordenReparacion).subscribe({
         next: (nuevaOrdenReparacion) => {
           console.log('Orden agregado:', nuevaOrdenReparacion);
           this.toastr.success('Orden agregado con éxito', 'Alta nueva orden', {
