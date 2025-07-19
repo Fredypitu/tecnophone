@@ -26,11 +26,11 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let orden of ordenes" [ngClass]="obtenerClaseEstado(orden.estado)">
-                    <td>{{ orden.ordenReparacionId }}</td>
+                <tr *ngFor="let orden of ordenes" >
+                    <td>{{ orden.ordenDeReparacionId }}</td>
                     <td>{{ orden.fechaIngreso | date:'dd-MM-yyyy' }}</td>
                     <td>{{ orden.tipoDeOrden == '1' ? 'Celular' : (orden.tipoDeOrden == '2' ? 'PC' : 'Tipo desconocido') }}</td>
-                    <td><span class="estado">{{ orden.estado | estadoOrden }}</span></td>
+                    <td><span class="estado" [ngClass]="obtenerClaseEstado(orden.estado)">{{ orden.estado | estadoOrden }}</span></td>
                     <td>{{ orden.fechaEgreso | date:'dd-MM-yyyy' }}</td>
                     <td class="actions">
                         <i class="fas fa-edit"></i>  <!-- (click)="openEditDialog(cliente)" -->
@@ -56,7 +56,7 @@
             >
               <i class="fas fa-chevron-right"></i></button> -->
               <!-- Botón de volver -->
-              <button class="btn-volver">  <!-- (click)="volver()" -->
+              <button class="btn-volver" routerLink="/orden">  <!-- (click)="volver()" -->
                       <i class="fas fa-arrow-left"></i> Volver
                     </button>
             </div>

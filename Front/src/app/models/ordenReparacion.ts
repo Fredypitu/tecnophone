@@ -1,5 +1,5 @@
 export class OrdenReparacion {
-  ordenReparacionId: number;
+  ordenDeReparacionId: number;
   fechaIngreso: Date;
   fechaEgreso?: Date;
   precio: number;
@@ -26,12 +26,12 @@ export class OrdenReparacion {
   nombreModeloPc: string;  
   versionPc: string;
 
-    constructor(ordenReparacionId: number, fechaIngreso: Date, precio: number, estado: string, detalleReparacion: string,  clienteId: string, tipoDeOrden: string, empresa: string,
+    constructor(ordenDeReparacionId: number, fechaIngreso: Date, precio: number, estado: string, detalleReparacion: string,  clienteId: string, tipoDeOrden: string, empresa: string,
        chip: boolean, tarjetaSD: boolean, diagnosticoCelular: string, nombreMarcaPc: string, nombreModeloPc: string, versionPc: string, nombreMarcaCelular: string, 
        nombreModeloCelular: string, versionCelular: string, enciende: boolean, diagnosticoPc: string, presupuesto?: number, patron?: string,  pin?: number, 
        costoRepuesto?: number, fechaEgreso?: Date,  seña?: number, proveedor?: string, 
       ) {
-        this.ordenReparacionId = ordenReparacionId;
+        this.ordenDeReparacionId = ordenDeReparacionId;
         this.fechaIngreso = fechaIngreso;
         this.fechaEgreso = fechaEgreso;
         this.precio = precio;

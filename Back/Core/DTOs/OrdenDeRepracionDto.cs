@@ -4,6 +4,7 @@ namespace Back.Core.DTOs;
 
 public class OrdenDeReparacionDto
 {
+    public int OrdenDeReparacionId { get; set; }
     public DateTime FechaIngreso { get; set; }
     public DateTime? FechaEgreso { get; set; }
     public double Precio { get; set; }

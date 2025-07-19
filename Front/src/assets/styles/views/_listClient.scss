@@ -7,16 +7,6 @@ $danger-color: #e74c3c; // Rojo para acciones peligrosas
 $success-color: #2ecc71; // Verde para acciones positivas
 $border-color: #ddd; // Color de bordes
 
-/* Estilos generales */
-.container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.875rem;
-    padding: 20px;
-    margin: 0 0 50px 250px;
-  }
-
 /* Sección de búsqueda */
 .search-container {
     display: flex;

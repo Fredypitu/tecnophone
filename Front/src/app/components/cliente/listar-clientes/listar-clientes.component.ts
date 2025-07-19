@@ -109,9 +109,4 @@ export class ListarClientesComponent implements OnInit {
   navigateToAltaOrden(clientId: number) {
     this.router.navigate(['/orden/alta-orden'], { queryParams: { clientId } });
   }
-
-  // Volver
-  volver(): void {
-    this.router.navigate(['/cliente']);
-  }
 }
