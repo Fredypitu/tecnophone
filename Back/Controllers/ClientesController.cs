@@ -25,10 +25,11 @@ public class ClientesController : ControllerBase
     }
 
     [HttpGet("paginados")]
-    public async Task<IActionResult> GetClientesPaginados([FromQuery] PaginationRequest request)
+    [ProducesResponseType(typeof(PagedResponse<ClienteDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetPaginados([FromQuery] PaginationRequest request)
     {
-        var result = await _clienteService.GetClientesPaginados(request);
-        return Ok(result);
+        var pagedClientes = await _clienteService.GetClientesPaginadosAsync(request);
+        return Ok(pagedClientes);
     }
 
     [HttpGet("{id}")]

@@ -83,9 +83,12 @@ public class ClienteService : IClienteService
     }
 
 
-    public async Task<PagedResponse<Cliente>> GetClientesPaginados(PaginationRequest request)
+    public async Task<PagedResponse<ClienteDto>> GetClientesPaginadosAsync(PaginationRequest request)
     {
-        return await _unitOfWork.ClienteRepository.GetClientesPaginados(request);
+
+        var pagedClientes = await _unitOfWork.ClienteRepository.GetClientesPaginados(request);
+        var clientesDto = _mapper.Map<IEnumerable<ClienteDto>>(pagedClientes.Data);
+        return new PagedResponse<ClienteDto>(clientesDto.ToList(), pagedClientes.PageNumber, pagedClientes.PageSize, pagedClientes.TotalRecords);
     }
 
     public Task<ClienteDto> GetByDniAsync(string dni)

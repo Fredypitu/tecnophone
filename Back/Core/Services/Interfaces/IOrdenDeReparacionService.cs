@@ -1,4 +1,5 @@
 using Back.Core.DTOs;
+using Back.Core.Entities;
 
 namespace Back.Core.Services.Interfaces;
 
@@ -11,4 +12,6 @@ public interface IOrdenDeReparacionService
         Task DeleteOrdenAsync(int id);
         Task AddOrdenCelularAsync(OrdenDeReparacionCelularDto celularDto);
         Task AddOrdenPcAsync (OrdenDeReparacionPcDto pcDto);
+        Task<PagedResponse<OrdenDeReparacionDto>> GetOrdenesDeReparacionPaginadosAsync(PaginationRequest request);
+
 }

@@ -41,7 +41,7 @@ Frontend
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
 # Compiled output
-/dist
+/Front/dist/
 /tmp
 /out-tsc
 /bazel-out

@@ -10,6 +10,6 @@ public interface IClienteService
     Task AddClienteAsync(ClienteDto clienteDto);
     Task UpdateClienteAsync(ClienteDto clienteDto);
     Task DeleteClienteAsync(int id);
-    Task<PagedResponse<Cliente>> GetClientesPaginados(PaginationRequest request);
+    Task<PagedResponse<ClienteDto>> GetClientesPaginadosAsync(PaginationRequest request);
     Task<ClienteDto> GetByDniAsync(string dni);
 }

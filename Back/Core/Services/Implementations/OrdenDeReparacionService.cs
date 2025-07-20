@@ -43,19 +43,27 @@ public class OrdenDeReparacionService : IOrdenDeReparacionService
 
     public async Task UpdateOrdenAsync(OrdenDeReparacionDto ordenDto)
     {
-        var orden = _mapper.Map<OrdenDeReparacion>(ordenDto);
+        if (ordenDto == null)
+        {
+            throw new ArgumentNullException(nameof(ordenDto));
+        }
+
+        // 1. Obtener la entidad existente de la base de datos.
+        // GetByIdAsync lanzará una excepción si no se encuentra, lo cual es el comportamiento deseado.
+        var orden = await _unitOfWork.OrdenDeReparacionRepository.GetByIdAsync(ordenDto.OrdenDeReparacionId);
+
+        // 2. Mapear los cambios del DTO a la entidad que ya está siendo rastreada por EF Core.
+        _mapper.Map(ordenDto, orden);
         _unitOfWork.OrdenDeReparacionRepository.Update(orden);
         await _unitOfWork.CompleteAsync();
     }
 
     public async Task DeleteOrdenAsync(int id)
     {
+        // GetByIdAsync lanzará una KeyNotFoundException si la orden no existe.
         var orden = await _unitOfWork.OrdenDeReparacionRepository.GetByIdAsync(id);
-        if (orden != null)
-        {
-            _unitOfWork.OrdenDeReparacionRepository.Delete(orden);
-            await _unitOfWork.CompleteAsync();
-        }
+        _unitOfWork.OrdenDeReparacionRepository.Delete(orden);
+        await _unitOfWork.CompleteAsync();
     }
 
     public async Task AddOrdenCelularAsync(OrdenDeReparacionCelularDto celularDto)
@@ -63,6 +71,13 @@ public class OrdenDeReparacionService : IOrdenDeReparacionService
         var orden = _mapper.Map<OrdenDeReparacionCelular>(celularDto);
         await _unitOfWork.OrdenDeReparacionRepository.AddAsync(orden);
         await _unitOfWork.CompleteAsync();
+    }
+
+    public async Task<PagedResponse<OrdenDeReparacionDto>> GetOrdenesDeReparacionPaginadosAsync(PaginationRequest request)
+    {
+        var pagedOrdenes = await _unitOfWork.OrdenDeReparacionRepository.GetOrdenesDeReparacionPaginados(request);
+        var ordenesDto = _mapper.Map<IEnumerable<OrdenDeReparacionDto>>(pagedOrdenes.Data);
+        return new PagedResponse<OrdenDeReparacionDto>(ordenesDto.ToList(), pagedOrdenes.PageNumber, pagedOrdenes.PageSize, pagedOrdenes.TotalRecords);
     }
 
     public async Task AddOrdenPcAsync(OrdenDeReparacionPcDto pcDto)
