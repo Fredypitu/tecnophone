@@ -9,6 +9,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { ReactiveFormsModule  } from '@angular/forms';
 import { EstadoOrdenPipe } from 'src/app/pipes/estado-orden.pipe';
 import { ListarOrdenesComponent } from './listar-ordenes/listar-ordenes.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { ListarOrdenesComponent } from './listar-ordenes/listar-ordenes.componen
     ReactiveFormsModule ,
     MatDatepickerModule,
     MatInputModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    MatDialogModule
 ],
   exports: [
     ListarOrdenesComponent

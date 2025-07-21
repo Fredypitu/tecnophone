@@ -13,12 +13,12 @@ export class AppComponent implements OnInit {
   constructor(private auth: Auth, private router: Router) {}
 
   ngOnInit() {
-/*     onAuthStateChanged(this.auth, (user) => {
+    onAuthStateChanged(this.auth, (user) => {
       if (user) {
         this.router.navigate(['/dashboard']);
       } else {
         this.router.navigate(['/login']);
       }
-    }); */
+    });
   }
 }

@@ -1,0 +1,31 @@
+<!-- edit-cliente-dialog.component.html -->
+<div class="modal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Editar orden</h5>
+        <button type="button" class="btn-close" (click)="onCancel()">
+          <i class="fa fa-close icon"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+          <form class="editar-cliente-form" [formGroup]="editForm">
+            <div class="form-group">
+              <label for="fechaEgreso">Fecha de entrega</label>
+              <input type="text" id="fechaEgreso" placeholder="Ingrese fecha entrega" formControlName="fechaEgreso">
+              <i class="fa fa-user icon"></i>
+            </div>
+            <div class="form-group">
+              <label for="estado">Estado</label>
+              <input type="text" id="estado" placeholder="Modificar estado" formControlName="estado">
+              <i class="fa fa-user icon"></i>
+            </div>
+          </form>
+      </div>
+      <div class="modal-footer">
+        <button  type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+        <button  type="submit" class="btn btn-primary" (click)="onSave()" [disabled]="editForm.invalid">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>

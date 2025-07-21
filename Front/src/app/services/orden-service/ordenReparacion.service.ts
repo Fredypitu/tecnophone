@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { OrdenReparacion } from 'src/app/models/ordenReparacion';
@@ -26,4 +26,17 @@ export class OrdenReparacionService {
     return this.http.get<OrdenReparacion[]>(this.baseUrl+this.myApiUrl);
   }
 
+  // Actualizar un cliente existente
+  updateOrdenReparacion(ordenReparacionId: number, orden: OrdenReparacion): Observable<OrdenReparacion> {
+    debugger
+    return this.http.put<OrdenReparacion>(`${this.baseUrl+this.myApiUrl}/${ordenReparacionId}`, orden);
+  }
+
+    getOrdenesPaginados(pageNumber: number, pageSize: number): Observable<any> {
+      const params = new HttpParams()
+        .set('pageNumber', pageNumber.toString())
+        .set('pageSize', pageSize.toString());
+  
+      return this.http.get(`${this.baseUrl+this.myApiUrl}/paginados`, { params });
+    }
 }
