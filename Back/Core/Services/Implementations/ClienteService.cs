@@ -26,30 +26,26 @@ public class ClienteService : IClienteService
     public async Task<ClienteDto> GetClienteByIdAsync(int id)
     {
         var cliente = await _unitOfWork.ClienteRepository.GetByIdAsync(id);
-        if (cliente == null)
-        {
-            throw new KeyNotFoundException($"Cliente con ID {id} no encontrado.");
-        }
         return _mapper.Map<ClienteDto>(cliente);
     }
 
-    public async Task AddClienteAsync(ClienteDto clienteDto)
+    public async Task<ClienteDto> AddClienteAsync(ClienteDto clienteDto)
     {
         if (clienteDto == null)
         {
             throw new ArgumentNullException(nameof(clienteDto));
         }
 
-        // Verificar si el DNI ya existe
         var existingCliente = await _unitOfWork.ClienteRepository.GetByDniAsync(clienteDto.Dni);
         if (existingCliente != null)
-    {
-        throw new CustomException("El DNI del cliente ya existe.", "DNI_DUPLICADO");
-    }
+        {
+            throw new CustomException("El DNI del cliente ya existe.", "DNI_DUPLICADO");
+        }
 
         var cliente = _mapper.Map<Cliente>(clienteDto);
         await _unitOfWork.ClienteRepository.AddAsync(cliente);
         await _unitOfWork.CompleteAsync();
+        return _mapper.Map<ClienteDto>(cliente);
     }
 
     public async Task UpdateClienteAsync(ClienteDto clienteDto)
@@ -58,12 +54,9 @@ public class ClienteService : IClienteService
         {
             throw new ArgumentNullException(nameof(clienteDto));
         }
-
+        
+        // GetByIdAsync ya lanza KeyNotFoundException si no lo encuentra.
         var cliente = await _unitOfWork.ClienteRepository.GetByIdAsync(clienteDto.ClienteId);
-        if (cliente == null)
-        {
-            throw new KeyNotFoundException($"Cliente con ID {clienteDto.ClienteId} no encontrado.");
-        }
 
         _mapper.Map(clienteDto, cliente); // Actualiza la entidad existente con los datos del DTO
         _unitOfWork.ClienteRepository.Update(cliente);
@@ -72,12 +65,8 @@ public class ClienteService : IClienteService
 
     public async Task DeleteClienteAsync(int id)
     {
+        // GetByIdAsync ya lanza KeyNotFoundException si no lo encuentra.
         var cliente = await _unitOfWork.ClienteRepository.GetByIdAsync(id);
-        if (cliente == null)
-        {
-            throw new KeyNotFoundException($"Cliente con ID {id} no encontrado.");
-        }
-
         _unitOfWork.ClienteRepository.Delete(cliente);
         await _unitOfWork.CompleteAsync();
     }
@@ -91,8 +80,13 @@ public class ClienteService : IClienteService
         return new PagedResponse<ClienteDto>(clientesDto.ToList(), pagedClientes.PageNumber, pagedClientes.PageSize, pagedClientes.TotalRecords);
     }
 
-    public Task<ClienteDto> GetByDniAsync(string dni)
+    public async Task<ClienteDto> GetByDniAsync(string dni)
     {
-        throw new NotImplementedException();
+        var cliente = await _unitOfWork.ClienteRepository.GetByDniAsync(dni);
+        if (cliente == null)
+        {
+            throw new KeyNotFoundException($"Cliente con DNI {dni} no encontrado.");
+        }
+        return _mapper.Map<ClienteDto>(cliente);
     }
 }

@@ -29,31 +29,64 @@ public class OrdenDeReparacionService : IOrdenDeReparacionService
         return _mapper.Map<OrdenDeReparacionDto>(orden);
     }
 
-    public async Task AddOrdenAsync(OrdenDeReparacionDto ordenDto)
-{
-    if (ordenDto == null)
+    public async Task<OrdenDeReparacionDto> AddOrdenAsync(CreateOrdenDto createOrdenDto)
     {
-        throw new ArgumentNullException(nameof(ordenDto), "El DTO de la orden no puede ser nulo.");
-    }
-
-    var orden = _mapper.Map<OrdenDeReparacion>(ordenDto);
-    await _unitOfWork.OrdenDeReparacionRepository.AddAsync(orden);
-    await _unitOfWork.CompleteAsync();
-}
-
-    public async Task UpdateOrdenAsync(OrdenDeReparacionDto ordenDto)
-    {
-        if (ordenDto == null)
+        if (createOrdenDto == null)
         {
-            throw new ArgumentNullException(nameof(ordenDto));
+            throw new ArgumentNullException(nameof(createOrdenDto), "El DTO de la orden no puede ser nulo.");
         }
 
-        // 1. Obtener la entidad existente de la base de datos.
-        // GetByIdAsync lanzará una excepción si no se encuentra, lo cual es el comportamiento deseado.
-        var orden = await _unitOfWork.OrdenDeReparacionRepository.GetByIdAsync(ordenDto.OrdenDeReparacionId);
+        OrdenDeReparacion orden;
+        if (createOrdenDto.TipoDeOrden == Core.Enums.TipoDeOrden.Celular)
+        {
+            orden = _mapper.Map<OrdenDeReparacionCelular>(createOrdenDto);
+        }
+        else if (createOrdenDto.TipoDeOrden == Core.Enums.TipoDeOrden.Pc)
+        {
+            orden = _mapper.Map<OrdenDeReparacionPc>(createOrdenDto);
+        }
+        else
+        {
+            throw new ArgumentException("Tipo de orden no válido.", nameof(createOrdenDto.TipoDeOrden));
+        }
 
-        // 2. Mapear los cambios del DTO a la entidad que ya está siendo rastreada por EF Core.
-        _mapper.Map(ordenDto, orden);
+        await _unitOfWork.OrdenDeReparacionRepository.AddAsync(orden);
+        await _unitOfWork.CompleteAsync();
+        return _mapper.Map<OrdenDeReparacionDto>(orden);
+    }
+
+    public async Task UpdateCelularAsync(int id, OrdenDeReparacionCelularDto celularDto)
+    {
+        if (id != celularDto.OrdenDeReparacionId)
+        {
+            throw new ArgumentException("El ID de la ruta no coincide con el ID del DTO.");
+        }
+
+        var orden = await _unitOfWork.OrdenDeReparacionRepository.GetByIdAsync(id);
+        if (orden is not OrdenDeReparacionCelular)
+        {
+            throw new InvalidOperationException($"La orden {id} no es un celular y no puede ser actualizada con datos de celular.");
+        }
+
+        _mapper.Map(celularDto, orden);
+        _unitOfWork.OrdenDeReparacionRepository.Update(orden);
+        await _unitOfWork.CompleteAsync();
+    }
+
+    public async Task UpdatePcAsync(int id, OrdenDeReparacionPcDto pcDto)
+    {
+        if (id != pcDto.OrdenDeReparacionId)
+        {
+            throw new ArgumentException("El ID de la ruta no coincide con el ID del DTO.");
+        }
+
+        var orden = await _unitOfWork.OrdenDeReparacionRepository.GetByIdAsync(id);
+        if (orden is not OrdenDeReparacionPc)
+        {
+            throw new InvalidOperationException($"La orden {id} no es una PC y no puede ser actualizada con datos de PC.");
+        }
+
+        _mapper.Map(pcDto, orden);
         _unitOfWork.OrdenDeReparacionRepository.Update(orden);
         await _unitOfWork.CompleteAsync();
     }
@@ -66,24 +99,10 @@ public class OrdenDeReparacionService : IOrdenDeReparacionService
         await _unitOfWork.CompleteAsync();
     }
 
-    public async Task AddOrdenCelularAsync(OrdenDeReparacionCelularDto celularDto)
-    {
-        var orden = _mapper.Map<OrdenDeReparacionCelular>(celularDto);
-        await _unitOfWork.OrdenDeReparacionRepository.AddAsync(orden);
-        await _unitOfWork.CompleteAsync();
-    }
-
     public async Task<PagedResponse<OrdenDeReparacionDto>> GetOrdenesDeReparacionPaginadosAsync(PaginationRequest request)
     {
         var pagedOrdenes = await _unitOfWork.OrdenDeReparacionRepository.GetOrdenesDeReparacionPaginados(request);
         var ordenesDto = _mapper.Map<IEnumerable<OrdenDeReparacionDto>>(pagedOrdenes.Data);
         return new PagedResponse<OrdenDeReparacionDto>(ordenesDto.ToList(), pagedOrdenes.PageNumber, pagedOrdenes.PageSize, pagedOrdenes.TotalRecords);
-    }
-
-    public async Task AddOrdenPcAsync(OrdenDeReparacionPcDto pcDto)
-    {
-        var orden = _mapper.Map<OrdenDeReparacionPc>(pcDto);
-        await _unitOfWork.OrdenDeReparacionRepository.AddAsync(orden);
-        await _unitOfWork.CompleteAsync();
     }
 }

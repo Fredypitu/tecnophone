@@ -149,8 +149,8 @@ namespace Back.Migrations
                     b.Property<string>("Patron")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("Pin")
-                        .HasColumnType("int");
+                    b.Property<string>("Pin")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("TarjetaSD")
                         .HasColumnType("bit");

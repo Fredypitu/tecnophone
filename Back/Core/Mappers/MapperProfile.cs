@@ -13,13 +13,12 @@ public MapperProfile()
         CreateMap<OrdenDeReparacionCelular, OrdenDeReparacionCelularDto>().ReverseMap();
         CreateMap<OrdenDeReparacionPc, OrdenDeReparacionPcDto>().ReverseMap();
 
-        // Mapeos adicionales para manejar la herencia
+        // Este mapeo con .Include ya no es necesario para la lógica de actualización
+        // y puede ser confuso. Lo reemplazamos por mapeos explícitos si fueran necesarios en otros lugares.
         CreateMap<OrdenDeReparacionDto, OrdenDeReparacion>()
-        .Include<OrdenDeReparacionCelularDto, OrdenDeReparacionCelular>()
-        .Include<OrdenDeReparacionPcDto, OrdenDeReparacionPc>();
-
-        CreateMap<OrdenDeReparacionCelularDto, OrdenDeReparacionCelular>();
-        CreateMap<OrdenDeReparacionPcDto, OrdenDeReparacionPc>();
+            .IncludeAllDerived(); // Asegura que los DTO derivados se mapeen a entidades derivadas.
+        
+        CreateMap<CreateOrdenDto, OrdenDeReparacionCelular>(); // Necesario para la creación
+        CreateMap<CreateOrdenDto, OrdenDeReparacionPc>(); // Necesario para la creación
     }
 }
-

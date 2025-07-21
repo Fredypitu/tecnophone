@@ -40,9 +40,23 @@ public class ClientesController : ControllerBase
             var cliente = await _clienteService.GetClienteByIdAsync(id);
             return Ok(cliente);
         }
-        catch (KeyNotFoundException)
+        catch (KeyNotFoundException ex)
         {
-            return NotFound();
+            return NotFound(new { Message = ex.Message });
+        }
+    }
+
+    [HttpGet("dni/{dni}")]
+    public async Task<ActionResult<ClienteDto>> GetClienteByDni(string dni)
+    {
+        try
+        {
+            var cliente = await _clienteService.GetByDniAsync(dni);
+            return Ok(cliente);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { Message = ex.Message });
         }
     }
 
@@ -51,8 +65,8 @@ public class ClientesController : ControllerBase
     {
         try
         {
-            await _clienteService.AddClienteAsync(clienteDto);
-            return Ok(new { Message = "Cliente dado de alta con éxito", Cliente = clienteDto });
+            var createdCliente = await _clienteService.AddClienteAsync(clienteDto);
+            return CreatedAtAction(nameof(GetCliente), new { id = createdCliente.ClienteId }, createdCliente);
         }
         catch (CustomException ex)
         {
@@ -77,9 +91,9 @@ public class ClientesController : ControllerBase
             await _clienteService.UpdateClienteAsync(clienteDto);
             return NoContent();
         }
-        catch (KeyNotFoundException)
+        catch (KeyNotFoundException ex)
         {
-            return NotFound();
+            return NotFound(new { Message = ex.Message });
         }
     }
 
@@ -91,9 +105,9 @@ public class ClientesController : ControllerBase
             await _clienteService.DeleteClienteAsync(id);
             return NoContent();
         }
-        catch (KeyNotFoundException)
+        catch (KeyNotFoundException ex)
         {
-            return NotFound();
+            return NotFound(new { Message = ex.Message });
         }
     }
 }

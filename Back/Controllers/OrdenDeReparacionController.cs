@@ -51,55 +51,65 @@ public class OrdenDeReparacionController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateOrden([FromBody] OrdenDeReparacionDto ordenDto)
+    public async Task<IActionResult> CreateOrden([FromBody] CreateOrdenDto createOrdenDto)
     {
-        if (ordenDto == null)
+        if (createOrdenDto == null)
         {
             return BadRequest("El DTO de la orden no puede ser nulo.");
         }
 
         try
         {
-            if (ordenDto.TipoDeOrden == TipoDeOrden.Celular)
-            {
-                var celularDto = _mapper.Map<OrdenDeReparacionCelularDto>(ordenDto);
-                await _ordenService.AddOrdenCelularAsync(celularDto);
-            }
-            else if (ordenDto.TipoDeOrden == TipoDeOrden.Pc)
-            {
-                var pcDto = _mapper.Map<OrdenDeReparacionPcDto>(ordenDto);
-                await _ordenService.AddOrdenPcAsync(pcDto);
-            }
-            else
-            {
-                return BadRequest("Tipo de orden no válido.");
-            }
+            var createdOrden = await _ordenService.AddOrdenAsync(createOrdenDto);
 
-            return Ok();
+            // Retorna 201 Created con la ubicación del nuevo recurso y el objeto creado.
+            return CreatedAtAction(nameof(GetById), new { id = createdOrden.OrdenDeReparacionId }, createdOrden);
+        }
+        catch (ArgumentException ex)
+        {
+            // Captura errores de validación de negocio específicos del servicio.
+            return BadRequest(new { Message = ex.Message });
         }
         catch (Exception ex)
         {
-            return StatusCode(500, ex.Message);
+            // Es una buena práctica no exponer mensajes de excepción internos en producción.
+            return StatusCode(500, "Ocurrió un error interno al crear la orden.");
         }
     }
 
-    [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateOrden(int id, [FromBody] OrdenDeReparacionDto ordenDto)
+    [HttpPut("celular/{id}")]
+    public async Task<IActionResult> UpdateCelular(int id, [FromBody] OrdenDeReparacionCelularDto celularDto)
     {
-        // Asumo que tu OrdenDeReparacionDto tiene una propiedad 'Id'
-        if (id != ordenDto.OrdenDeReparacionId)
-        {
-            return BadRequest(new { Message = "El ID de la ruta no coincide con el ID del cuerpo de la solicitud." });
-        }
-
         try
         {
-            await _ordenService.UpdateOrdenAsync(ordenDto);
+            await _ordenService.UpdateCelularAsync(id, celularDto);
             return NoContent(); // Respuesta estándar para una actualización exitosa
         }
         catch (KeyNotFoundException ex)
         {
             return NotFound(new { Message = ex.Message });
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { Message = ex.Message });
+        }
+    }
+
+    [HttpPut("pc/{id}")]
+    public async Task<IActionResult> UpdatePc(int id, [FromBody] OrdenDeReparacionPcDto pcDto)
+    {
+        try
+        {
+            await _ordenService.UpdatePcAsync(id, pcDto);
+            return NoContent();
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { Message = ex.Message });
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { Message = ex.Message });
         }
     }
 
