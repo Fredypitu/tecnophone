@@ -45,7 +45,11 @@ export class ListarOrdenesComponent implements OnInit {
       next: (response: any) => {
         this.ordenes = response.data;
         this.filteredOrdenes = response.data;
-        this.filteredOrdenes.sort((a, b) => String(a.ordenDeReparacionId).localeCompare(String(b.ordenDeReparacionId)));
+         this.filteredOrdenes.sort((a, b) => {
+        const numA = Number(a.ordenDeReparacionId);
+        const numB = Number(b.ordenDeReparacionId);
+        return numA - numB;
+      });
         this.totalRecords = response.totalRecords;
         this.totalPages = response.totalPages;
       },

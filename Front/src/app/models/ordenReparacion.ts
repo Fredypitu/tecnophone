@@ -1,26 +1,29 @@
 export class OrdenReparacion {
+  // Propiedades Comunes
+  clienteId: string;
   ordenDeReparacionId: number;
+  tipoDeOrden: string;
+  detalleReparacion: string;
   fechaIngreso: Date;
   fechaEgreso?: Date;
-  precio: number;
-  estado: string;
-  detalleReparacion: string;
   presupuesto?: number;
   seña?: number;
   proveedor?: string;
   costoRepuesto?: number;
-  clienteId: string;
-  tipoDeOrden: string;
-  empresa: string;
-  chip: boolean; 
-  tarjetaSD: boolean;
-  diagnosticoCelular: string;
-  pin?: number;
-  patron?: string;
+  precio?: number;
+  estado: string;
+  // Propiedades Específicas de Celular (de OrdenDeReparacionCelularDto)
   nombreMarcaCelular: string;
   nombreModeloCelular: string;
   versionCelular: string;
+  chip: boolean;
+  tarjetaSD: boolean;
   enciende: boolean;
+  empresa: string;
+  pin?: number;
+  patron?: string;
+  diagnosticoCelular: string;
+  // Propiedades Específicas de PC (de OrdenDeReparacionPcDto)
   diagnosticoPc: string;  
   nombreMarcaPc: string;  
   nombreModeloPc: string;  
@@ -59,82 +62,3 @@ export class OrdenReparacion {
         this.versionPc = versionPc;
     }
 }
-/*
-export class OrdenReparacionBase {
-  id?: string;
-  fechaIngreso: Date;
-  fechaEgreso?: Date;
-  precio: number;
-  estado: string;
-  detalleReparacion: string;
-  presupuesto?: number;
-  seña?: number;
-  proveedor?: string;
-  costoRepuesto?: number;
-  clienteId: string;
-  empresa: string;
-
-  constructor(base: {
-    fechaIngreso: Date;
-    precio: number;
-    estado: string;
-    detalleReparacion: string;
-    clienteId: string;
-    empresa: string;
-    fechaEgreso?: Date;
-    presupuesto?: number;
-    seña?: number;
-    proveedor?: string;
-    costoRepuesto?: number;
-  }) {
-    Object.assign(this, base);
-  }
-}
-
-export class OrdenReparacionCelular extends OrdenReparacionBase {
-  tipo: 'celular' = 'celular';
-  chip: boolean;
-  tarjetaSD: boolean;
-  diagnostico: string;
-  pin?: number;
-  patron?: string;
-  marca: string;
-  modelo: string;
-  version: string;
-  enciende: boolean;
-
-  constructor(base: OrdenReparacionBase, celular: {
-    chip: boolean;
-    tarjetaSD: boolean;
-    diagnostico: string;
-    pin?: number;
-    patron?: string;
-    marca: string;
-    modelo: string;
-    version: string;
-    enciende: boolean;
-  }) {
-    super(base);
-    Object.assign(this, celular);
-  }
-}
-
-export class OrdenReparacionPC extends OrdenReparacionBase {
-  tipo: 'pc' = 'pc';
-  diagnostico: string;
-  marca: string;
-  modelo: string;
-  version: string;
-
-  constructor(base: OrdenReparacionBase, pc: {
-    diagnostico: string;
-    marca: string;
-    modelo: string;
-    version: string;
-  }) {
-    super(base);
-    Object.assign(this, pc);
-  }
-}
-
-export type OrdenReparacion = OrdenReparacionCelular | OrdenReparacionPC; */

@@ -8,12 +8,13 @@
     </div>
     
     <form class="form-container" [formGroup]="ordenForm" (ngSubmit)="onSubmit()">
+
         <div class="form-group">
             <label for="fechaIngreso">Fecha de Ingreso</label>
-            <input type="text" id="fechaIngreso" formControlName="fechaIngreso" [value]="getCurrentDate()" readonly>
+            <input type="text" id="fechaIngreso" formControlName="fechaIngreso" readonly>
             <i class="fa fa-calendar icon"></i>
         </div>
-    
+   
         <div class="form-group">
             <label for="estado">Estado</label>
             <select id="estado" formControlName="estado" class="form-control" class="form-select">
@@ -23,21 +24,20 @@
             </select>
         </div>
         <div class="form-group">
-            <label for="precio">Precio</label>
-            <input type="text" id="precio" placeholder="Ingrese precio" formControlName="precio">
-            <i class="fa fa-dollar-sign icon"></i>
-            <div *ngIf="ordenForm.get('precio')?.invalid && (ordenForm.get('precio')?.dirty || ordenForm.get('precio')?.touched)" class="error-message">
-                <div *ngIf="ordenForm.get('precio')?.errors?.['required']">El precio es requerido</div>
-                </div>
-        </div>
-        <div class="form-group">
             <label for="tipoDeOrden">Tipo de Orden</label>
             <select id="tipoDeOrden" formControlName="tipoDeOrden" (change)="onTipoOrdenChange($event)">
                 <option value="celular">Celular</option>
                 <option value="pc">PC</option>
             </select>
         </div>
-
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input type="text" id="precio" placeholder="Ingrese precio" formControlName="precio">
+            <i class="fa fa-dollar-sign icon"></i>
+            <div *ngIf="ordenForm.get('precio')?.invalid && (ordenForm.get('precio')?.dirty || ordenForm.get('precio')?.touched)" class="error-message">
+                <div *ngIf="ordenForm.get('precio')?.errors?.['required']">El precio es requerido</div>
+            </div>
+        </div>
         <div class="form-group">
             <label for="presupuesto">Presupuesto</label>
             <input type="text" id="presupuesto" placeholder="Ingrese el presupuesto" formControlName="presupuesto">

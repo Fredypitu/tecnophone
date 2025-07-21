@@ -61,14 +61,14 @@ export class AltaOrdenComponent  implements OnInit {
       fechaIngreso: [this.getCurrentDate()],
       precio: [''],
       estado: [EstadoOrden.EnReparacion],
-      presupuesto: ['0'],
-      seña: ['0'],
+      presupuesto: [''],
+      seña: [''],
       clienteId: [this.clientId],
       tipoDeOrden: ['celular'],
       empresa: [''],
       chip: [false],
       tarjetaSD: [false],
-      pin: [''],
+      pin: ['0'],
       patron: [''],
       marcaCelular: [''],
       modeloCelular: [''],
@@ -97,7 +97,6 @@ export class AltaOrdenComponent  implements OnInit {
         tipoDeOrden: this.TIPO_ORDEN_MAP[this.tipoOrden],
         estado: this.ESTADO_ORDEN_MAP[this.ordenForm.value.estado as EstadoOrdenAlta]
       };
-
       this.agregarOrdenReparacion(ordenData);
     }
 
