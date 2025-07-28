@@ -1,7 +1,7 @@
+import { OrdenReparacion } from './../../models/ordenReparacion';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { OrdenReparacion } from 'src/app/models/ordenReparacion';
 import { environment } from 'src/environments/environment';
 
 @Injectable({
@@ -21,22 +21,62 @@ export class OrdenReparacionService {
       return this.http.post<OrdenReparacion>(this.baseUrl + this.myApiUrl, ordenReparacion)
   }
 
+  // Obtener un orden por ID
+  getOrdenById(ordenReparacionId: number): Observable<OrdenReparacion> {
+    return this.http.get<OrdenReparacion>(
+      `${this.baseUrl + this.myApiUrl}/${ordenReparacionId}`
+    );
+  }
+
     // Obtener todas las ordenes
   getOrdenesAll(): Observable<OrdenReparacion[]> {
     return this.http.get<OrdenReparacion[]>(this.baseUrl+this.myApiUrl);
   }
 
-  // Actualizar un cliente existente
-  updateOrdenReparacion(ordenReparacionId: number, orden: OrdenReparacion): Observable<OrdenReparacion> {
-    debugger
-    return this.http.put<OrdenReparacion>(`${this.baseUrl+this.myApiUrl}/${ordenReparacionId}`, orden);
+  // Actualizar un orden existente
+    updateOrdenReparacion(ordenReparacionId: number, ordenData: any, tipoDeOrden: '1' | '2'): Observable<any> {
+    const endpointSuffix = tipoDeOrden === '1' ? 'celular' : 'pc';
+    const updateUrl = `${this.baseUrl}${this.myApiUrl}/${endpointSuffix}/${ordenReparacionId}`;
+
+    const payload = {
+      ordenDeReparacionId: ordenData.ordenDeReparacionId,
+      clienteId: ordenData.clienteId,
+      fechaIngreso: ordenData.fechaIngreso,
+      fechaEgreso: ordenData.fechaEgreso,
+      estado: Number(ordenData.estado),
+      precio: ordenData.precio,
+      presupuesto: ordenData.presupuesto,
+      seña: ordenData.seña,
+      detalleReparacion: ordenData.detalleReparacion,
+      tipoDeOrden: tipoDeOrden,
+
+      // Campos específicos del tipo, añadidos condicionalmente
+      ...(tipoDeOrden === '1' ? { // Celular
+        nombreMarcaCelular: ordenData.marcaCelular,
+        nombreModeloCelular: ordenData.modeloCelular,
+        versionCelular: ordenData.versionCelular,
+        empresa: ordenData.empresa,
+        enciende: ordenData.enciende,
+        chip: ordenData.chip,
+        tarjetaSD: ordenData.tarjetaSD,
+        pin: ordenData.pin,
+        patron: ordenData.patron,
+        diagnosticoCelular: ordenData.diagnosticoCelular,
+      } : { // PC
+        nombreMarcaPc: ordenData.marcaPC,
+        nombreModeloPc: ordenData.modeloPC,
+        versionPc: ordenData.versionPC,
+        diagnosticoPc: ordenData.diagnosticoPC,
+      })
+    };
+    return this.http.put(updateUrl, payload);
   }
 
-    getOrdenesPaginados(pageNumber: number, pageSize: number): Observable<any> {
-      const params = new HttpParams()
-        .set('pageNumber', pageNumber.toString())
-        .set('pageSize', pageSize.toString());
-  
-      return this.http.get(`${this.baseUrl+this.myApiUrl}/paginados`, { params });
-    }
+  getOrdenesPaginados(pageNumber: number, pageSize: number): Observable<any> {
+    const params = new HttpParams()
+      .set('pageNumber', pageNumber.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.http.get(`${this.baseUrl+this.myApiUrl}/paginados`, { params });
+  }
 }

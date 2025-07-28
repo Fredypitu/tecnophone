@@ -1,31 +1,127 @@
-<!-- edit-cliente-dialog.component.html -->
 <div class="modal">
   <div class="modal-dialog">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h5 class="modal-title">Editar orden</h5>
-        <button type="button" class="btn-close" (click)="onCancel()">
-          <i class="fa fa-close icon"></i>
-        </button>
+        <h5 class="modal-title">Editar Orden N° {{ data.orden.ordenDeReparacionId }} - Cliente: {{ data.orden.clienteId }}</h5>
+        <button class="btn-close" (click)="onCancel()">x</button>
       </div>
+
       <div class="modal-body">
-          <form class="editar-cliente-form" [formGroup]="editForm">
+        <form *ngIf="editForm" [formGroup]="editForm" class="editar-form">
+        <div class="form-group">
+            <label for="fechaIngreso">Fecha de Ingreso</label>
+            <input type="text" id="fechaIngreso" formControlName="fechaIngreso" readonly>
+            <i class="fa fa-calendar icon"></i>
+        </div>
+        <div class="form-group">
+          <label for="estado">Estado</label>
+          <select id="estado" formControlName="estado" class="form-control" class="form-select">
+            <option *ngFor="let estado of estadosOrdenLegibles" [value]="estado.codigo">
+              {{ estado.texto }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+            <label for="fechaEgreso">Fecha de Egreso</label>
+            <input type="date" id="fechaEgreso" formControlName="fechaEgreso" readonly>
+            <i class="fa fa-calendar icon"></i>
+        </div>
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input type="number" id="precio" placeholder="Ingrese precio" formControlName="precio">
+            <i class="fa fa-dollar-sign icon"></i>
+<!--             <div *ngIf="ordenForm.get('precio')?.invalid && (ordenForm.get('precio')?.dirty || ordenForm.get('precio')?.touched)" class="error-message">
+                <div *ngIf="ordenForm.get('precio')?.errors?.['required']">El precio es requerido</div>
+            </div> -->
+        </div>
+        <div class="form-group">
+            <label for="presupuesto">Presupuesto</label>
+            <input type="number" id="presupuesto" placeholder="Ingrese el presupuesto" formControlName="presupuesto">
+            <i class="fa fa-dollar-sign icon"></i>
+        </div>
+        <div class="form-group">
+            <label for="seña">Seña</label>
+            <input type="number" id="seña" placeholder="Ingrese la seña" formControlName="seña">
+            <i class="fa fa-dollar-sign icon"></i>
+        </div>
+        <div *ngIf="tipoOrden === 'celular'" class="orden-grid-container">
+          <div class="form-group">
+                <label for="marcaCelular">Marca</label>
+                <input type="text" id="marcaCelular" placeholder="Ingrese la marca" formControlName="marcaCelular">
+            </div>
+        
             <div class="form-group">
-              <label for="fechaEgreso">Fecha de entrega</label>
-              <input type="text" id="fechaEgreso" placeholder="Ingrese fecha entrega" formControlName="fechaEgreso">
-              <i class="fa fa-user icon"></i>
+                <label for="modeloCelular">Modelo</label>
+                <input type="text" id="modeloCelular" placeholder="Ingrese el modelo" formControlName="modeloCelular">
             </div>
             <div class="form-group">
-              <label for="estado">Estado</label>
-              <input type="text" id="estado" placeholder="Modificar estado" formControlName="estado">
-              <i class="fa fa-user icon"></i>
+                <label for="versionCelular">Versión</label>
+                <input type="text" id="versionCelular" placeholder="Ingrese la versión" formControlName="versionCelular">
             </div>
-          </form>
-      </div>
-      <div class="modal-footer">
-        <button  type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
-        <button  type="submit" class="btn btn-primary" (click)="onSave()" [disabled]="editForm.invalid">Guardar</button>
+            <div class="form-group">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" placeholder="Ingrese la empresa" formControlName="empresa">
+            </div>
+            <div class="form-group ">
+                <label for="pin">Pin</label>
+                <input type="text" id="pin" placeholder="Ingrese el pin" formControlName="pin">
+            </div>
+            <div class="form-group">
+                <label for="patron">Patrón</label>
+                <input type="text" id="patron" placeholder="Ingrese el patrón" formControlName="patron">
+            </div>  
+            <div class="form-group form-group-checkbox">
+                <input type="checkbox" id="enciende" formControlName="enciende">
+                <label for="enciende">Enciende</label>
+            </div>
+
+            <div class="form-group form-group-checkbox">
+                <input type="checkbox" id="chip" formControlName="chip">
+                <label for="chip">Chip</label>
+            </div>
+
+            <div class="form-group form-group-checkbox">
+                <input type="checkbox" id="tarjetaSD" formControlName="tarjetaSD">
+                <label for="tarjetaSD">Tarjeta SD</label>
+            </div>   
+            <div class="form-group textarea-group">
+                <label for="diagnosticoCelular">Diagnóstico Celular</label>
+                <textarea id="diagnosticoCelular" placeholder="Ingrese el diagnóstico del celular" formControlName="diagnosticoCelular"></textarea>
+            </div>
+        </div>
+        <div *ngIf="tipoOrden === 'pc'" class="orden-grid-container">
+           <div class="form-group">
+                <label for="marcaPC">Marca PC</label>
+                <input type="text" id="marcaPC" placeholder="Ingrese la marca de la PC" formControlName="marcaPC">
+            </div>
+
+            <div class="form-group">
+                <label for="modeloPC">Modelo PC</label>
+                <input type="text" id="modeloPC" placeholder="Ingrese el modelo de la PC" formControlName="modeloPC">
+            </div>
+
+            <div class="form-group">
+                <label for="versionPC">Versión PC</label>
+                <input type="text" id="versionPC" placeholder="Ingrese la versión de la PC" formControlName="versionPC">
+            </div>
+                <div class="form-group textarea-group">
+                <label for="diagnosticoPC">Diagnóstico PC</label>
+                <textarea id="diagnosticoPC" placeholder="Ingrese el diagnóstico de la PC" formControlName="diagnosticoPC"></textarea>
+            </div>
+            <div class="form-group textarea-group" style="grid-column: span 3;">
+              <label for="detalleReparacion">Observaciones de la reparación</label>
+              <textarea id="detalleReparacion" placeholder="Ingrese el detalle de la reparación" formControlName="detalleReparacion"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+          <button  type="button" class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+          <button  type="submit" class="btn btn-primary" (click)="onSave()" [disabled]="editForm.invalid">Guardar</button>
+        </div>
+        </form>
       </div>
     </div>
   </div>
 </div>
+
+

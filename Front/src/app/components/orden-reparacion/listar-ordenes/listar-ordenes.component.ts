@@ -71,19 +71,19 @@ export class ListarOrdenesComponent implements OnInit {
 
   openEditDialog(orden: OrdenReparacion): void {
     const dialogRef = this.dialog.open(EditOrdenDialogComponent, {
-      data: { orden },
-    });
+    data: { orden },
+  });
 
-    dialogRef.afterClosed().subscribe((result) => {
-      if (result) {
-        this.ordenService
-          .updateOrdenReparacion(orden.ordenDeReparacionId, result)
-          .subscribe({
-            next: () => {
-              this.obtenerOrdenes();
-            },
-            error: (err) => console.error('Error al actualizar la orden:', err),
-          });
+  dialogRef.afterClosed().subscribe((result) => {
+    if (result) {
+      this.ordenService
+        .updateOrdenReparacion(orden.ordenDeReparacionId, result, orden.tipoDeOrden)
+        .subscribe({
+          next: () => {
+            this.obtenerOrdenes();
+          },
+          error: (err) => console.error('Error al actualizar la orden:', err),
+        });
       }
     });
   }

@@ -1,9 +1,8 @@
-// edit-cliente-dialog.component.ts
+import { OrdenReparacion } from './../../models/ordenReparacion';
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { OrdenReparacion } from 'src/app/models/ordenReparacion';
-import { EstadoOrden } from 'src/app/models/estadoOrden';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 
 @Component({
   selector: 'app-edit-orden-dialog',
@@ -12,20 +11,69 @@ import { EstadoOrden } from 'src/app/models/estadoOrden';
 })
 export class EditOrdenDialogComponent implements OnInit {
   editForm!: FormGroup;
+  tipoOrden: 'celular' | 'pc' = 'celular';
+  estadosOrdenLegibles = [
+    { codigo: 0, texto: 'En reparación' },
+    { codigo: 1, texto: 'Esperando repuestos' },
+    { codigo: 2, texto: 'Reparado' },
+    { codigo: 3, texto: 'Sin solución' },
+    { codigo: 4, texto: 'Entregado' }
+  ];
 
   constructor(
+    private ordenService: OrdenReparacionService,
     private fb: FormBuilder,
     public dialogRef: MatDialogRef<EditOrdenDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { orden: OrdenReparacion }
   ) {}
 
   ngOnInit(): void {
-    this.editForm = this.fb.group({
-      fechaEgreso: [this.data.orden.fechaEgreso],
-      EstadoOrden: [this.data.orden.estado],
+    this.getOrdenDetails(this.data.orden.ordenDeReparacionId);
+  }
+
+  getOrdenDetails(id: number): void {
+    this.ordenService.getOrdenById(id).subscribe({
+      next: (ordenCompleta) => {
+
+        this.tipoOrden = ordenCompleta.tipoDeOrden === '1' ? 'celular' : 'pc';
+        this.initForm(ordenCompleta);
+      },
+      error: (err) => {
+        console.error('Error al obtener los detalles de la orden', err);
+
+        this.dialogRef.close();
+      }
     });
   }
 
+  initForm(orden: OrdenReparacion): void {
+    this.editForm = this.fb.group({
+      ordenDeReparacionId: [orden.ordenDeReparacionId],
+      fechaIngreso: [orden.fechaIngreso],
+      fechaEgreso: [orden.fechaEgreso || null],
+      precio: [orden.precio, Validators.required],
+      estado: [orden.estado, Validators.required],
+      presupuesto: [orden.presupuesto],
+      seña: [orden.seña],
+      clienteId: [orden.clienteId],
+      empresa: [orden.empresa],
+      chip: [orden.chip],
+      tarjetaSD: [orden.tarjetaSD],
+      pin: [orden.pin],
+      patron: [orden.patron],
+      marcaCelular: [orden.nombreMarcaCelular],
+      modeloCelular: [orden.nombreModeloCelular],
+      versionCelular: [orden.versionCelular],
+      enciende: [orden.enciende],
+      diagnosticoCelular: [orden.diagnosticoCelular],
+      detalleReparacion: [orden.detalleReparacion],
+      diagnosticoPC: [orden.diagnosticoPc],
+      marcaPC: [orden.nombreMarcaPc],
+      modeloPC: [orden.nombreModeloPc],
+      versionPC: [orden.versionPc],
+    });
+  }
+  
   onSave(): void {
     if (this.editForm.valid) {
       this.dialogRef.close(this.editForm.value);
