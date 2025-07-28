@@ -11,9 +11,6 @@ public class CreateOrdenDto
 {
     // Propiedades Comunes
     public int ClienteId { get; set; }
-    public int OrdenDeReparacionId { get; set; }
-    public DateTime FechaIngreso { get; set; }
-
     public TipoDeOrden TipoDeOrden { get; set; }
     public string? DetalleReparacion { get; set; } // O una descripción inicial del problema
     public string? Observaciones { get; set; }

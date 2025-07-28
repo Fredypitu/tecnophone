@@ -8,9 +8,14 @@ namespace Back.Infrastructure.Repositories;
 public class OrdenDeReparacionRepository : BaseRepository<OrdenDeReparacion>, IOrdenDeReparacionRepository
 {
     public OrdenDeReparacionRepository(ApplicationDbContext context) : base(context) { }
-
+    
+    public async Task<OrdenDeReparacion?> GetOrdenByIdConDetallesAsync(int id)
+    {
+        return await _context.OrdenesDeReparacion.FirstOrDefaultAsync(o => o.OrdenDeReparacionId == id);
+    }
     public async Task<PagedResponse<OrdenDeReparacion>> GetOrdenesDeReparacionPaginados(PaginationRequest request)
     {
+        // Los Include no son necesarios aquí tampoco.
         var query = _context.OrdenesDeReparacion.AsQueryable();
 
         var totalRecords = await query.CountAsync();

@@ -25,7 +25,9 @@ public class OrdenDeReparacionService : IOrdenDeReparacionService
 
     public async Task<OrdenDeReparacionDto> GetOrdenByIdAsync(int id)
     {
-        var orden = await _unitOfWork.OrdenDeReparacionRepository.GetByIdAsync(id);
+        var orden = await _unitOfWork.OrdenDeReparacionRepository.GetOrdenByIdConDetallesAsync(id);
+        if (orden == null) throw new KeyNotFoundException($"No se encontró la orden con ID {id}");
+
         return _mapper.Map<OrdenDeReparacionDto>(orden);
     }
 

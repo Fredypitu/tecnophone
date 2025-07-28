@@ -5,7 +5,7 @@ namespace Back.Core.Entities;
 public class OrdenDeReparacion
 {
     public int OrdenDeReparacionId { get; set; }
-    public DateTime FechaIngreso { get; set; }
+    public DateTime FechaIngreso { get; set; } = DateTime.UtcNow;
     public DateTime? FechaEgreso { get; set; }
     public double Precio { get; set; }
     public EstadoOrden Estado { get; set; } = EstadoOrden.EnReparacion;

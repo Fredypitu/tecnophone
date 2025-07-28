@@ -7,17 +7,19 @@ public class MapperProfile : Profile
 {
 public MapperProfile()
     {
-        // Mapeos existentes
         CreateMap<Cliente, ClienteDto>().ReverseMap();
-        CreateMap<OrdenDeReparacion, OrdenDeReparacionDto>().ReverseMap();
+
+        // Mapeo de Entidad a DTO con herencia
+        CreateMap<OrdenDeReparacion, OrdenDeReparacionDto>()
+            .Include<OrdenDeReparacionCelular, OrdenDeReparacionCelularDto>()
+            .Include<OrdenDeReparacionPc, OrdenDeReparacionPcDto>();
         CreateMap<OrdenDeReparacionCelular, OrdenDeReparacionCelularDto>().ReverseMap();
         CreateMap<OrdenDeReparacionPc, OrdenDeReparacionPcDto>().ReverseMap();
 
-        // Este mapeo con .Include ya no es necesario para la lógica de actualización
-        // y puede ser confuso. Lo reemplazamos por mapeos explícitos si fueran necesarios en otros lugares.
+        // Mapeo de DTO a Entidad con herencia
         CreateMap<OrdenDeReparacionDto, OrdenDeReparacion>()
-            .IncludeAllDerived(); // Asegura que los DTO derivados se mapeen a entidades derivadas.
-        
+            .IncludeAllDerived();
+
         CreateMap<CreateOrdenDto, OrdenDeReparacionCelular>(); // Necesario para la creación
         CreateMap<CreateOrdenDto, OrdenDeReparacionPc>(); // Necesario para la creación
     }
