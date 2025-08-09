@@ -1,10 +1,22 @@
-namespace Back.Core.Enums;
+using System.ComponentModel.DataAnnotations;
 
-public enum EstadoOrden
+namespace Back.Core.Enums
 {
-    EnReparacion,
-    EnEsperaDeRepuesto,
-    Arreglado,
-    SinSolucion,
-    Entregado
+    public enum EstadoOrden
+    {
+        [Display(Name = "En reparación")]
+        EnReparacion,
+
+        [Display(Name = "En espera de repuesto")]
+        EnEsperaDeRepuesto,
+
+        [Display(Name = "Arreglado")]
+        Arreglado,
+
+        [Display(Name = "Sin solución")]
+        SinSolucion,
+
+        [Display(Name = "Entregado")]
+        Entregado
+    }
 }

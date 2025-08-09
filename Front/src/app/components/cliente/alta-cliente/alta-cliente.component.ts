@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Cliente } from 'src/app/models/cliente';
 import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-alta-cliente',
@@ -15,7 +16,8 @@ export class AltaClienteComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private clienteService: ClienteService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private router: Router
   ) {
     this.clienteForm = this.fb.group({});
   }
@@ -71,7 +73,7 @@ export class AltaClienteComponent implements OnInit {
 
   private handleSuccess(): void {
     this.clienteForm.reset();
-    // Aquí puedes agregar redirección si es necesario
+    this.router.navigate(['/cliente/listar-clientes']);
   }
 
   private handleError(err: any): void {
@@ -89,7 +91,6 @@ export class AltaClienteComponent implements OnInit {
 
   onCancel(): void {
     this.clienteForm.reset();
-    // Agregar redirección si es necesario
   }
 }
 

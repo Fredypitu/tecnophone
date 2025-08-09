@@ -13,7 +13,6 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 })
 export class ListarOrdenesComponent implements OnInit {
   ordenes: OrdenReparacion[] = [];
-  filteredOrdenes: OrdenReparacion[] = []; 
   searchForm: FormGroup; 
   pageNumber = 1;
   pageSize = 10;
@@ -35,21 +34,17 @@ export class ListarOrdenesComponent implements OnInit {
     this.searchForm
       .get('searchTerm')
       ?.valueChanges.pipe(debounceTime(300), distinctUntilChanged())
-      .subscribe((term) => {
-        this.filtrarOrdenes(term);
+      .subscribe(() => {
+        this.pageNumber = 1; // Reiniciar a la primera página en cada nueva búsqueda
+        this.obtenerOrdenes();
       });
   }
 
   obtenerOrdenes() {
-    this.ordenService.getOrdenesPaginados(this.pageNumber, this.pageSize).subscribe({
+    const searchTerm = this.searchForm.get('searchTerm')?.value || '';
+    this.ordenService.getOrdenesPaginados(this.pageNumber, this.pageSize, searchTerm).subscribe({
       next: (response: any) => {
         this.ordenes = response.data;
-        this.filteredOrdenes = response.data;
-         this.filteredOrdenes.sort((a, b) => {
-        const numA = Number(a.ordenDeReparacionId);
-        const numB = Number(b.ordenDeReparacionId);
-        return numA - numB;
-      });
         this.totalRecords = response.totalRecords;
         this.totalPages = response.totalPages;
       },
@@ -57,16 +52,6 @@ export class ListarOrdenesComponent implements OnInit {
         console.error('Error al cargar órdenes', error);
       },
     });
-  }
-
-    filtrarOrdenes(termino: string) {
-    if (!termino) {
-      this.filteredOrdenes = this.ordenes;
-      return;
-    }
-    this.filteredOrdenes = this.ordenes.filter((orden) =>
-      orden.ordenDeReparacionId.toString().toLowerCase().includes(termino.toLowerCase())
-    );
   }
 
   openEditDialog(orden: OrdenReparacion): void {
@@ -93,21 +78,15 @@ export class ListarOrdenesComponent implements OnInit {
     this.obtenerOrdenes();
   }
 
-  obtenerClaseEstado(estado: string | number): string {
-    const estadoNum = typeof estado === 'string' ? Number(estado) : estado;
-    switch (estadoNum) {
-      case 0:
-        return 'en-reparacion';
-      case 1:
-        return 'espera-repuesto';
-      case 2:
-        return 'arreglado';
-      case 3:
-        return 'sin-solucion';
-      case 4:
-        return 'entregado';
-      default:
-        return '';
-    }
+  obtenerClaseEstado(estado: number | string): string {
+    const clases: { [key: number]: string } = {
+      0: 'en-reparacion',
+      1: 'espera-repuesto',
+      2: 'arreglado',
+      3: 'sin-solucion',
+      4: 'entregado',
+    };
+
+    return clases[+estado] ?? '';
   }
 }

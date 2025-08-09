@@ -15,7 +15,6 @@ import { EditClienteDialogComponent } from 'src/app/shared/edit-cliente-dialog/e
 })
 export class ListarClientesComponent implements OnInit {
   clientes: Cliente[] = [];
-  filteredClientes: Cliente[] = [];
   searchForm: FormGroup;
   pageNumber = 1;
   pageSize = 10;
@@ -34,20 +33,20 @@ export class ListarClientesComponent implements OnInit {
     // Escuchar cambios en el campo de búsqueda
     this.searchForm.get('searchTerm')?.valueChanges
       .pipe(
-        debounceTime(300),
+        debounceTime(400), // Damos un poco más de tiempo antes de llamar al servidor
         distinctUntilChanged()
       )
       .subscribe(term => {
-        this.filtrarClientes(term);
+        this.pageNumber = 1; // Reiniciamos a la primera página en cada nueva búsqueda
+        this.obtenerClientes(); // Volvemos a llamar a la API con el término de búsqueda
       });
   }
 
     obtenerClientes(): void {
-      this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize).subscribe({
+      const searchTerm = this.searchForm.get('searchTerm')?.value || '';
+      this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize, searchTerm).subscribe({
         next: (response: any) => {
-          this.clientes = response.data;
-          this.filteredClientes = response.data;
-          this.filteredClientes.sort((a, b) => a.dni.localeCompare(b.dni));
+          this.clientes = response.data; // La API ya devuelve los datos filtrados y paginados
           this.totalRecords = response.totalRecords;
           this.totalPages = response.totalPages;
         },
@@ -65,13 +64,6 @@ export class ListarClientesComponent implements OnInit {
       this.obtenerClientes();
     }
 
-    // Filtrar clientes por DNI
-    filtrarClientes(term: string): void {
-      this.filteredClientes = this.clientes.filter(cliente =>
-        cliente.dni.toLowerCase().includes(term.toLowerCase())
-      );
-  }
-
   openEditDialog(cliente: Cliente): void {
     const dialogRef = this.dialog.open(EditClienteDialogComponent, {
       data: { cliente }
@@ -79,7 +71,8 @@ export class ListarClientesComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.clienteService.updateCliente(result.clienteId, result).subscribe(updatedCliente => {
+        // Al cerrar el diálogo después de una edición, simplemente recargamos los datos.
+        this.clienteService.updateCliente(result.clienteId, result).subscribe(() => {
           this.obtenerClientes();
         });
       }
@@ -91,16 +84,11 @@ export class ListarClientesComponent implements OnInit {
     if (confirm('¿Estás seguro de que deseas eliminar este cliente?')) {
       this.clienteService.deleteCliente(cliente.clienteId).subscribe({
         next: () => {
-          // Eliminar el cliente de la lista local
-          this.clientes = this.clientes.filter(c => c.clienteId !== cliente.clienteId);
           console.log('Cliente eliminado:', cliente);
+          this.obtenerClientes(); // Recargamos la lista para reflejar el cambio.
         },
         error: (error) => {
           console.error('Error al eliminar cliente:', error);
-        },
-        complete: () => {
-          console.log('Operación de eliminación completada');
-          this.obtenerClientes();
         }
       });
     }

@@ -1,8 +1,8 @@
 <div class="container">
-    
+
     <!-- Sección de búsqueda dinámica -->
     <div class="search-container">
-        <h1>Listado de clientes</h1>
+        <h1>Datos del cliente</h1>
         <form [formGroup]="searchForm">
             <div class="input-group">
                 <input type="text" formControlName="searchTerm" placeholder="Buscar por DNI" />
@@ -16,6 +16,8 @@
         <table>
             <thead>
                 <tr>
+                    <th>Id</th>
+                    <th>DNI</th>
                     <th>Nombre</th>
                     <th>Apellido</th>
                     <th>Email</th>
@@ -27,14 +29,16 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let cliente of filteredClientes">
+                <tr *ngFor="let cliente of clientes">
+                    <td>{{ cliente.clienteId }}</td>
+                    <td>{{ cliente.dni }}</td>
                     <td>{{ cliente.nombre }}</td>
                     <td>{{ cliente.apellido }}</td>
                     <td>{{ cliente.email }}</td>
                     <td>{{ cliente.telefono }}</td>
                     <td>{{ cliente.direccion }}</td>
                     <td class="actions">
-                        <i class="fas fa-plus" (click)="navigateToAltaOrden(cliente.clienteId)"></i>
+                        <i class="fas fa-plus-circle" (click)="navigateToAltaOrden(cliente.clienteId)"></i>
                     </td>
                     <td class="actions">
                         <i class="fas fa-edit" (click)="openEditDialog(cliente)"></i>
@@ -59,10 +63,7 @@
               [disabled]="pageNumber === totalPages"
             >
               <i class="fas fa-chevron-right"></i></button>
-              <!-- Botón de volver -->
-              <button class="btn-volver" routerLink="/cliente"> 
-                    <i class="fas fa-arrow-left"></i> Volver
-                </button>
-            </div>
+        </div>
     </div>
+
 </div>

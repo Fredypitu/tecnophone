@@ -80,7 +80,6 @@ namespace Back.Migrations
                         .HasColumnType("float");
 
                     b.Property<string>("DetalleReparacion")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Estado")
@@ -132,18 +131,15 @@ namespace Back.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Empresa")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("Enciende")
                         .HasColumnType("bit");
 
                     b.Property<string>("NombreMarcaCelular")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NombreModeloCelular")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Patron")
@@ -156,7 +152,6 @@ namespace Back.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("VersionCelular")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasDiscriminator().HasValue("Celular");
@@ -171,15 +166,12 @@ namespace Back.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NombreMarcaPc")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NombreModeloPc")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("VersionPc")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasDiscriminator().HasValue("Pc");
