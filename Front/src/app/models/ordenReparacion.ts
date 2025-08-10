@@ -4,10 +4,12 @@ export interface OrdenReparacion {
   // Propiedades Comunes / Obligatorias
   ordenDeReparacionId: number;
   clienteId: number;
-  tipoDeOrden: '1' | '2'; // '1' para Celular, '2' para PC
   fechaIngreso: Date;
+  tipoDeOrden: 1 | 2;
   estado: EstadoOrden | number; // Usar el enum para más claridad
-  precio: number;
+  precio?: number;
+  estadoNombre: string;
+
 
   // Propiedades Comunes / Opcionales
   detalleReparacion?: string;
@@ -21,12 +23,12 @@ export interface OrdenReparacion {
   nombreMarcaCelular?: string;
   nombreModeloCelular?: string;
   versionCelular?: string;
-  chip?: boolean;
-  tarjetaSD?: boolean;
-  enciende?: boolean;
   empresa?: string;
   pin?: number;
   patron?: string;
+  enciende?: boolean;
+  chip?: boolean;
+  tarjetaSD?: boolean;
   diagnosticoCelular?: string;
 
   // Propiedades Específicas de PC (de OrdenDeReparacionPcDto)

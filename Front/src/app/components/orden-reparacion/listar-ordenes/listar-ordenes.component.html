@@ -30,8 +30,8 @@
 
                     <td>{{ orden.ordenDeReparacionId }}</td>
                     <td>{{ orden.fechaIngreso | date:'dd-MM-yyyy' }}</td>
-                    <td>{{ orden.tipoDeOrden == '1' ? 'Celular' : (orden.tipoDeOrden == '2' ? 'PC' : 'Tipo desconocido') }}</td>
-                    <td><span class="estado" [ngClass]="obtenerClaseEstado(orden.estado)">{{ orden.estado  }}</span></td>
+                    <td>{{ orden.tipoDeOrden === 1 ? 'Celular' :  'PC' }}</td>
+                    <td><span class="estado" [ngClass]="obtenerClaseEstado(orden.estadoNombre)">{{ orden.estadoNombre }}</span></td>
                     <td>{{ orden.fechaEgreso | date:'dd-MM-yyyy' }}</td>
                     <td class="actions">
                         <i class="fas fa-edit" (click)="openEditDialog(orden)"></i>

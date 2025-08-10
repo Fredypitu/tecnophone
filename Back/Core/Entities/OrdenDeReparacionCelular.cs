@@ -11,5 +11,5 @@ public class OrdenDeReparacionCelular : OrdenDeReparacion
     public bool Enciende { get; set; }
     public bool Chip { get; set; }
     public bool TarjetaSD { get; set; }
-    public required string DiagnosticoCelular { get; set; }
+    public string? DiagnosticoCelular { get; set; }
 }

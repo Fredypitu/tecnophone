@@ -1,22 +1,19 @@
 <div class="modal">
   <div class="modal-dialog">
     <div class="modal-content">
-
       <div class="modal-header">
         <h5 class="modal-title">Editar Orden N° {{ data.orden.ordenDeReparacionId }} - Cliente: {{ data.orden.clienteId }}</h5>
-        <button class="btn-close" (click)="onCancel()">x</button>
       </div>
-
       <div class="modal-body">
-        <form *ngIf="editForm" [formGroup]="editForm" class="editar-form">
+        <form class="editar-form" [formGroup]="editForm">
         <div class="form-group">
-            <label for="fechaIngreso">Fecha de Ingreso</label>
-            <input type="text" id="fechaIngreso" formControlName="fechaIngreso" readonly>
-            <i class="fa fa-calendar icon"></i>
+          <label for="fechaIngreso">Fecha de Ingreso</label>
+          <span class="form-control">{{ fechaIngreso | date:'dd-MM-yyyy' }}</span>
+          <i class="fa fa-calendar icon"></i>
         </div>
         <div class="form-group">
           <label for="estado">Estado</label>
-          <select id="estado" formControlName="estado" class="form-control" class="form-select">
+          <select id="estado" formControlName="estado" class="form-select">
             <option *ngFor="let estado of estadosOrdenLegibles" [value]="estado.codigo">
               {{ estado.texto }}
             </option>
@@ -24,16 +21,13 @@
         </div>
         <div class="form-group">
             <label for="fechaEgreso">Fecha de Egreso</label>
-            <input type="date" id="fechaEgreso" formControlName="fechaEgreso" readonly>
+            <input type="date" id="fechaEgreso" formControlName="fechaEgreso">
             <i class="fa fa-calendar icon"></i>
         </div>
         <div class="form-group">
             <label for="precio">Precio</label>
             <input type="number" id="precio" placeholder="Ingrese precio" formControlName="precio">
             <i class="fa fa-dollar-sign icon"></i>
-<!--             <div *ngIf="ordenForm.get('precio')?.invalid && (ordenForm.get('precio')?.dirty || ordenForm.get('precio')?.touched)" class="error-message">
-                <div *ngIf="ordenForm.get('precio')?.errors?.['required']">El precio es requerido</div>
-            </div> -->
         </div>
         <div class="form-group">
             <label for="presupuesto">Presupuesto</label>

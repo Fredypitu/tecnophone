@@ -12,6 +12,7 @@ import { OrdenReparacionService } from 'src/app/services/orden-service/ordenRepa
 export class EditOrdenDialogComponent implements OnInit {
   editForm!: FormGroup;
   tipoOrden: 'celular' | 'pc' = 'celular';
+  fechaIngreso: Date = new Date();
   estadosOrdenLegibles = [
     { codigo: 0, texto: 'En reparación' },
     { codigo: 1, texto: 'Esperando repuestos' },
@@ -29,13 +30,14 @@ export class EditOrdenDialogComponent implements OnInit {
 
   ngOnInit(): void {
     this.getOrdenDetails(this.data.orden.ordenDeReparacionId);
+    this.fechaIngreso = this.data.orden.fechaIngreso;
   }
 
   getOrdenDetails(id: number): void {
     this.ordenService.getOrdenById(id).subscribe({
       next: (ordenCompleta) => {
 
-        this.tipoOrden = ordenCompleta.tipoDeOrden === '1' ? 'celular' : 'pc';
+        this.tipoOrden = ordenCompleta.tipoDeOrden === 1 ? 'celular' : 'pc';
         this.initForm(ordenCompleta);
       },
       error: (err) => {

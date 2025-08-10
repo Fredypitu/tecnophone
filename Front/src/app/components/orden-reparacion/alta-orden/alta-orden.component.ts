@@ -1,6 +1,6 @@
-import { OrdenReparacion } from './../../../models/ordenReparacion';
+import { OrdenReparacion } from 'src/app/models/ordenReparacion';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { EstadoOrden, EstadoOrdenAlta } from 'src/app/models/estadoOrden';
@@ -11,11 +11,12 @@ import { OrdenReparacionService } from 'src/app/services/orden-service/ordenRepa
   templateUrl: './alta-orden.component.html',
   styleUrls: ['./alta-orden.component.scss']
 })
-export class AltaOrdenComponent  implements OnInit {
+export class AltaOrdenComponent implements OnInit {
   ordenForm: FormGroup;
   tipoOrden: 'celular' | 'pc' = 'celular';
   clientId: string | null = null;
   estados = EstadoOrdenAlta;
+
   private readonly ESTADO_ORDEN_MAP: Record<EstadoOrdenAlta, number> = {
     [EstadoOrdenAlta.EnReparacion]: 0,
     [EstadoOrdenAlta.EnEsperaDeRepuesto]: 1,
@@ -51,107 +52,135 @@ export class AltaOrdenComponent  implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      this.clientId = params['clientId'] || '';
+      this.clientId = params['clientId'] || null;
+      this.initForm();
     });
-    this.initForm();
   }
 
   private initForm(): void {
     this.ordenForm = this.fb.group({
+      clienteId: [this.clientId],
       fechaIngreso: [this.getCurrentDate()],
-      precio: [''],
+      tipoDeOrden: ['celular'],
       estado: [EstadoOrden.EnReparacion],
+      precio: [''],
       presupuesto: [''],
       seña: [''],
-      clienteId: [this.clientId],
-      tipoDeOrden: ['celular'],
       empresa: [''],
-      chip: [false],
-      tarjetaSD: [false],
-      pin: ['0'],
       patron: [''],
       marcaCelular: [''],
       modeloCelular: [''],
       versionCelular: [''],
       enciende: [false],
+      chip: [false],
+      tarjetaSD: [false],
+      pin: ['0'],
       diagnosticoCelular: [''],
-      detalleReparacion: [''],
       diagnosticoPC: [''],
       marcaPC: [''],
       modeloPC: [''],
-      versionPC: ['']
-  })};
+      versionPC: [''],
+      detalleReparacion: ['']
+    });
 
+    const tipoInicial = (this.ordenForm.get('tipoDeOrden')?.value as 'celular' | 'pc') || 'celular';
+    this.tipoOrden = tipoInicial;
+    this.updateValidatorsForTipo(this.tipoOrden);
 
-    get f() {
-      return this.ordenForm.controls;
-    }
-  
-    onSubmit(): void {
-      if (this.ordenForm.invalid) {
-        this.markFormAsTouched();
-        return;
-      }
-      const ordenData = {
-        ...this.ordenForm.value,
-        tipoDeOrden: this.TIPO_ORDEN_MAP[this.tipoOrden],
-        estado: this.ESTADO_ORDEN_MAP[this.ordenForm.value.estado as EstadoOrdenAlta]
-      };
-      this.agregarOrdenReparacion(ordenData);
-    }
+    this.ordenForm.get('tipoDeOrden')?.valueChanges.subscribe((val: 'celular' | 'pc') => {
+      this.tipoOrden = val;
+      this.updateValidatorsForTipo(val);
+    });
+  }
 
-    private markFormAsTouched(): void {
-      Object.values(this.ordenForm.controls).forEach(control => {
-        control.markAsTouched();
-      });
-    }
+  private updateValidatorsForTipo(tipo: 'celular' | 'pc'): void {
+    const diagCel: AbstractControl | null = this.ordenForm.get('diagnosticoCelular');
+    const diagPC: AbstractControl | null = this.ordenForm.get('diagnosticoPC');
 
-    agregarOrdenReparacion(ordenReparacion: OrdenReparacion): void {
-      this.OrdenReparacionService.addOrdenReparacion(ordenReparacion).subscribe({
-        next: (nuevaOrdenReparacion) => {
-          console.log('Orden agregado:', nuevaOrdenReparacion);
-          this.toastr.success('Orden agregado con éxito', 'Alta nueva orden', {
-            positionClass: 'toast-bottom-full-width',
-          });
-          this.handleSuccess();
-        },
-        error: (err) => {
-          this.handleError(err);
-        }
-      });
+    if (!diagCel || !diagPC) return;
+
+    if (tipo === 'celular') {
+      diagCel.setValidators([Validators.required]);
+      diagPC.clearValidators();
+      diagPC.setValue('');
+    } else { // 'pc'
+      diagPC.setValidators([Validators.required]);
+      diagCel.clearValidators();
+      diagCel.setValue('');
     }
 
-    private handleSuccess(): void {
-      this.ordenForm.reset();
-      // Aquí puedes agregar redirección si es necesario
-    }
+    diagCel.updateValueAndValidity();
+    diagPC.updateValueAndValidity();
+  }
 
-    private handleError(err: any): void {
-/*       if (err.type === 'DNI_DUPLICADO') {
-        this.toastr.warning(err.message, 'El Cliente ya existe', {
-          positionClass: 'toast-bottom-full-width',
-        });
-        this.ordenForm.get('dni')?.setErrors({ duplicate: true });
-      } else {
-        this.toastr.error(err.message || 'Error desconocido', 'Error', {
-          positionClass: 'toast-bottom-full-width',
-        });
-      } */
-    }
-
-    getCurrentDate(): string {
-      const today = new Date();
-      const year = today.getFullYear();
-      const month = String(today.getMonth() + 1).padStart(2, '0');
-      const day = String(today.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    }
+  get f() {
+    return this.ordenForm.controls;
+  }
 
   onTipoOrdenChange(event: any) {
-    this.tipoOrden = event.target.value;
+    const val = event?.target?.value;
+    if (val) {
+      this.ordenForm.get('tipoDeOrden')?.setValue(val);
+    }
+  }
+
+  onSubmit(): void {
+    if (this.ordenForm.invalid) {
+      this.markFormAsTouched();
+      return;
+    }
+
+    const ordenData = {
+      ...this.ordenForm.value,
+      tipoDeOrden: this.TIPO_ORDEN_MAP[this.tipoOrden],
+      estado: this.ESTADO_ORDEN_MAP[this.ordenForm.value.estado as EstadoOrdenAlta]
+    };
+
+    this.agregarOrdenReparacion(ordenData as OrdenReparacion);
+  }
+
+  private markFormAsTouched(): void {
+    Object.values(this.ordenForm.controls).forEach(control => {
+      control.markAsTouched();
+    });
+  }
+
+  agregarOrdenReparacion(ordenReparacion: OrdenReparacion): void {
+    this.OrdenReparacionService.addOrdenReparacion(ordenReparacion).subscribe({
+      next: (nuevaOrdenReparacion) => {
+        console.log('Orden agregado:', nuevaOrdenReparacion);
+        this.toastr.success('Orden agregado con éxito', 'Alta nueva orden', {
+          positionClass: 'toast-bottom-full-width',
+        });
+        this.handleSuccess();
+      },
+      error: (err) => {
+        this.handleError(err);
+      }
+    });
+  }
+
+  private handleSuccess(): void {
+    this.ordenForm.reset();
+    // Redirigir a imprimir orden
+  }
+
+  private handleError(err: any): void {
+    this.toastr.error(err?.message || 'Error desconocido', 'Error', {
+      positionClass: 'toast-bottom-full-width',
+    });
+  }
+
+  getCurrentDate(): string {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 
   onCancel(): void {
     this.ordenForm.reset();
   }
 }
+

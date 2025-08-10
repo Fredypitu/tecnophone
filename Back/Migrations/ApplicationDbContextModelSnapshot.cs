@@ -127,7 +127,6 @@ namespace Back.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("DiagnosticoCelular")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Empresa")
@@ -162,7 +161,6 @@ namespace Back.Migrations
                     b.HasBaseType("Back.Core.Entities.OrdenDeReparacion");
 
                     b.Property<string>("DiagnosticoPc")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NombreMarcaPc")

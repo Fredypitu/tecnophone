@@ -1,4 +1,4 @@
-import { OrdenReparacion } from './../../models/ordenReparacion';
+import { OrdenReparacion } from 'src/app/models/ordenReparacion';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -34,8 +34,8 @@ export class OrdenReparacionService {
   }
 
   // Actualizar un orden existente
-    updateOrdenReparacion(ordenReparacionId: number, ordenData: any, tipoDeOrden: '1' | '2'): Observable<any> {
-    const endpointSuffix = tipoDeOrden === '1' ? 'celular' : 'pc';
+    updateOrdenReparacion(ordenReparacionId: number, ordenData: any, tipoDeOrden: 1 | 2): Observable<any> {
+    const endpointSuffix = tipoDeOrden === 1 ? 'celular' : 'pc';
     const updateUrl = `${this.baseUrl}${this.myApiUrl}/${endpointSuffix}/${ordenReparacionId}`;
 
     const payload = {
@@ -51,7 +51,7 @@ export class OrdenReparacionService {
       tipoDeOrden: tipoDeOrden,
 
       // Campos específicos del tipo, añadidos condicionalmente
-      ...(tipoDeOrden === '1' ? { // Celular
+      ...(tipoDeOrden === 1 ? { // Celular
         nombreMarcaCelular: ordenData.marcaCelular,
         nombreModeloCelular: ordenData.modeloCelular,
         versionCelular: ordenData.versionCelular,

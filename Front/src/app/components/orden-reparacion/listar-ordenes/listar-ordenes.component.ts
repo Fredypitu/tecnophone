@@ -78,15 +78,16 @@ export class ListarOrdenesComponent implements OnInit {
     this.obtenerOrdenes();
   }
 
-  obtenerClaseEstado(estado: number | string): string {
-    const clases: { [key: number]: string } = {
-      0: 'en-reparacion',
-      1: 'espera-repuesto',
-      2: 'arreglado',
-      3: 'sin-solucion',
-      4: 'entregado',
-    };
+obtenerClaseEstado(estadoNombre: string): string {
+  const clases: { [key: string]: string } = {
+    'En reparación': 'en-reparacion',
+    'En espera de repuesto': 'espera-repuesto',
+    'Arreglado': 'arreglado',
+    'Sin solución': 'sin-solucion',
+    'Entregado': 'entregado',
+  };
 
-    return clases[+estado] ?? '';
-  }
+  return clases[estadoNombre] ?? '';
+}
+
 }
