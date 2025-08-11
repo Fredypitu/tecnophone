@@ -76,7 +76,7 @@ namespace Back.Migrations
                     b.Property<int>("ClienteId")
                         .HasColumnType("int");
 
-                    b.Property<double?>("CostoRepuesto")
+                    b.Property<double>("CostoRepuesto")
                         .HasColumnType("float");
 
                     b.Property<string>("DetalleReparacion")
@@ -92,7 +92,7 @@ namespace Back.Migrations
                     b.Property<DateTime>("FechaIngreso")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("Precio")
+                    b.Property<double?>("Precio")
                         .HasColumnType("float");
 
                     b.Property<double?>("Presupuesto")
@@ -101,7 +101,7 @@ namespace Back.Migrations
                     b.Property<string>("Proveedor")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double?>("Seña")
+                    b.Property<double?>("Senia")
                         .HasColumnType("float");
 
                     b.Property<string>("TipoDeOrden")

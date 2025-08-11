@@ -12,12 +12,12 @@ public class OrdenDeReparacionDto
     public string EstadoNombre => Estado.GetDisplayName();
     public TipoDeOrden TipoDeOrden { get; set; }
     public string TipoDeOrdenNombre => TipoDeOrden.GetDisplayName();
-    public double Precio { get; set; }
+    public double? Precio { get; set; }
     public string? DetalleReparacion { get; set; }
     public double? Presupuesto { get; set; }
-    public double? Seña { get; set; }
+    public double? Senia { get; set; }
     public string? Proveedor { get; set; }
-    public double? CostoRepuesto { get; set; }
+    public double CostoRepuesto { get; set; }
     public int ClienteId { get; set; }
 
 }

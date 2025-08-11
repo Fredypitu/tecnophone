@@ -5,7 +5,7 @@
         <h5 class="modal-title">Editar Orden N° {{ data.orden.ordenDeReparacionId }} - Cliente: {{ data.orden.clienteId }}</h5>
       </div>
       <div class="modal-body">
-        <form class="editar-form" [formGroup]="editForm">
+        <form *ngIf="editForm" [formGroup]="editForm"  class="editar-form"  (ngSubmit)="onSave()">
         <div class="form-group">
           <label for="fechaIngreso">Fecha de Ingreso</label>
           <span class="form-control">{{ fechaIngreso | date:'dd-MM-yyyy' }}</span>
@@ -35,8 +35,8 @@
             <i class="fa fa-dollar-sign icon"></i>
         </div>
         <div class="form-group">
-            <label for="seña">Seña</label>
-            <input type="number" id="seña" placeholder="Ingrese la seña" formControlName="seña">
+            <label for="senia">Seña</label>
+            <input type="number" id="senia" placeholder="Ingrese la seña" formControlName="senia">
             <i class="fa fa-dollar-sign icon"></i>
         </div>
         <div *ngIf="tipoOrden === 'celular'" class="orden-grid-container">

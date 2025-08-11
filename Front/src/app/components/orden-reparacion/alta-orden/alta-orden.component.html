@@ -35,32 +35,32 @@
     <!-- Precio (no es required según tu initForm original) -->
     <div class="form-group">
       <label for="precio">Precio</label>
-      <input type="text" id="precio" placeholder="Ingrese precio" formControlName="precio">
+      <input type="number" id="precio" placeholder="Ingrese precio" formControlName="precio">
       <i class="fa fa-dollar-sign icon"></i>
     </div>
 
     <div class="form-group">
       <label for="presupuesto">Presupuesto</label>
-      <input type="text" id="presupuesto" placeholder="Ingrese el presupuesto" formControlName="presupuesto">
+      <input type="number" id="presupuesto" placeholder="Ingrese el presupuesto" formControlName="presupuesto">
       <i class="fa fa-dollar-sign icon"></i>
     </div>
 
     <div class="form-group">
-      <label for="seña">Seña</label>
-      <input type="text" id="seña" placeholder="Ingrese la seña" formControlName="seña">
+      <label for="senia">Seña</label>
+      <input type="number" id="senia" placeholder="Ingrese la seña" formControlName="senia">
       <i class="fa fa-dollar-sign icon"></i>
     </div>
 
     <!-- Campos para celular -->
     <div *ngIf="tipoOrden === 'celular'" class="orden-grid-container">
       <div class="form-group">
-        <label for="marcaCelular">Marca</label>
-        <input type="text" id="marcaCelular" placeholder="Ingrese la marca" formControlName="marcaCelular">
+        <label for="nombreMarcaCelular">Marca</label>
+        <input type="text" id="nombreMarcaCelular" placeholder="Ingrese la marca" formControlName="nombreMarcaCelular">
       </div>
 
       <div class="form-group">
-        <label for="modeloCelular">Modelo</label>
-        <input type="text" id="modeloCelular" placeholder="Ingrese el modelo" formControlName="modeloCelular">
+        <label for="nombreModeloCelular">Modelo</label>
+        <input type="text" id="nombreModeloCelular" placeholder="Ingrese el modelo" formControlName="nombreModeloCelular">
       </div>
 
       <div class="form-group">
@@ -107,13 +107,13 @@
     <!-- Campos para PC -->
     <div *ngIf="tipoOrden === 'pc'" class="orden-grid-container">
       <div class="form-group">
-        <label for="marcaPC">Marca PC</label>
-        <input type="text" id="marcaPC" placeholder="Ingrese la marca de la PC" formControlName="marcaPC">
+        <label for="nombreMarcaPC">Marca PC</label>
+        <input type="text" id="nombreMarcaPC" placeholder="Ingrese la marca de la PC" formControlName="nombreMarcaPC">
       </div>
 
       <div class="form-group">
-        <label for="modeloPC">Modelo PC</label>
-        <input type="text" id="modeloPC" placeholder="Ingrese el modelo de la PC" formControlName="modeloPC">
+        <label for="nombreModeloPC">Modelo PC</label>
+        <input type="text" id="nombreModeloPC" placeholder="Ingrese el modelo de la PC" formControlName="nombreModeloPC">
       </div>
 
       <div class="form-group">

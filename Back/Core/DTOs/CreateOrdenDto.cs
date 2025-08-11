@@ -15,6 +15,10 @@ public class CreateOrdenDto
     public string? DetalleReparacion { get; set; } // O una descripción inicial del problema
     public string? Observaciones { get; set; }
 
+    public double? Precio { get; set; }
+    public double? Presupuesto { get; set; }
+    public double? Senia { get; set; }
+
     // Propiedades Específicas de Celular (de OrdenDeReparacionCelularDto)
     public string? Empresa { get; set; }
     public bool? Chip { get; set; }

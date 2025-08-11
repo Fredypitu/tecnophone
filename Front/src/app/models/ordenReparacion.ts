@@ -7,15 +7,15 @@ export interface OrdenReparacion {
   fechaIngreso: Date;
   tipoDeOrden: 1 | 2;
   estado: EstadoOrden | number; // Usar el enum para más claridad
-  precio?: number;
+  precio?: DoubleRange;
   estadoNombre: string;
 
 
   // Propiedades Comunes / Opcionales
   detalleReparacion?: string;
   fechaEgreso?: Date;
-  presupuesto?: number;
-  seña?: number;
+  presupuesto?: DoubleRange;
+  senia?: number;
   proveedor?: string;
   costoRepuesto?: number;
 

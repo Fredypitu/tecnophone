@@ -7,7 +7,7 @@ namespace Back.Core.Mappers;
 
 public class MapperProfile : Profile
 {
-public MapperProfile()
+    public MapperProfile()
     {
         CreateMap<Cliente, ClienteDto>().ReverseMap();
 
@@ -26,6 +26,10 @@ public MapperProfile()
         CreateMap<OrdenDeReparacionDto, OrdenDeReparacion>()
             .IncludeAllDerived();
 
+        CreateMap<CreateOrdenDto, OrdenDeReparacion>()
+            .Include<CreateOrdenDto, OrdenDeReparacionCelular>()
+            .Include<CreateOrdenDto, OrdenDeReparacionPc>();
+            
         CreateMap<CreateOrdenDto, OrdenDeReparacionCelular>(); // Necesario para la creación
         CreateMap<CreateOrdenDto, OrdenDeReparacionPc>(); // Necesario para la creación
     }

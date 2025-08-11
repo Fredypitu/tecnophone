@@ -46,7 +46,7 @@ export class OrdenReparacionService {
       estado: Number(ordenData.estado),
       precio: ordenData.precio,
       presupuesto: ordenData.presupuesto,
-      seña: ordenData.seña,
+      senia: ordenData.senia,
       detalleReparacion: ordenData.detalleReparacion,
       tipoDeOrden: tipoDeOrden,
 
@@ -66,7 +66,7 @@ export class OrdenReparacionService {
         nombreMarcaPc: ordenData.marcaPC,
         nombreModeloPc: ordenData.modeloPC,
         versionPc: ordenData.versionPC,
-        diagnosticoPc: ordenData.diagnosticoPC,
+        diagnosticoPc: ordenData.diagnosticoPc,
       })
     };
     return this.http.put(updateUrl, payload);
