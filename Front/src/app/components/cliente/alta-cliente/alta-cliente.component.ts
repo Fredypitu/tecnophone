@@ -28,12 +28,12 @@ export class AltaClienteComponent implements OnInit {
 
   private initForm(): void {
     this.clienteForm = this.fb.group({
-      nombre: ['', [Validators.required, Validators.minLength(2)]],
-      apellido: ['', Validators.required],
-      dni: ['', [Validators.required, Validators.pattern(/^\d{7,8}$/)]],
-      telefono: ['', [Validators.required, Validators.pattern(/^\+?\d{7,15}$/)]],
-      direccion: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]]
+      nombre: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/)]],
+      apellido: ['', [Validators.required,Validators.pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/)]],
+      dni: ['', [Validators.required,Validators.pattern(/^\d{7,8}$/)]],
+      telefono: ['', [Validators.required,Validators.pattern(/^\d{7,15}$/)]],
+      direccion: [ '', [Validators.required,Validators.maxLength(20)]],
+      email: ['', [Validators.required,Validators.email]]
     });
   }
 
@@ -41,33 +41,46 @@ export class AltaClienteComponent implements OnInit {
     return this.clienteForm.controls;
   }
 
+  allowOnlyLetters(event: KeyboardEvent): void {
+    const char = String.fromCharCode(event.keyCode || event.which);
+    const pattern = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
+    if (!pattern.test(char)) {
+      event.preventDefault();
+    }
+  }
+
+  allowOnlyNumbers(event: KeyboardEvent, maxLength: number): void {
+    const input = event.target as HTMLInputElement;
+    const char = String.fromCharCode(event.keyCode || event.which);
+    const pattern = /^[0-9]+$/;
+
+    if (!pattern.test(char) || (input.value.length >= maxLength)) {
+      event.preventDefault();
+    }
+  }
+
   onSubmit(): void {
     if (this.clienteForm.invalid) {
       this.markFormAsTouched();
       return;
     }
-    
     const clienteData: Cliente = this.clienteForm.value;
     this.agregarCliente(clienteData);
   }
 
   private markFormAsTouched(): void {
-    Object.values(this.clienteForm.controls).forEach(control => {
-      control.markAsTouched();
-    });
+    Object.values(this.clienteForm.controls).forEach(control => control.markAsTouched());
   }
 
   agregarCliente(cliente: Cliente): void {
     this.clienteService.addCliente(cliente).subscribe({
-      next: (nuevoCliente) => {
+      next: () => {
         this.toastr.success('Cliente agregado con éxito', 'Alta nuevo cliente', {
           positionClass: 'toast-bottom-full-width',
         });
         this.handleSuccess();
       },
-      error: (err) => {
-        this.handleError(err);
-      }
+      error: (err) => this.handleError(err)
     });
   }
 
@@ -76,18 +89,32 @@ export class AltaClienteComponent implements OnInit {
     this.router.navigate(['/cliente/listar-clientes']);
   }
 
-  private handleError(err: any): void {
-    if (err.type === 'DNI_DUPLICADO') {
-      this.toastr.warning(err.message, 'El Cliente ya existe', {
+private handleError(err: any): void {
+  switch (err.type) {
+    case 'DNI_DUPLICADO':
+      this.toastr.warning('El DNI ingresado ya existe en el sistema', 'Cliente ya registrado', {
         positionClass: 'toast-bottom-full-width',
       });
       this.clienteForm.get('dni')?.setErrors({ duplicate: true });
-    } else {
-      this.toastr.error(err.message || 'Error desconocido', 'Error', {
+      break;
+
+    case 'VALIDATION_ERROR':
+      // Backend puede devolver un objeto con campos específicos
+      Object.keys(err.fields || {}).forEach(field => {
+        this.clienteForm.get(field)?.setErrors({ backend: err.fields[field] });
+      });
+      this.toastr.warning('Por favor revise los campos indicados', 'Error de validación', {
         positionClass: 'toast-bottom-full-width',
       });
-    }
+      break;
+
+    default:
+      this.toastr.error(err.message || 'Ocurrió un error inesperado, por favor intente de nuevo', 'Error', {
+        positionClass: 'toast-bottom-full-width',
+      });
+      break;
   }
+}
 
   onCancel(): void {
     this.clienteForm.reset();

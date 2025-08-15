@@ -2,67 +2,85 @@
   <h1>Datos del cliente</h1>
 
   <form class="form-container" [formGroup]="clienteForm" (ngSubmit)="onSubmit()">
+    
+    <!-- Nombre -->
     <div class="form-group">
       <label for="nombre">Nombre</label>
-      <input type="text" id="nombre" placeholder="Ingrese el nombre" formControlName="nombre">
+      <input type="text" id="nombre" placeholder="Ingrese el nombre" formControlName="nombre"
+             (keypress)="allowOnlyLetters($event)">
       <i class="fa fa-user icon"></i>
-      <div *ngIf="clienteForm.get('nombre')?.invalid && (clienteForm.get('nombre')?.dirty || clienteForm.get('nombre')?.touched)" class="error-message">
-        <div *ngIf="clienteForm.get('nombre')?.errors?.['required']">El nombre es requerido</div>
-        <div *ngIf="clienteForm.get('nombre')?.errors?.['minlength']">Mínimo 2 caracteres</div>
+      <div *ngIf="f['nombre'].invalid && (f['nombre'].dirty || f['nombre'].touched)" class="error-message">
+        <div *ngIf="f['nombre'].errors?.['required']">El nombre es requerido</div>
+        <div *ngIf="f['nombre'].errors?.['minlength']">Mínimo 2 caracteres</div>
+        <div *ngIf="f['nombre'].errors?.['pattern']">Solo se permiten letras</div>
       </div>
     </div>
 
+    <!-- Apellido -->
     <div class="form-group">
       <label for="apellido">Apellido</label>
-      <input type="text" id="apellido" placeholder="Ingrese el apellido" formControlName="apellido">
+      <input type="text" id="apellido" placeholder="Ingrese el apellido" formControlName="apellido"
+             (keypress)="allowOnlyLetters($event)">
       <i class="fa fa-user icon"></i>
-      <div *ngIf="clienteForm.get('apellido')?.invalid && (clienteForm.get('apellido')?.dirty || clienteForm.get('apellido')?.touched)" class="error-message">
-        <div *ngIf="clienteForm.get('apellido')?.errors?.['required']">El apellido es requerido</div>
+      <div *ngIf="f['apellido'].invalid && (f['apellido'].dirty || f['apellido'].touched)" class="error-message">
+        <div *ngIf="f['apellido'].errors?.['required']">El apellido es requerido</div>
+        <div *ngIf="f['apellido'].errors?.['pattern']">Solo se permiten letras</div>
       </div>
     </div>
 
+    <!-- DNI -->
     <div class="form-group">
       <label for="dni">DNI</label>
-      <input type="text" id="dni" placeholder="Ingrese el DNI" formControlName="dni">
-      <i class="fa fa-user icon"></i>
-      <div *ngIf="clienteForm.get('dni')?.invalid && (clienteForm.get('dni')?.dirty || clienteForm.get('dni')?.touched)" class="error-message">
-        <div *ngIf="clienteForm.get('dni')?.errors?.['required']">El DNI es requerido</div>
-        <div *ngIf="clienteForm.get('dni')?.errors?.['pattern']">Formato de DNI inválido</div>
+      <input type="text" id="dni" placeholder="Ingrese el DNI" formControlName="dni"
+            (keypress)="allowOnlyNumbers($event, 8)">
+      <i class="fa fa-id-card icon"></i>
+      <div *ngIf="f['dni'].invalid && (f['dni'].dirty || f['dni'].touched)" class="error-message">
+        <div *ngIf="f['dni'].errors?.['required']">El DNI es requerido</div>
+        <div *ngIf="f['dni'].errors?.['pattern']">Formato de DNI inválido (7-8 dígitos)</div>
+        <div *ngIf="f['dni'].errors?.['duplicate']">El cliente ya fue registrado con este DNI</div>
       </div>
     </div>
 
+    <!-- Teléfono -->
     <div class="form-group">
       <label for="telefono">Teléfono</label>
-      <input type="tel" id="telefono" placeholder="Ingrese el teléfono" formControlName="telefono">
+      <input type="tel" id="telefono" placeholder="Ingrese el teléfono" formControlName="telefono"
+             (keypress)="allowOnlyNumbers($event, 15)">
       <i class="fa fa-phone icon"></i>
-      <div *ngIf="clienteForm.get('telefono')?.invalid && (clienteForm.get('telefono')?.dirty || clienteForm.get('telefono')?.touched)" class="error-message">
-        <div *ngIf="clienteForm.get('telefono')?.errors?.['required']">El teléfono es requerido</div>
-        <div *ngIf="clienteForm.get('telefono')?.errors?.['pattern']">Formato inválido</div>
+      <div *ngIf="f['telefono'].invalid && (f['telefono'].dirty || f['telefono'].touched)" class="error-message">
+        <div *ngIf="f['telefono'].errors?.['required']">El teléfono es requerido</div>
+        <div *ngIf="f['telefono'].errors?.['pattern']">Formato inválido (7-15 dígitos)</div>
       </div>
     </div>
 
+    <!-- Dirección -->
     <div class="form-group">
       <label for="direccion">Dirección</label>
-      <input type="text" id="direccion" placeholder="Ingrese la dirección" formControlName="direccion">
+      <input type="text" id="direccion" placeholder="Ingrese la dirección" formControlName="direccion"
+             maxlength="20">
       <i class="fa fa-map-marker icon"></i>
-      <div *ngIf="clienteForm.get('direccion')?.invalid && (clienteForm.get('direccion')?.dirty || clienteForm.get('direccion')?.touched)" class="error-message">
-        <div *ngIf="clienteForm.get('direccion')?.errors?.['required']">La dirección es requerida</div>
+      <div *ngIf="f['direccion'].invalid && (f['direccion'].dirty || f['direccion'].touched)" class="error-message">
+        <div *ngIf="f['direccion'].errors?.['required']">La dirección es requerida</div>
+        <div *ngIf="f['direccion'].errors?.['maxlength']">Máximo 20 caracteres</div>
       </div>
     </div>
 
+    <!-- Email -->
     <div class="form-group">
       <label for="email">Correo Electrónico</label>
       <input type="email" id="email" placeholder="Ingrese el correo" formControlName="email">
       <i class="fa fa-envelope icon"></i>
-      <div *ngIf="clienteForm.get('email')?.invalid && (clienteForm.get('email')?.dirty || clienteForm.get('email')?.touched)" class="error-message">
-        <div *ngIf="clienteForm.get('email')?.errors?.['required']">El email es requerido</div>
-        <div *ngIf="clienteForm.get('email')?.errors?.['email']">Formato de email inválido</div>
+      <div *ngIf="f['email'].invalid && (f['email'].dirty || f['email'].touched)" class="error-message">
+        <div *ngIf="f['email'].errors?.['required']">El email es requerido</div>
+        <div *ngIf="f['email'].errors?.['email']">Formato de email inválido</div>
       </div>
     </div>
 
+    <!-- Botones -->
     <div class="form-buttons">
       <button type="button" class="btn btn-cancel" (click)="onCancel()" routerLink="/cliente">Cancelar</button>
       <button type="submit" class="btn btn-accept" [disabled]="!clienteForm.valid">Aceptar</button>
     </div>
+
   </form>
 </div>
