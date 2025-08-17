@@ -167,7 +167,7 @@ export class AltaOrdenComponent implements OnInit {
 
   private handleSuccess(): void {
     this.ordenForm.reset();
-    this.router.navigate(['/inicio']);
+    this.router.navigate(['/dashboard']);
   }
 
   private handleError(err: any): void {
