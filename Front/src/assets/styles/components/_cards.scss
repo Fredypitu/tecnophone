@@ -1,12 +1,14 @@
 .cards-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columnas */
-    grid-template-rows: repeat(2, 1fr);   /* 2 filas */
-    gap: 20px; /* Espaciado entre las cards */
-    height: 100%; /* Ocupa todo el espacio disponible */
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    margin: 40px;
+    padding: 40px;
+    height: 100%;
+    gap: 20px;
 
     .card-body {
-      background-color: #ffffff;
+      background-color: #fafafa;
       border-radius: 8px;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
       padding: 20px;
@@ -17,7 +19,7 @@
       align-items: center;
       transition: background-color 0.3s ease, transform 0.3s ease;
       cursor: pointer;
-      
+
       .card-icon {
         font-size: 2.5rem;
         color: #3498db;
@@ -40,3 +42,13 @@
         }
       }
     }
+
+
+// Responsividad
+@media (max-width: 768px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+    margin: 20px;
+    padding: 10px;
+  }
+}

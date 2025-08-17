@@ -1,29 +1,47 @@
+<nav class="sidebar" [class.active]="sidebarOpen">
+  <!-- Encabezado: Logo + Marca + Hamburguesa -->
+  <div class="sidebar-header">
+    <img src="assets/img/logo.jpeg" alt="Logo" class="logo" />
+    <h2 class="brand">Tecnophone</h2>
+    <button class="hamburger" (click)="toggleSidebar()">
+      <span [class.open]="sidebarOpen"></span>
+      <span [class.open]="sidebarOpen"></span>
+      <span [class.open]="sidebarOpen"></span>
+    </button>
+  </div>
 
-<aside class="sidebar" [ngClass]="{'hidden': isLoginPage}">
-  <h2>Tecnophone</h2>
-  <ul class="menu-list">
-    <li>
+  <!-- Menú -->
+  <ul class="menu">
+    <li routerLinkActive="active">
       <a routerLink="/dashboard">
-        <i class="fa fa-home"></i> Inicio
+        <i class="fa fa-home"></i>Inicio
       </a>
     </li>
-    <li>
+    <li routerLinkActive="active">
       <a routerLink="/cliente">
         <i class="fa fa-users"></i> Clientes
       </a>
     </li>
-    <li>
+    <li routerLinkActive="active">
       <a routerLink="/orden">
         <i class="fa fa-tools"></i> Ordenes
       </a>
     </li>
   </ul>
-  <div class="logout-section">
+
+  <!-- Logout al final -->
+  <div class="logout">
     <a (click)="logOut()">
       <i class="fa fa-sign-out-alt"></i> Cerrar Sesión
     </a>
   </div>
-</aside>
+
+  <!-- Overlay para tablet/mobile -->
+  <div class="overlay" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
+</nav>
+
+
+
 
 
 

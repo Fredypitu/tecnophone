@@ -3,15 +3,15 @@ import { CommonModule } from '@angular/common';
 
 import { OrdenReparacionRoutingModule } from './orden-reparacion-routing.module';
 import { AltaOrdenComponent } from './alta-orden/alta-orden.component';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatInputModule } from '@angular/material/input';
-import { MatNativeDateModule } from '@angular/material/core';
 import { ReactiveFormsModule  } from '@angular/forms';
 import { ListarOrdenesComponent } from './listar-ordenes/listar-ordenes.component';
-import { MatDialogModule } from '@angular/material/dialog';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { RouterModule } from '@angular/router';
+import { OrdenReparacionComponent } from './orden-reparacion.component';
 
 @NgModule({
   declarations: [
+    OrdenReparacionComponent,
     AltaOrdenComponent,
     ListarOrdenesComponent,
   ],
@@ -19,10 +19,8 @@ import { MatDialogModule } from '@angular/material/dialog';
     CommonModule,
     OrdenReparacionRoutingModule,
     ReactiveFormsModule ,
-    MatDatepickerModule,
-    MatInputModule,
-    MatNativeDateModule,
-    MatDialogModule
+    RouterModule,
+    SharedModule,
 ],
   exports: [
     ListarOrdenesComponent

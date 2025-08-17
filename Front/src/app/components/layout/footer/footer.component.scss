@@ -1,2 +1,16 @@
+$sidebar-width: 240px;
+$footer-height: 66px;
+$footer-bg: #f1f1f1;
+$footer-text: #555;
+$border-color: #ddd;
 
-  
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $footer-height;
+  font-size: 0.9rem;
+  color: $footer-text;
+  background: $footer-bg;
+  border-top: 1px solid $border-color;
+}

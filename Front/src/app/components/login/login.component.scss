@@ -1,2 +1,159 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
 
-  
+  .login-logo {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+
+    .logo-image {
+      max-width: 200px; // tamaño base para mobile
+      height: auto;
+    }
+  }
+
+  .login-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background-color: #ffffff;
+    margin: auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #555;
+      text-align: center;
+    }
+
+    form {
+      width: 100%;
+
+      .form-group {
+        margin-bottom: 15px;
+
+        label {
+          font-weight: 600;
+          margin-bottom: 5px;
+          display: block;
+          color: #333;
+        }
+
+        input {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+          font-size: 1rem;
+
+          &:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+          }
+        }
+
+        .error-message {
+          color: #d9534f;
+          font-size: 0.875rem;
+          margin-top: 3px;
+        }
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background-color: #0056b3;
+        }
+
+        &:disabled {
+          background-color: #cce0ff;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+/* Mobile <=425px */
+@media (max-width: 425px) {
+  .login-container {
+    flex-direction: column;
+
+    .login-logo .logo-image {
+      max-width: 120px;
+    }
+
+    .login-form {
+      width: 90%;
+      padding: 20px;
+      margin: auto;
+    }
+  }
+}
+
+/* Tablet 426px – 768px */
+@media (min-width: 426px) and (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+
+    .login-logo .logo-image {
+      max-width: 200px;
+    }
+
+    .login-form {
+      width: 80%;
+      padding: 30px;
+      margin: auto;
+    }
+  }
+}
+
+/* Desktop >768px */
+@media (min-width: 769px) {
+  .login-container {
+    flex-direction: row;
+
+    .login-logo,
+    .login-form {
+      flex: 1; // cada uno ocupa 50%
+    }
+
+    .login-logo .logo-image {
+      max-width: 500px; // logo grande en desktop
+    }
+
+    .login-form {
+      max-width: none;
+      padding: 50px;
+      margin: 0;
+    }
+  }
+}
+

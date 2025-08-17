@@ -1,2 +1,92 @@
+/* Layout base */
+.layout-container {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  background: #f9f9f9;
+}
+
+/* Sidebar */
+app-sidebar {
+  width: 240px;   // ancho fijo
+  flex-shrink: 0; // no se achica
+
+  @media (max-width: 768px) {
+      width: 0;             // no ocupa espacio
+      position: absolute;   // se saca del flujo
+      z-index: 1000;        // se superpone sobre el contenido
+    }
+}
+
+/* Contenido principal */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  .content-wrapper {
+    flex: 1;
+    padding: 20px 30px;
+    background: #fff;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  app-footer {
+      height: 66px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+    }
+}
+
+
+/* ====================
+   Responsive
+==================== */
+
+/* Desktop */
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1320px;
+    padding: 0 40px;
+  }
+}
+
+
+/* Tablet 
+@media (max-width: 768px) and (min-width: 426px) {
+  .layout-container {
+    flex-direction: column;
+  }
+
+  app-sidebar {
+    width: 100%;
+    height: auto;
+  }
+}
+
+Mobile
+@media (max-width: 425px) {
+  .layout-container {
+    flex-direction: column;
+  }
+
+  app-sidebar {
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    .content-wrapper {
+      padding: 10px;
+    }
+  }
+} */
+
 
   

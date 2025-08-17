@@ -7,12 +7,16 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EditClienteDialogComponent } from './edit-cliente-dialog/edit-cliente-dialog.component';
 import { EditOrdenDialogComponent } from './edit-orden-dialog/edit-orden-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
+import { FooterComponent } from '../components/layout/footer/footer.component';
+import { SidebarComponent } from '../components/layout/sidebar/sidebar.component';
 
 @NgModule({
   declarations: [
     LoadingComponent,
     EditClienteDialogComponent,
     EditOrdenDialogComponent,
+    SidebarComponent,
+    FooterComponent,
   ],
   imports: [
     CommonModule,
@@ -26,7 +30,9 @@ import { MatDialogModule } from '@angular/material/dialog';
     ReactiveFormsModule,
     FormsModule,
     EditClienteDialogComponent,
-    EditOrdenDialogComponent
+    EditOrdenDialogComponent,
+    SidebarComponent,
+    FooterComponent,
   ],
 })
 export class SharedModule { }

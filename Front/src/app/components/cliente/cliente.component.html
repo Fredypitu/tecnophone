@@ -1,40 +1,20 @@
-<div class="container">
-    <h2>Gestión de Clientes</h2>
+<div class="container" *ngIf="showCards">
+    <h2 class="title-h1">Gestión de Clientes</h2>
     <section class="cards-container">
-      <!-- Card Alta Cliente -->
-      <div class="card-body"  routerLink="alta-cliente">
-        <div class="card-icon">
-          <i class="fas fa-user-plus"></i>
-        </div>
+      <div class="card-body" routerLink="alta-cliente">
+        <div class="card-icon"><i class="fas fa-user-plus"></i></div>
         <h3>Alta Cliente</h3>
         <p>Registra nuevos clientes en el sistema.</p>
       </div>
-      <!-- Card Buscar Cliente -->
-<!--       <div class="card-body">
-        <div class="card-icon">
-          <i class="fas fa-search"></i>
-        </div>
-        <h3>Buscar Cliente</h3>
-        <p>Encuentra clientes rápidamente.</p>
-      </div> -->
-      <!-- Card Listado de Clientes -->
-      <div class="card-body"  routerLink="listar-clientes">
-        <div class="card-icon">
-          <i class="fas fa-list"></i>
-        </div>
+      <div class="card-body" routerLink="listar-clientes">
+        <div class="card-icon"><i class="fas fa-list"></i></div>
         <h3>Listado de Clientes</h3>
         <p>Consulta el listado completo de clientes.</p>
       </div>
-      <!-- Card Modificar Cliente -->
-<!--       <div class="card-body">
-        <div class="card-icon">
-          <i class="fas fa-edit"></i>
-        </div>
-        <h3>Modificar Cliente</h3>
-        <p>Actualiza la información de los clientes existentes.</p>
-      </div> -->
     </section>
-  </div>
-  
+</div>
+
+<router-outlet></router-outlet>
+
        
   

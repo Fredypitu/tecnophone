@@ -1,0 +1,33 @@
+// Colores principales
+$primary-color: #007bff;
+$secondary-color: #333;
+
+// Márgenes generales
+$title-margin-bottom: 20px;
+
+// Títulos H1
+.title-h1 {
+  font-size: 1.8rem;
+  margin: $title-margin-bottom;
+  text-align: center;
+  color: $primary-color;
+  font-weight: bold;
+}
+
+// Títulos H2
+.title-h2 {
+  font-size: 1.5rem;
+  margin-bottom: $title-margin-bottom - 5px;
+  text-align: center;
+  color: $primary-color;
+  font-weight: 600;
+}
+
+// Títulos H3
+.title-h3 {
+  font-size: 1.2rem;
+  margin-bottom: $title-margin-bottom - 10px;
+  text-align: center;
+  color: $secondary-color;
+  font-weight: 500;
+}

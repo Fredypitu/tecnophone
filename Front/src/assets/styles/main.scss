@@ -3,17 +3,20 @@
 @import 'base/variables';
 @import 'base/mixins';
 @import 'globals';
-@import 'views/sidebar';
-@import 'views/footer';
-@import 'views/main';
-@import 'views/login';
-@import 'views/dashboard';
+
+//components
+@import 'components/buttons';
 @import 'components/cards';
-@import 'components/forms';
 @import 'components/modal';
-@import 'views/_listClient';
-@import 'components/table';
+@import 'components/titles';
+
+//Foundations
 @import 'foundations/color-global';
 @import 'foundations/typography-global';
 @import 'foundations/shadows';
 @import 'foundations/typography-specific-web';
+
+//views
+@import 'views/dashboard';
+@import 'views/containers';
+

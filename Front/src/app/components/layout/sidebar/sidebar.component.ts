@@ -8,15 +8,13 @@ import { Router } from '@angular/router';
 })
 
 export class SidebarComponent {
+  sidebarOpen = false;
+  constructor(private router: Router) { }
 
-  isLoginPage = false;
-
-  constructor(private router: Router) {
-
-  this.router.events.subscribe(() => {
-    this.isLoginPage = this.router.url === '/login';
-    });
+  toggleSidebar() {
+    this.sidebarOpen = !this.sidebarOpen;
   }
+  
   logOut() {
     this.router.navigate(['/login']);
   }

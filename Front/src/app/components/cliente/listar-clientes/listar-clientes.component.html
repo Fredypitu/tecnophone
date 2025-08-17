@@ -1,18 +1,23 @@
-<div class="container">
+<div class="list-clientes-page">
+    <!-- Título independiente -->
+    <h1 class="page-title">Listado de Clientes</h1>
 
-    <!-- Sección de búsqueda dinámica -->
-    <div class="search-container">
-        <h1>Datos del cliente</h1>
+    <!-- Búsqueda -->
+    <div class="search-wrapper">
         <form [formGroup]="searchForm">
-            <div class="input-group">
-                <input type="text" formControlName="searchTerm" placeholder="Buscar por DNI" />
+            <div class="search-input-group">
+                <input
+                  type="text"
+                  formControlName="searchTerm"
+                  placeholder="Buscar por DNI, Nombre, Apellido o Orden"
+                />
                 <i class="fas fa-search"></i>
             </div>
         </form>
     </div>
 
-    <!-- Listado de clientes -->
-    <div class="listar-container">
+    <!-- Tabla Desktop -->
+    <div class="listar-container table-view">
         <table>
             <thead>
                 <tr>
@@ -49,24 +54,41 @@
                 </tr>
             </tbody>
         </table>
-        <div class="pagination">
-            <button
-              class="pagination-button"
-              (click)="cambiarPagina(pageNumber - 1)"
-              [disabled]="pageNumber === 1"
-            >
-              <i class="fas fa-chevron-left"></i></button>
-            <span class="pagination-info">Página {{ pageNumber }} de {{ totalPages }}</span>
-            <button
-              class="pagination-button"
-              (click)="cambiarPagina(pageNumber + 1)"
-              [disabled]="pageNumber === totalPages"
-            >
-              <i class="fas fa-chevron-right"></i></button>
-              <button class="btn-volver" routerLink="/cliente">
-                <i class="fas fa-arrow-left"></i> Volver
-            </button>
+    </div>
+
+    <!-- Cards Mobile/Tablet -->
+    <div class="listar-container card-view">
+        <div class="cliente-card" *ngFor="let cliente of clientes">
+            <div class="card-header">
+                <h3>{{ cliente.nombre }} {{ cliente.apellido }}</h3>
+                <span>DNI: {{ cliente.dni }}</span>
+            </div>
+            <div class="card-body">
+                <p><strong>Email:</strong> {{ cliente.email }}</p>
+                <p><strong>Tel:</strong> {{ cliente.telefono }}</p>
+                <p><strong>Dirección:</strong> {{ cliente.direccion }}</p>
+            </div>
+            <div class="card-actions">
+                <i class="fas fa-plus-circle" (click)="navigateToAltaOrden(cliente.clienteId)"></i>
+                <i class="fas fa-edit" (click)="openEditDialog(cliente)"></i>
+                <i class="fas fa-trash-alt" (click)="eliminarCliente(cliente)"></i>
+            </div>
         </div>
     </div>
 
+    <!-- Paginación -->
+    <div class="pagination">
+        <button class="pagination-button" (click)="cambiarPagina(pageNumber - 1)" [disabled]="pageNumber === 1">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <span class="pagination-info">Página {{ pageNumber }} de {{ totalPages }}</span>
+        <button class="pagination-button" (click)="cambiarPagina(pageNumber + 1)" [disabled]="pageNumber === totalPages">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="btn-volver" routerLink="/cliente">
+            <i class="fas fa-arrow-left"></i> Volver
+        </button>
+    </div>
 </div>
+
+
