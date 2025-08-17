@@ -2,14 +2,17 @@
 
   <!-- Sección logo -->
   <div class="login-logo">
-    <img src="assets/img/logo.jpeg" alt="Logo" class="logo-image" />
+    <img  class="logo-image" src="assets/img/logo.jpeg" alt="Logo"/>
   </div>
 
   <!-- Formulario de login -->
   <div class="login-form">
     <h2>Bienvenido</h2>
     <p>Ingrese sus credenciales para continuar</p>
-    <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div class="login-form-logo">
+      <img  class="logo-image" src="assets/img/logo.jpeg" alt="Logo" />
+    </div>
+    <form class="form" [formGroup]="loginForm" (ngSubmit)="login()">
       <div class="form-group">
         <label for="email">Correo electrónico</label>
         <input type="email" id="email" formControlName="email" placeholder="Ingrese su correo" />
@@ -29,9 +32,11 @@
         </small>
       </div>
 
-      <button type="submit" class="btn-login" [disabled]="loginForm.invalid">
-        Iniciar sesión
-      </button>
+      <div class="form-actions">
+        <button type="submit" class="btn-login" [disabled]="loginForm.invalid">
+          Iniciar sesión
+        </button>
+      </div>
 
       <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
     </form>

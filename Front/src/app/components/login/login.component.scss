@@ -11,11 +11,6 @@
     justify-content: center;
     align-items: center;
     padding: 40px;
-
-    .logo-image {
-      max-width: 200px; // tamaño base para mobile
-      height: auto;
-    }
   }
 
   .login-form {
@@ -43,8 +38,19 @@
       text-align: center;
     }
 
-    form {
+      .login-form-logo {
+      display: none;
+      .logo-image {
+        max-width: 150px;
+      }
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
       width: 100%;
+      margin: 30px;
+      padding: 15px;
 
       .form-group {
         margin-bottom: 15px;
@@ -78,7 +84,6 @@
       }
 
       .btn-login {
-        width: 100%;
         padding: 12px;
         font-size: 1rem;
         background-color: #007bff;
@@ -97,40 +102,16 @@
           cursor: not-allowed;
         }
       }
-    }
-  }
-}
 
-/* Mobile <=425px */
-@media (max-width: 425px) {
-  .login-container {
-    flex-direction: column;
+      .form-actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
 
-    .login-logo .logo-image {
-      max-width: 120px;
-    }
-
-    .login-form {
-      width: 90%;
-      padding: 20px;
-      margin: auto;
-    }
-  }
-}
-
-/* Tablet 426px – 768px */
-@media (min-width: 426px) and (max-width: 768px) {
-  .login-container {
-    flex-direction: column;
-
-    .login-logo .logo-image {
-      max-width: 200px;
-    }
-
-    .login-form {
-      width: 80%;
-      padding: 30px;
-      margin: auto;
+        .btn-login {
+          width: 50%;
+        }
+      }
     }
   }
 }
@@ -142,11 +123,12 @@
 
     .login-logo,
     .login-form {
-      flex: 1; // cada uno ocupa 50%
+      flex: 1;
     }
 
     .login-logo .logo-image {
-      max-width: 500px; // logo grande en desktop
+      width: clamp(150px, 25vw, 500px);
+      height: auto;
     }
 
     .login-form {
@@ -156,4 +138,55 @@
     }
   }
 }
+
+
+/* Tablet 426px – 768px */
+@media (min-width: 426px) and (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+
+    .login-logo {
+      display: none;
+    }
+
+    .login-form .login-form-logo {
+      display: flex;
+      justify-content: center;
+      max-width: auto;
+      margin-bottom: 0;
+    }
+  }
+    
+  .login-form {
+    width: 80%;
+    padding: 30px;
+    margin: auto;
+  }
+}
+
+
+/* Mobile <=425px */
+@media (max-width: 425px) {
+  .login-container {
+    flex-direction: column;
+
+    .login-logo {
+      display: none;
+    }
+
+    .login-form .login-form-logo {
+      display: flex;
+      justify-content: center;
+      max-width: 120px;
+    }
+
+    .login-form {
+      width: 90%;
+      padding: 20px;
+      margin: auto;
+    }
+  }
+}
+
+
 
