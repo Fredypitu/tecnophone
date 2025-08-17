@@ -58,18 +58,16 @@ app-sidebar {
 }
 
 
-/* Tablet 
-@media (max-width: 768px) and (min-width: 426px) {
-  .layout-container {
-    flex-direction: column;
-  }
-
-  app-sidebar {
-    width: 100%;
-    height: auto;
+/* Tablet */ 
+@media (max-width: 768px) {
+  .main-content {
+    .content-wrapper {
+      margin-top: 52px;
+    }
   }
 }
 
+/* 
 Mobile
 @media (max-width: 425px) {
   .layout-container {
@@ -83,7 +81,7 @@ Mobile
 
   .main-content {
     .content-wrapper {
-      padding: 10px;
+      margin-top: 52px;
     }
   }
 } */

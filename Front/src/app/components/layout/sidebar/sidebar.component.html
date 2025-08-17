@@ -1,13 +1,20 @@
+<!-- Navbar superior para mobile -->
+<nav class="mobile-navbar">
+  <button class="hamburger" (click)="toggleSidebar()">
+    <span [class.open]="sidebarOpen"></span>
+    <span [class.open]="sidebarOpen"></span>
+    <span [class.open]="sidebarOpen"></span>
+  </button>
+  <img src="assets/img/logo.jpeg" alt="Logo" class="logo" />
+  <h2 class="brand">Tecnophone</h2>
+</nav>
+
+<!-- Sidebar -->
 <nav class="sidebar" [class.active]="sidebarOpen">
-  <!-- Encabezado: Logo + Marca + Hamburguesa -->
+  <!-- Encabezado: Logo + Marca -->
   <div class="sidebar-header">
     <img src="assets/img/logo.jpeg" alt="Logo" class="logo" />
     <h2 class="brand">Tecnophone</h2>
-    <button class="hamburger" (click)="toggleSidebar()">
-      <span [class.open]="sidebarOpen"></span>
-      <span [class.open]="sidebarOpen"></span>
-      <span [class.open]="sidebarOpen"></span>
-    </button>
   </div>
 
   <!-- Menú -->
@@ -39,9 +46,5 @@
   <!-- Overlay para tablet/mobile -->
   <div class="overlay" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
 </nav>
-
-
-
-
 
 
