@@ -1,22 +1,13 @@
 /* Estilo genérico para containers de páginas */
 .container {
-  max-width: 1200px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
   gap: 20px;
 
-  h2.title-h1 {
-    font-size: 1.8rem;
-    margin-bottom: 20px;
-    text-align: left;
-    color: #007bff;
-  }
-
-  .cards-container {
+/*   .cards-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1.5fr));
     gap: 20px;
+    
 
     .card-body {
       background: #fff;
@@ -25,6 +16,7 @@
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid red;
 
       &:hover {
         transform: translateY(-4px);
@@ -47,5 +39,18 @@
         color: #666;
       }
     }
-  }
+  } */
 }
+
+/* ====================
+   Responsive
+==================== */
+
+/* Desktop */
+
+/* @media (min-width: 1440px) {
+  .container {
+    max-width: 1320px;
+    padding: 0 40px;
+  }
+} */

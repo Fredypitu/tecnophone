@@ -11,7 +11,7 @@
 
 <!-- Sidebar -->
 <nav class="sidebar" [class.active]="sidebarOpen">
-  <!-- Encabezado: Logo + Marca -->
+  <!-- Encabezado -->
   <div class="sidebar-header">
     <img src="assets/img/logo.jpeg" alt="Logo" class="logo" />
     <h2 class="brand">Tecnophone</h2>
@@ -20,31 +20,32 @@
   <!-- Menú -->
   <ul class="menu">
     <li routerLinkActive="active">
-      <a routerLink="/dashboard">
+      <a routerLink="/dashboard" (click)="closeSidebar()">
         <i class="fa fa-home"></i>Inicio
       </a>
     </li>
     <li routerLinkActive="active">
-      <a routerLink="/cliente">
+      <a routerLink="/cliente" (click)="closeSidebar()">
         <i class="fa fa-users"></i> Clientes
       </a>
     </li>
     <li routerLinkActive="active">
-      <a routerLink="/orden">
+      <a routerLink="/orden" (click)="closeSidebar()">
         <i class="fa fa-tools"></i> Ordenes
       </a>
     </li>
   </ul>
 
-  <!-- Logout al final -->
+  <!-- Logout -->
   <div class="logout">
-    <a (click)="logOut()">
+    <a (click)="logOut(); closeSidebar()">
       <i class="fa fa-sign-out-alt"></i> Cerrar Sesión
     </a>
   </div>
-
-  <!-- Overlay para tablet/mobile -->
+  <!-- Overlay separado -->
   <div class="overlay" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
 </nav>
+
+
 
 

@@ -8,8 +8,8 @@
 
 /* Sidebar */
 app-sidebar {
-  width: 240px;   // ancho fijo
-  flex-shrink: 0; // no se achica
+  width: 300px;
+  flex-shrink: 0;
 
   @media (max-width: 768px) {
       width: 0;             // no ocupa espacio
@@ -27,9 +27,7 @@ app-sidebar {
 
   .content-wrapper {
     flex: 1;
-    padding: 20px 30px;
-    background: #fff;
-    overflow-y: auto;
+    background: #827d7d;
     box-sizing: border-box;
   }
 
@@ -47,16 +45,6 @@ app-sidebar {
 /* ====================
    Responsive
 ==================== */
-
-/* Desktop */
-
-@media (min-width: 1440px) {
-  .container {
-    max-width: 1320px;
-    padding: 0 40px;
-  }
-}
-
 
 /* Tablet */ 
 @media (max-width: 768px) {

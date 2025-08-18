@@ -1,4 +1,4 @@
-$sidebar-width: 240px;
+$sidebar-width: 300px; // tu sidebar real
 $footer-height: 66px;
 $footer-bg: #f1f1f1;
 $footer-text: #555;
@@ -13,4 +13,13 @@ $border-color: #ddd;
   color: $footer-text;
   background: $footer-bg;
   border-top: 1px solid $border-color;
+  margin-left: $sidebar-width; // ocupa solo el espacio disponible
+  transition: margin-left 0.3s ease; // suave cuando sidebar desaparece
+}
+
+// 📱 En resoluciones chicas, el footer ocupa todo
+@media (max-width: 768px) {
+  .footer {
+    margin-left: 0;
+  }
 }

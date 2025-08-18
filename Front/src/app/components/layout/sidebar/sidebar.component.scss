@@ -1,4 +1,4 @@
-$sidebar-width: 240px;
+$sidebar-width: 300px;
 $sidebar-bg: #1f2937;
 $sidebar-text: #f9fafb;
 $sidebar-hover: #374151;
@@ -17,7 +17,7 @@ $accent-color: #007bff;
   justify-content: space-between;
   transform: translateX(0);
   transition: transform 0.3s ease;
-  z-index: 1000;
+  z-index: 1001;
 
   &.active {
     transform: translateX(0);
@@ -77,7 +77,7 @@ $accent-color: #007bff;
   }
 
   .logout {
-    padding: 20px;
+    padding: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 
     a {
@@ -100,11 +100,10 @@ $accent-color: #007bff;
   .overlay {
     position: fixed;
     top: 0;
-    left: 0;
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.4);
-    z-index: 999;
+    z-index: 1000;
   }
 }
 
@@ -176,6 +175,10 @@ $accent-color: #007bff;
     &.active {
       transform: translateX(0);
     }
+
+    .overlay {
+      left: 200px;
+    }
   }
 
   .mobile-navbar {
@@ -196,10 +199,3 @@ $accent-color: #007bff;
     }
   }
 }
-
-@media (max-width: 425px) {
-  .sidebar {
-    width: 180px;
-  }
-}
-

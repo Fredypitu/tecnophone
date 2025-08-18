@@ -9,12 +9,17 @@ import { Router } from '@angular/router';
 
 export class SidebarComponent {
   sidebarOpen = false;
-  constructor(private router: Router) { }
+
+  constructor(private router: Router) {}
 
   toggleSidebar() {
     this.sidebarOpen = !this.sidebarOpen;
   }
-  
+
+  closeSidebar() {
+    this.sidebarOpen = false;
+  }
+
   logOut() {
     this.router.navigate(['/login']);
   }

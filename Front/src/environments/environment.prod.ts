@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
+  endpoint: "http://localhost:5050",
   firebase : {
     apiKey: "AIzaSyDWJGQhvImrDAOjH0cJ2GDzDL0ZkIEtAQA",
     authDomain: "tecnophone-d871f.firebaseapp.com",
