@@ -210,4 +210,27 @@ export class ListarClientesComponent implements OnInit {
     this._paginationCache.set(key, result);
     return result;
   }
+
+
+
+  // Método para obtener números de página para paginación
+  getPageNumbers(): number[] {
+    const pages: number[] = [];
+    const maxPagesToShow = 5;
+    const halfRange = Math.floor(maxPagesToShow / 2);
+    
+    let startPage = Math.max(1, this.pageNumber - halfRange);
+    let endPage = Math.min(this.totalPages, startPage + maxPagesToShow - 1);
+    
+    // Ajustar el inicio si estamos cerca del final
+    if (endPage - startPage + 1 < maxPagesToShow) {
+      startPage = Math.max(1, endPage - maxPagesToShow + 1);
+    }
+    
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    
+    return pages;
+  }
 }

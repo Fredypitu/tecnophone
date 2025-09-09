@@ -10,6 +10,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { FooterComponent } from '../components/layout/footer/footer.component';
 import { SidebarComponent } from '../components/layout/sidebar/sidebar.component';
 import { LazyImageDirective } from './directives/lazy-image.directive';
+import { SkeletonLoaderComponent } from './components/skeleton-loader/skeleton-loader.component';
+import { ThemeToggleComponent } from './components/theme-toggle/theme-toggle.component';
 
 @NgModule({
   declarations: [
@@ -19,6 +21,8 @@ import { LazyImageDirective } from './directives/lazy-image.directive';
     SidebarComponent,
     FooterComponent,
     LazyImageDirective,
+    SkeletonLoaderComponent,
+    ThemeToggleComponent,
   ],
   imports: [
     CommonModule,
@@ -36,6 +40,8 @@ import { LazyImageDirective } from './directives/lazy-image.directive';
     SidebarComponent,
     FooterComponent,
     LazyImageDirective,
+    SkeletonLoaderComponent,
+    ThemeToggleComponent,
   ],
 })
 export class SharedModule { }
