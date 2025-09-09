@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
 import { Cliente } from 'src/app/models/cliente';
@@ -8,12 +13,16 @@ import { MatDialog } from '@angular/material/dialog';
 import { EditClienteDialogComponent } from 'src/app/shared/edit-cliente-dialog/edit-cliente-dialog.component';
 import { NotificationService } from 'src/app/services/notification/notification.service';
 import { LoadingService } from 'src/app/services/loading/loading.service';
-import { APP_CONSTANTS, APP_UTILS } from 'src/app/shared/constants/app-constants';
+import {
+  APP_CONSTANTS,
+  APP_UTILS,
+} from 'src/app/shared/constants/app-constants';
 
 @Component({
   selector: 'app-listar-clientes',
   templateUrl: './listar-clientes.component.html',
-  styleUrls: ['./listar-clientes.component.scss']
+  styleUrls: ['./listar-clientes.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ListarClientesComponent implements OnInit {
   clientes: Cliente[] = [];
@@ -23,17 +32,18 @@ export class ListarClientesComponent implements OnInit {
   totalRecords = 0;
   totalPages = 0;
   pageSizeOptions = APP_CONSTANTS.PAGINATION.PAGE_SIZE_OPTIONS;
-  
+
   constructor(
-    private clienteService: ClienteService, 
-    private fb: FormBuilder, 
-    private router: Router, 
+    private clienteService: ClienteService,
+    private fb: FormBuilder,
+    private router: Router,
     private dialog: MatDialog,
     private notificationService: NotificationService,
-    private loadingService: LoadingService
+    private loadingService: LoadingService,
+    private cdr: ChangeDetectorRef
   ) {
     this.searchForm = this.fb.group({
-      searchTerm: ['']
+      searchTerm: [''],
     });
   }
 
@@ -41,12 +51,13 @@ export class ListarClientesComponent implements OnInit {
     this.obtenerClientes();
 
     // Escuchar cambios en el campo de búsqueda
-    this.searchForm.get('searchTerm')?.valueChanges
-      .pipe(
+    this.searchForm
+      .get('searchTerm')
+      ?.valueChanges.pipe(
         debounceTime(400), // Damos un poco más de tiempo antes de llamar al servidor
         distinctUntilChanged()
       )
-      .subscribe(term => {
+      .subscribe((term) => {
         this.pageNumber = 1; // Reiniciamos a la primera página en cada nueva búsqueda
         this.obtenerClientes(); // Volvemos a llamar a la API con el término de búsqueda
       });
@@ -55,15 +66,17 @@ export class ListarClientesComponent implements OnInit {
   async obtenerClientes(): Promise<void> {
     try {
       const searchTerm = this.searchForm.get('searchTerm')?.value?.trim() || '';
-      
+
       const response = await this.loadingService.executeWithLoading(
-        this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize, searchTerm).toPromise()
+        this.clienteService
+          .getClientesPaginados(this.pageNumber, this.pageSize, searchTerm)
+          .toPromise()
       );
-      
+
       this.clientes = response.data;
       this.totalRecords = response.totalRecords;
       this.totalPages = response.totalPages;
-      
+      this.cdr.markForCheck();
     } catch (error) {
       console.error('Error al cargar clientes', error);
       // El ErrorInterceptor ya maneja la notificación de error
@@ -100,20 +113,21 @@ export class ListarClientesComponent implements OnInit {
     const dialogRef = this.dialog.open(EditClienteDialogComponent, {
       data: { cliente },
       width: '600px',
-      disableClose: true
+      disableClose: true,
     });
 
     dialogRef.afterClosed().subscribe(async (result) => {
       if (result) {
         try {
           await this.loadingService.executeWithLoading(
-            this.clienteService.updateCliente(result.clienteId, result).toPromise()
+            this.clienteService
+              .updateCliente(result.clienteId, result)
+              .toPromise()
           );
-          
+
           const nombreCompleto = `${result.nombre} ${result.apellido}`;
           this.notificationService.clienteUpdated(nombreCompleto);
           this.obtenerClientes();
-          
         } catch (error) {
           console.error('Error al actualizar cliente:', error);
           // El ErrorInterceptor ya maneja la notificación
@@ -124,8 +138,12 @@ export class ListarClientesComponent implements OnInit {
 
   async eliminarCliente(cliente: Cliente): Promise<void> {
     const nombreCompleto = `${cliente.nombre} ${cliente.apellido}`;
-    
-    if (!confirm(`¿Estás seguro de que deseas eliminar al cliente ${nombreCompleto}?`)) {
+
+    if (
+      !confirm(
+        `¿Estás seguro de que deseas eliminar al cliente ${nombreCompleto}?`
+      )
+    ) {
       return;
     }
 
@@ -133,16 +151,15 @@ export class ListarClientesComponent implements OnInit {
       await this.loadingService.executeWithLoading(
         this.clienteService.deleteCliente(cliente.clienteId).toPromise()
       );
-      
+
       this.notificationService.clienteDeleted(nombreCompleto);
-      
+
       // Si estamos en la última página y solo queda un elemento, ir a la página anterior
       if (this.clientes.length === 1 && this.pageNumber > 1) {
         this.pageNumber--;
       }
-      
+
       this.obtenerClientes();
-      
     } catch (error) {
       console.error('Error al eliminar cliente:', error);
       // El ErrorInterceptor ya maneja la notificación
@@ -164,5 +181,33 @@ export class ListarClientesComponent implements OnInit {
   // Método para calcular el máximo de registros mostrados
   getMaxRecords(): number {
     return Math.min(this.pageNumber * this.pageSize, this.totalRecords);
+  }
+
+  // Virtual scrolling configuration
+  readonly VIRTUAL_SCROLL_THRESHOLD = 50; // Usar virtual scroll si hay más de 50 elementos
+  readonly ITEM_HEIGHT = 60; // Altura estimada de cada fila en píxeles
+
+  get useVirtualScrolling(): boolean {
+    return this.clientes.length > this.VIRTUAL_SCROLL_THRESHOLD;
+  }
+
+  // Performance optimizations
+
+  // Memoized calculations
+  private _paginationCache = new Map<string, any>();
+
+  getPaginationInfo(): { start: number; end: number; total: number } {
+    const key = `${this.pageNumber}-${this.pageSize}-${this.totalRecords}`;
+
+    if (this._paginationCache.has(key)) {
+      return this._paginationCache.get(key);
+    }
+
+    const start = (this.pageNumber - 1) * this.pageSize + 1;
+    const end = Math.min(this.pageNumber * this.pageSize, this.totalRecords);
+    const result = { start, end, total: this.totalRecords };
+
+    this._paginationCache.set(key, result);
+    return result;
   }
 }

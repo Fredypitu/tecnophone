@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 import { OrdenReparacionRoutingModule } from './orden-reparacion-routing.module';
 import { AltaOrdenComponent } from './alta-orden/alta-orden.component';
@@ -21,7 +22,8 @@ import { OrdenReparacionComponent } from './orden-reparacion.component';
     ReactiveFormsModule ,
     RouterModule,
     SharedModule,
-],
+    ScrollingModule
+  ],
   exports: [
     ListarOrdenesComponent
   ]

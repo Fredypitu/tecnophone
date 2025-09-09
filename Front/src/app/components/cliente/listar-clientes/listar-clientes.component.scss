@@ -1,0 +1,34 @@
+/* Virtual S
+crolling Styles */
+.virtual-scroll-viewport {
+  display: block;
+  width: 100%;
+  
+  cdk-virtual-scroll-viewport {
+    width: 100%;
+  }
+  
+  tr {
+    display: table-row;
+    width: 100%;
+  }
+}
+
+/* Performance optimizations */
+.table-responsive {
+  contain: layout style paint;
+}
+
+.btn-group-sm {
+  will-change: transform;
+}
+
+/* Lazy loading placeholder */
+.lazy-image {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  
+  &.loaded {
+    opacity: 1;
+  }
+}

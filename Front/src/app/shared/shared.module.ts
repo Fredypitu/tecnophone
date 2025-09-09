@@ -9,6 +9,7 @@ import { EditOrdenDialogComponent } from './edit-orden-dialog/edit-orden-dialog.
 import { MatDialogModule } from '@angular/material/dialog';
 import { FooterComponent } from '../components/layout/footer/footer.component';
 import { SidebarComponent } from '../components/layout/sidebar/sidebar.component';
+import { LazyImageDirective } from './directives/lazy-image.directive';
 
 @NgModule({
   declarations: [
@@ -17,6 +18,7 @@ import { SidebarComponent } from '../components/layout/sidebar/sidebar.component
     EditOrdenDialogComponent,
     SidebarComponent,
     FooterComponent,
+    LazyImageDirective,
   ],
   imports: [
     CommonModule,
@@ -33,6 +35,7 @@ import { SidebarComponent } from '../components/layout/sidebar/sidebar.component
     EditOrdenDialogComponent,
     SidebarComponent,
     FooterComponent,
+    LazyImageDirective,
   ],
 })
 export class SharedModule { }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 import { OrdenReparacion } from 'src/app/models/ordenReparacion';
 import { EditOrdenDialogComponent } from 'src/app/shared/edit-orden-dialog/edit-orden-dialog.component';
@@ -16,6 +16,7 @@ import {
   selector: 'app-listar-ordenes',
   templateUrl: './listar-ordenes.component.html',
   styleUrls: ['./listar-ordenes.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ListarOrdenesComponent implements OnInit {
   ordenes: OrdenReparacion[] = [];
@@ -31,7 +32,8 @@ export class ListarOrdenesComponent implements OnInit {
     private dialog: MatDialog,
     private fb: FormBuilder,
     private notificationService: NotificationService,
-    private loadingService: LoadingService
+    private loadingService: LoadingService,
+    private cdr: ChangeDetectorRef
   ) {
     this.searchForm = this.fb.group({
       searchTerm: [''],
@@ -62,6 +64,7 @@ export class ListarOrdenesComponent implements OnInit {
       this.ordenes = response.data;
       this.totalRecords = response.totalRecords;
       this.totalPages = response.totalPages;
+      this.cdr.markForCheck();
     } catch (error) {
       console.error('Error al cargar órdenes', error);
       // El ErrorInterceptor ya maneja la notificación de error
@@ -153,4 +156,38 @@ export class ListarOrdenesComponent implements OnInit {
   getMaxRecords(): number {
     return Math.min(this.pageNumber * this.pageSize, this.totalRecords);
   }
+
+
+
+  // Virtual scrolling configuration
+  readonly VIRTUAL_SCROLL_THRESHOLD = 50;
+  readonly ITEM_HEIGHT = 80; // Altura estimada de cada fila (más alta por más contenido)
+
+  get useVirtualScrolling(): boolean {
+    return this.ordenes.length > this.VIRTUAL_SCROLL_THRESHOLD;
+  }
+
+  // Performance optimizations
+  private _paginationCache = new Map<string, any>();
+
+  getPaginationInfo(): { start: number; end: number; total: number } {
+    const key = `${this.pageNumber}-${this.pageSize}-${this.totalRecords}`;
+    
+    if (this._paginationCache.has(key)) {
+      return this._paginationCache.get(key);
+    }
+
+    const start = (this.pageNumber - 1) * this.pageSize + 1;
+    const end = Math.min(this.pageNumber * this.pageSize, this.totalRecords);
+    const result = { start, end, total: this.totalRecords };
+    
+    this._paginationCache.set(key, result);
+    return result;
+  }
+
+  // Optimized date formatting
+  readonly formatDate = (date: string): string => {
+    if (!date) return '-';
+    return new Date(date).toLocaleDateString('es-ES');
+  };
 }

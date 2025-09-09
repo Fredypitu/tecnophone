@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Cliente } from 'src/app/models/cliente';
@@ -10,6 +10,7 @@ import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
   selector: 'app-edit-cliente-dialog',
   templateUrl: './edit-cliente-dialog.component.html',
   styleUrls: ['./edit-cliente-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EditClienteDialogComponent implements OnInit {
   editForm!: FormGroup;
@@ -17,7 +18,8 @@ export class EditClienteDialogComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     public dialogRef: MatDialogRef<EditClienteDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { cliente: Cliente }
+    @Inject(MAT_DIALOG_DATA) public data: { cliente: Cliente },
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {

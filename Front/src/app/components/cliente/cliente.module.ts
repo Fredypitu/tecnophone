@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 import { ClienteRoutingModule } from './cliente-routing.module';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -20,7 +21,8 @@ import { RouterModule } from '@angular/router';
     ClienteRoutingModule,
     RouterModule,
     ReactiveFormsModule,
-    SharedModule
+    SharedModule,
+    ScrollingModule
   ]
 })
 export class ClienteModule { }
