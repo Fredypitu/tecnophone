@@ -1,12 +1,14 @@
-import { Component, OnInit, Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop'; // Para convertir observables en señales
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
 import { Cliente } from 'src/app/models/cliente';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { EditClienteDialogComponent } from 'src/app/shared/edit-cliente-dialog/edit-cliente-dialog.component';
+import { NotificationService } from 'src/app/services/notification/notification.service';
+import { LoadingService } from 'src/app/services/loading/loading.service';
+import { APP_CONSTANTS, APP_UTILS } from 'src/app/shared/constants/app-constants';
 
 @Component({
   selector: 'app-listar-clientes',
@@ -17,11 +19,19 @@ export class ListarClientesComponent implements OnInit {
   clientes: Cliente[] = [];
   searchForm: FormGroup;
   pageNumber = 1;
-  pageSize = 10;
+  pageSize = APP_CONSTANTS.PAGINATION.DEFAULT_PAGE_SIZE;
   totalRecords = 0;
   totalPages = 0;
+  pageSizeOptions = APP_CONSTANTS.PAGINATION.PAGE_SIZE_OPTIONS;
   
-  constructor(private clienteService: ClienteService, private fb: FormBuilder, private router: Router, private dialog: MatDialog) {
+  constructor(
+    private clienteService: ClienteService, 
+    private fb: FormBuilder, 
+    private router: Router, 
+    private dialog: MatDialog,
+    private notificationService: NotificationService,
+    private loadingService: LoadingService
+  ) {
     this.searchForm = this.fb.group({
       searchTerm: ['']
     });
@@ -42,59 +52,117 @@ export class ListarClientesComponent implements OnInit {
       });
   }
 
-    obtenerClientes(): void {
-      const searchTerm = this.searchForm.get('searchTerm')?.value || '';
-      this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize, searchTerm).subscribe({
-        next: (response: any) => {
-          this.clientes = response.data; // La API ya devuelve los datos filtrados y paginados
-          this.totalRecords = response.totalRecords;
-          this.totalPages = response.totalPages;
-        },
-        error: (error) => {
-          console.error('Error al cargar clientes', error);
-        },
-        complete: () => {
-          console.log('Carga de clientes completada');
-        }
-      });
+  async obtenerClientes(): Promise<void> {
+    try {
+      const searchTerm = this.searchForm.get('searchTerm')?.value?.trim() || '';
+      
+      const response = await this.loadingService.executeWithLoading(
+        this.clienteService.getClientesPaginados(this.pageNumber, this.pageSize, searchTerm).toPromise()
+      );
+      
+      this.clientes = response.data;
+      this.totalRecords = response.totalRecords;
+      this.totalPages = response.totalPages;
+      
+    } catch (error) {
+      console.error('Error al cargar clientes', error);
+      // El ErrorInterceptor ya maneja la notificación de error
     }
+  }
 
-    cambiarPagina(page: number): void {
-      this.pageNumber = page;
-      this.obtenerClientes();
-    }
+  cambiarPagina(page: number): void {
+    this.pageNumber = page;
+    this.obtenerClientes();
+  }
+
+  cambiarTamanoPagina(event: any): void {
+    const newSize = +(event.target as HTMLSelectElement).value;
+    this.pageSize = newSize;
+    this.pageNumber = 1; // Resetear a la primera página
+    this.obtenerClientes();
+  }
+
+  // Métodos de utilidad para el template
+  formatDNI(dni: string): string {
+    return APP_UTILS.formatDNI(dni);
+  }
+
+  formatPhone(phone: string): string {
+    return APP_UTILS.formatPhone(phone);
+  }
+
+  // Método para trackBy en *ngFor (mejora performance)
+  trackByClienteId(index: number, cliente: Cliente): number {
+    return cliente.clienteId;
+  }
 
   openEditDialog(cliente: Cliente): void {
     const dialogRef = this.dialog.open(EditClienteDialogComponent, {
-      data: { cliente }
+      data: { cliente },
+      width: '600px',
+      disableClose: true
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe(async (result) => {
       if (result) {
-        // Al cerrar el diálogo después de una edición, simplemente recargamos los datos.
-        this.clienteService.updateCliente(result.clienteId, result).subscribe(() => {
+        try {
+          await this.loadingService.executeWithLoading(
+            this.clienteService.updateCliente(result.clienteId, result).toPromise()
+          );
+          
+          const nombreCompleto = `${result.nombre} ${result.apellido}`;
+          this.notificationService.clienteUpdated(nombreCompleto);
           this.obtenerClientes();
-        });
+          
+        } catch (error) {
+          console.error('Error al actualizar cliente:', error);
+          // El ErrorInterceptor ya maneja la notificación
+        }
       }
     });
   }
 
-  // Eliminar cliente
-  eliminarCliente(cliente: Cliente): void {
-    if (confirm('¿Estás seguro de que deseas eliminar este cliente?')) {
-      this.clienteService.deleteCliente(cliente.clienteId).subscribe({
-        next: () => {
-          console.log('Cliente eliminado:', cliente);
-          this.obtenerClientes(); // Recargamos la lista para reflejar el cambio.
-        },
-        error: (error) => {
-          console.error('Error al eliminar cliente:', error);
-        }
-      });
+  async eliminarCliente(cliente: Cliente): Promise<void> {
+    const nombreCompleto = `${cliente.nombre} ${cliente.apellido}`;
+    
+    if (!confirm(`¿Estás seguro de que deseas eliminar al cliente ${nombreCompleto}?`)) {
+      return;
+    }
+
+    try {
+      await this.loadingService.executeWithLoading(
+        this.clienteService.deleteCliente(cliente.clienteId).toPromise()
+      );
+      
+      this.notificationService.clienteDeleted(nombreCompleto);
+      
+      // Si estamos en la última página y solo queda un elemento, ir a la página anterior
+      if (this.clientes.length === 1 && this.pageNumber > 1) {
+        this.pageNumber--;
+      }
+      
+      this.obtenerClientes();
+      
+    } catch (error) {
+      console.error('Error al eliminar cliente:', error);
+      // El ErrorInterceptor ya maneja la notificación
     }
   }
 
-  navigateToAltaOrden(clientId: number) {
+  navigateToAltaOrden(clientId: number): void {
     this.router.navigate(['/orden/alta-orden'], { queryParams: { clientId } });
+  }
+
+  // Método para refrescar la lista
+  refrescarLista(): void {
+    this.pageNumber = 1;
+    this.searchForm.get('searchTerm')?.setValue('');
+    this.obtenerClientes();
+    this.notificationService.showInfo('Lista actualizada', 'Información');
+  }
+
+  // Método para calcular el máximo de registros mostrados
+  getMaxRecords(): number {
+    return Math.min(this.pageNumber * this.pageSize, this.totalRecords);
   }
 }

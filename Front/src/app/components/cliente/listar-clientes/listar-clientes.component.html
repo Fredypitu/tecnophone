@@ -1,94 +1,243 @@
-<div class="list-clientes-page">
-    <!-- Título independiente -->
-    <h1 class="page-title">Listado de Clientes</h1>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+          <i class="fas fa-users me-2"></i>
+          Listado de Clientes
+        </h2>
+        <div class="d-flex gap-2">
+          <button 
+            class="btn btn-outline-secondary btn-sm"
+            (click)="refrescarLista()"
+            title="Actualizar lista">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+          <a routerLink="/cliente/alta-cliente" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i>
+            Nuevo Cliente
+          </a>
+        </div>
+      </div>
 
-    <!-- Búsqueda -->
-    <div class="search-wrapper">
-        <form [formGroup]="searchForm">
-            <div class="search-input-group">
-                <input
-                  type="text"
-                  formControlName="searchTerm"
-                  placeholder="Buscar por DNI, Nombre, Apellido o Orden"
-                />
-                <i class="fas fa-search"></i>
+      <!-- Búsqueda y filtros -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <form [formGroup]="searchForm">
+            <div class="row align-items-end">
+              <div class="col-md-6">
+                <label for="searchTerm" class="form-label">Buscar cliente</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="fas fa-search"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="searchTerm"
+                    class="form-control"
+                    formControlName="searchTerm"
+                    placeholder="DNI, nombre, apellido o email..."
+                  />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <label for="pageSize" class="form-label">Elementos por página</label>
+                <select 
+                  id="pageSize"
+                  class="form-select"
+                  [value]="pageSize"
+                  (change)="cambiarTamanoPagina($event)">
+                  <option *ngFor="let size of pageSizeOptions" [value]="size">
+                    {{ size }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <div class="text-muted small">
+                  Total: {{ totalRecords }} cliente(s)
+                </div>
+              </div>
             </div>
-        </form>
-    </div>
+          </form>
+        </div>
+      </div>
 
-    <!-- Tabla Desktop -->
-    <div class="listar-container table-view">
-        <table>
-            <thead>
-                <tr>
-                    <th>Id</th>
-                    <th>DNI</th>
-                    <th>Nombre</th>
-                    <th>Apellido</th>
-                    <th>Email</th>
-                    <th>Teléfono</th>
-                    <th>Dirección</th>
-                    <th>Crear Orden</th>
-                    <th>Editar</th>
-                    <th>Eliminar</th>
-                </tr>
+      <!-- Tabla Desktop -->
+      <div class="card d-none d-lg-block">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>DNI</th>
+                <th>Nombre Completo</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th class="text-center">Acciones</th>
+              </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let cliente of clientes">
-                    <td>{{ cliente.clienteId }}</td>
-                    <td>{{ cliente.dni }}</td>
-                    <td>{{ cliente.nombre }}</td>
-                    <td>{{ cliente.apellido }}</td>
-                    <td>{{ cliente.email }}</td>
-                    <td>{{ cliente.telefono }}</td>
-                    <td>{{ cliente.direccion }}</td>
-                    <td class="actions">
-                        <i class="fas fa-plus-circle" (click)="navigateToAltaOrden(cliente.clienteId)"></i>
-                    </td>
-                    <td class="actions">
-                        <i class="fas fa-edit" (click)="openEditDialog(cliente)"></i>
-                    </td>
-                    <td class="actions">
-                        <i class="fas fa-trash-alt" (click)="eliminarCliente(cliente)"></i>
-                    </td>
-                </tr>
+              <tr *ngFor="let cliente of clientes; trackBy: trackByClienteId">
+                <td>{{ cliente.clienteId }}</td>
+                <td>
+                  <span class="badge bg-secondary">{{ formatDNI(cliente.dni) }}</span>
+                </td>
+                <td>
+                  <strong>{{ cliente.nombre }} {{ cliente.apellido }}</strong>
+                </td>
+                <td>
+                  <a [href]="'mailto:' + cliente.email" class="text-decoration-none">
+                    {{ cliente.email }}
+                  </a>
+                </td>
+                <td>
+                  <a [href]="'tel:' + cliente.telefono" class="text-decoration-none">
+                    {{ formatPhone(cliente.telefono) }}
+                  </a>
+                </td>
+                <td>
+                  <span class="text-truncate d-inline-block" style="max-width: 200px;" 
+                        [title]="cliente.direccion">
+                    {{ cliente.direccion }}
+                  </span>
+                </td>
+                <td class="text-center">
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button 
+                      class="btn btn-outline-success"
+                      (click)="navigateToAltaOrden(cliente.clienteId)"
+                      title="Crear orden de reparación">
+                      <i class="fas fa-plus"></i>
+                    </button>
+                    <button 
+                      class="btn btn-outline-primary"
+                      (click)="openEditDialog(cliente)"
+                      title="Editar cliente">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button 
+                      class="btn btn-outline-danger"
+                      (click)="eliminarCliente(cliente)"
+                      title="Eliminar cliente">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="clientes.length === 0">
+                <td colspan="7" class="text-center py-4 text-muted">
+                  <i class="fas fa-users fa-2x mb-2"></i>
+                  <br>
+                  No se encontraron clientes
+                </td>
+              </tr>
             </tbody>
-        </table>
-    </div>
-
-    <!-- Cards Mobile/Tablet -->
-    <div class="listar-container card-view">
-        <div class="cliente-card" *ngFor="let cliente of clientes">
-            <div class="card-header">
-                <h3>{{ cliente.nombre }} {{ cliente.apellido }}</h3>
-                <span>DNI: {{ cliente.dni }}</span>
-            </div>
-            <div class="card-body">
-                <p><strong>Email:</strong> {{ cliente.email }}</p>
-                <p><strong>Tel:</strong> {{ cliente.telefono }}</p>
-                <p><strong>Dirección:</strong> {{ cliente.direccion }}</p>
-            </div>
-            <div class="card-actions">
-                <i class="fas fa-plus-circle" (click)="navigateToAltaOrden(cliente.clienteId)"></i>
-                <i class="fas fa-edit" (click)="openEditDialog(cliente)"></i>
-                <i class="fas fa-trash-alt" (click)="eliminarCliente(cliente)"></i>
-            </div>
+          </table>
         </div>
-    </div>
+      </div>
 
-    <!-- Paginación -->
-    <div class="pagination">
-        <button class="pagination-button" (click)="cambiarPagina(pageNumber - 1)" [disabled]="pageNumber === 1">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-        <span class="pagination-info">Página {{ pageNumber }} de {{ totalPages }}</span>
-        <button class="pagination-button" (click)="cambiarPagina(pageNumber + 1)" [disabled]="pageNumber === totalPages">
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <button class="btn-volver" routerLink="/cliente">
-            <i class="fas fa-arrow-left"></i> Volver
-        </button>
+      <!-- Cards Mobile/Tablet -->
+      <div class="d-lg-none">
+        <div class="row">
+          <div class="col-12" *ngFor="let cliente of clientes; trackBy: trackByClienteId">
+            <div class="card mb-3">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h6 class="card-title mb-0">
+                    {{ cliente.nombre }} {{ cliente.apellido }}
+                  </h6>
+                  <span class="badge bg-secondary">{{ formatDNI(cliente.dni) }}</span>
+                </div>
+                
+                <div class="mb-2">
+                  <small class="text-muted d-block">
+                    <i class="fas fa-envelope me-1"></i>
+                    {{ cliente.email }}
+                  </small>
+                  <small class="text-muted d-block">
+                    <i class="fas fa-phone me-1"></i>
+                    {{ formatPhone(cliente.telefono) }}
+                  </small>
+                  <small class="text-muted d-block">
+                    <i class="fas fa-map-marker-alt me-1"></i>
+                    {{ cliente.direccion }}
+                  </small>
+                </div>
+
+                <div class="d-flex justify-content-end gap-1">
+                  <button 
+                    class="btn btn-outline-success btn-sm"
+                    (click)="navigateToAltaOrden(cliente.clienteId)"
+                    title="Crear orden">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                  <button 
+                    class="btn btn-outline-primary btn-sm"
+                    (click)="openEditDialog(cliente)"
+                    title="Editar">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button 
+                    class="btn btn-outline-danger btn-sm"
+                    (click)="eliminarCliente(cliente)"
+                    title="Eliminar">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-12" *ngIf="clientes.length === 0">
+            <div class="text-center py-5 text-muted">
+              <i class="fas fa-users fa-3x mb-3"></i>
+              <h5>No se encontraron clientes</h5>
+              <p>Intente con otros términos de búsqueda</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paginación -->
+      <div class="d-flex justify-content-between align-items-center mt-4" *ngIf="totalPages > 1">
+        <div class="text-muted small">
+          Mostrando {{ (pageNumber - 1) * pageSize + 1 }} - 
+          {{ getMaxRecords() }} de {{ totalRecords }} registros
+        </div>
+        
+        <nav aria-label="Paginación de clientes">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="pageNumber === 1">
+              <button 
+                class="page-link"
+                (click)="cambiarPagina(pageNumber - 1)"
+                [disabled]="pageNumber === 1">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+            </li>
+            
+            <li class="page-item active">
+              <span class="page-link">
+                {{ pageNumber }} de {{ totalPages }}
+              </span>
+            </li>
+            
+            <li class="page-item" [class.disabled]="pageNumber === totalPages">
+              <button 
+                class="page-link"
+                (click)="cambiarPagina(pageNumber + 1)"
+                [disabled]="pageNumber === totalPages">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
     </div>
+  </div>
 </div>
 
 

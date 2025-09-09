@@ -5,6 +5,12 @@ import { EditOrdenDialogComponent } from 'src/app/shared/edit-orden-dialog/edit-
 import { MatDialog } from '@angular/material/dialog';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { NotificationService } from 'src/app/services/notification/notification.service';
+import { LoadingService } from 'src/app/services/loading/loading.service';
+import {
+  APP_CONSTANTS,
+  APP_UTILS,
+} from 'src/app/shared/constants/app-constants';
 
 @Component({
   selector: 'app-listar-ordenes',
@@ -13,16 +19,19 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 })
 export class ListarOrdenesComponent implements OnInit {
   ordenes: OrdenReparacion[] = [];
-  searchForm: FormGroup; 
+  searchForm: FormGroup;
   pageNumber = 1;
-  pageSize = 10;
+  pageSize = APP_CONSTANTS.PAGINATION.DEFAULT_PAGE_SIZE;
   totalRecords = 0;
   totalPages = 0;
+  pageSizeOptions = APP_CONSTANTS.PAGINATION.PAGE_SIZE_OPTIONS;
 
   constructor(
     private ordenService: OrdenReparacionService,
     private dialog: MatDialog,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private notificationService: NotificationService,
+    private loadingService: LoadingService
   ) {
     this.searchForm = this.fb.group({
       searchTerm: [''],
@@ -40,35 +49,51 @@ export class ListarOrdenesComponent implements OnInit {
       });
   }
 
-  obtenerOrdenes() {
-    const searchTerm = this.searchForm.get('searchTerm')?.value || '';
-    this.ordenService.getOrdenesPaginados(this.pageNumber, this.pageSize, searchTerm).subscribe({
-      next: (response: any) => {
-        this.ordenes = response.data;
-        this.totalRecords = response.totalRecords;
-        this.totalPages = response.totalPages;
-      },
-      error: (error) => {
-        console.error('Error al cargar órdenes', error);
-      },
-    });
+  async obtenerOrdenes(): Promise<void> {
+    try {
+      const searchTerm = this.searchForm.get('searchTerm')?.value?.trim() || '';
+
+      const response = await this.loadingService.executeWithLoading(
+        this.ordenService
+          .getOrdenesPaginados(this.pageNumber, this.pageSize, searchTerm)
+          .toPromise()
+      );
+
+      this.ordenes = response.data;
+      this.totalRecords = response.totalRecords;
+      this.totalPages = response.totalPages;
+    } catch (error) {
+      console.error('Error al cargar órdenes', error);
+      // El ErrorInterceptor ya maneja la notificación de error
+    }
   }
 
   openEditDialog(orden: OrdenReparacion): void {
     const dialogRef = this.dialog.open(EditOrdenDialogComponent, {
-    data: { orden },
-  });
+      data: { orden },
+      width: '800px',
+      disableClose: true,
+    });
 
-  dialogRef.afterClosed().subscribe((result) => {
-    if (result) {
-      this.ordenService
-        .updateOrdenReparacion(orden.ordenDeReparacionId, result, orden.tipoDeOrden)
-        .subscribe({
-          next: () => {
-            this.obtenerOrdenes();
-          },
-          error: (err) => console.error('Error al actualizar la orden:', err),
-        });
+    dialogRef.afterClosed().subscribe(async (result) => {
+      if (result) {
+        try {
+          await this.loadingService.executeWithLoading(
+            this.ordenService
+              .updateOrdenReparacion(
+                orden.ordenDeReparacionId,
+                result,
+                orden.tipoDeOrden
+              )
+              .toPromise()
+          );
+
+          this.notificationService.ordenUpdated(orden.ordenDeReparacionId);
+          this.obtenerOrdenes();
+        } catch (error) {
+          console.error('Error al actualizar la orden:', error);
+          // El ErrorInterceptor ya maneja la notificación
+        }
       }
     });
   }
@@ -78,16 +103,54 @@ export class ListarOrdenesComponent implements OnInit {
     this.obtenerOrdenes();
   }
 
-obtenerClaseEstado(estadoNombre: string): string {
-  const clases: { [key: string]: string } = {
-    'En reparación': 'en-reparacion',
-    'En espera de repuesto': 'espera-repuesto',
-    'Arreglado': 'arreglado',
-    'Sin solución': 'sin-solucion',
-    'Entregado': 'entregado',
-  };
+  cambiarTamanoPagina(event: any): void {
+    const newSize = +(event.target as HTMLSelectElement).value;
+    this.pageSize = newSize;
+    this.pageNumber = 1; // Resetear a la primera página
+    this.obtenerOrdenes();
+  }
 
-  return clases[estadoNombre] ?? '';
-}
+  // Método para trackBy en *ngFor (mejora performance)
+  trackByOrdenId(index: number, orden: OrdenReparacion): number {
+    return orden.ordenDeReparacionId;
+  }
 
+  // Métodos de utilidad para el template
+  getOrderTypeName(typeId: number): string {
+    return APP_UTILS.getOrderTypeName(typeId);
+  }
+
+  getOrderStateName(stateId: number): string {
+    return APP_UTILS.getOrderStateName(stateId);
+  }
+
+  formatPrice(price: any): string {
+    const numPrice = typeof price === 'number' ? price : Number(price) || 0;
+    return APP_UTILS.formatPrice(numPrice);
+  }
+
+  obtenerClaseEstado(estadoNombre: string): string {
+    const clases: { [key: string]: string } = {
+      'En reparación': 'en-reparacion',
+      'En espera de repuesto': 'espera-repuesto',
+      Arreglado: 'arreglado',
+      'Sin solución': 'sin-solucion',
+      Entregado: 'entregado',
+    };
+
+    return clases[estadoNombre] ?? '';
+  }
+
+  // Método para refrescar la lista
+  refrescarLista(): void {
+    this.pageNumber = 1;
+    this.searchForm.get('searchTerm')?.setValue('');
+    this.obtenerOrdenes();
+    this.notificationService.showInfo('Lista actualizada', 'Información');
+  }
+
+  // Método para calcular el máximo de registros mostrados
+  getMaxRecords(): number {
+    return Math.min(this.pageNumber * this.pageSize, this.totalRecords);
+  }
 }

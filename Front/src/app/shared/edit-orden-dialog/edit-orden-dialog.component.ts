@@ -3,6 +3,10 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
+import { FormHelper } from 'src/app/helpers/form-helper';
+import { CustomValidators } from 'src/app/helpers/custom-validators';
+import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
+import { LoadingService } from 'src/app/services/loading/loading.service';
 
 @Component({
   selector: 'app-edit-orden-dialog',
@@ -25,7 +29,8 @@ export class EditOrdenDialogComponent implements OnInit {
     private ordenService: OrdenReparacionService,
     private fb: FormBuilder,
     public dialogRef: MatDialogRef<EditOrdenDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { orden: OrdenReparacion }
+    @Inject(MAT_DIALOG_DATA) public data: { orden: OrdenReparacion },
+    private loadingService: LoadingService
   ) {}
 
   ngOnInit(): void {
@@ -33,53 +38,74 @@ export class EditOrdenDialogComponent implements OnInit {
     this.fechaIngreso = this.data.orden.fechaIngreso;
   }
 
-  getOrdenDetails(id: number): void {
-    this.ordenService.getOrdenById(id).subscribe({
-      next: (ordenCompleta) => {
+  async getOrdenDetails(id: number): Promise<void> {
+    try {
+      const ordenCompleta = await this.loadingService.executeWithLoading(
+        this.ordenService.getOrdenById(id).toPromise()
+      );
 
+      if (ordenCompleta) {
         this.tipoOrden = ordenCompleta.tipoDeOrden === 1 ? 'celular' : 'pc';
         this.initForm(ordenCompleta);
-      },
-      error: (err) => {
-        console.error('Error al obtener los detalles de la orden', err);
-
+      } else {
+        console.error('No se pudo obtener la orden');
         this.dialogRef.close();
       }
-    });
+      
+    } catch (err) {
+      console.error('Error al obtener los detalles de la orden', err);
+      this.dialogRef.close();
+    }
   }
 
   initForm(orden: OrdenReparacion): void {
     this.editForm = this.fb.group({
       ordenDeReparacionId: [orden.ordenDeReparacionId],
-      fechaIngreso: [orden.fechaIngreso],
+      fechaIngreso: [orden.fechaIngreso, [Validators.required]],
       fechaEgreso: [orden.fechaEgreso || null],
-      precio: [orden.precio, Validators.required],
-      estado: [orden.estado, Validators.required],
-      presupuesto: [orden.presupuesto],
-      senia: [orden.senia],
+      precio: [orden.precio, [CustomValidators.priceValidator(0, 999999)]],
+      estado: [orden.estado, [Validators.required]],
+      presupuesto: [orden.presupuesto, [CustomValidators.priceValidator(0, 999999)]],
+      senia: [orden.senia, [CustomValidators.priceValidator(0, 999999)]],
       clienteId: [orden.clienteId],
-      empresa: [orden.empresa],
+      empresa: [orden.empresa, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
       chip: [orden.chip],
       tarjetaSD: [orden.tarjetaSD],
-      pin: [orden.pin],
-      patron: [orden.patron],
-      marcaCelular: [orden.nombreMarcaCelular],
-      modeloCelular: [orden.nombreModeloCelular],
-      versionCelular: [orden.versionCelular],
+      pin: [orden.pin, [Validators.pattern(APP_CONSTANTS.PATTERNS.ONLY_NUMBERS)]],
+      patron: [orden.patron, [Validators.maxLength(20)]],
+      marcaCelular: [orden.nombreMarcaCelular, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
+      modeloCelular: [orden.nombreModeloCelular, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
+      versionCelular: [orden.versionCelular, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
       enciende: [orden.enciende],
-      diagnosticoCelular: [orden.diagnosticoCelular],
-      detalleReparacion: [orden.detalleReparacion],
-      diagnosticoPc: [orden.diagnosticoPc],
-      marcaPC: [orden.nombreMarcaPc],
-      modeloPC: [orden.nombreModeloPc],
-      versionPC: [orden.versionPc],
+      diagnosticoCelular: [orden.diagnosticoCelular, [Validators.maxLength(APP_CONSTANTS.VALIDATION.DESCRIPTION.MAX_LENGTH)]],
+      detalleReparacion: [orden.detalleReparacion, [Validators.maxLength(APP_CONSTANTS.VALIDATION.DESCRIPTION.MAX_LENGTH)]],
+      diagnosticoPc: [orden.diagnosticoPc, [Validators.maxLength(APP_CONSTANTS.VALIDATION.DESCRIPTION.MAX_LENGTH)]],
+      marcaPC: [orden.nombreMarcaPc, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
+      modeloPC: [orden.nombreModeloPc, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
+      versionPC: [orden.versionPc, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
     });
+  }
+
+  // Métodos usando FormHelper
+  isFieldInvalid(controlName: string): boolean {
+    return FormHelper.isFieldInvalid(this.editForm, controlName);
+  }
+
+  getErrorMessage(controlName: string): string {
+    return FormHelper.getErrorMessage(this.editForm, controlName);
+  }
+
+  getFieldClasses(controlName: string): string {
+    return FormHelper.getFieldClasses(this.editForm, controlName);
   }
   
   onSave(): void {
-    if (this.editForm.valid) {
-      this.dialogRef.close(this.editForm.value);
+    if (!FormHelper.validateForm(this.editForm)) {
+      return;
     }
+    
+    const formData = FormHelper.trimFormValues(this.editForm);
+    this.dialogRef.close(formData);
   }
 
   onCancel(): void {

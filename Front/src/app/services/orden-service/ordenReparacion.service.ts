@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class OrdenReparacionService {
   
   constructor(private http: HttpClient) {
     this.baseUrl = environment.endpoint;
-    this.myApiUrl = '/api/OrdenDeReparacion';
+    this.myApiUrl = APP_CONSTANTS.API_ENDPOINTS.ORDENES;
   }
 
     // Crear un nueva orden
@@ -72,13 +73,20 @@ export class OrdenReparacionService {
     return this.http.put(updateUrl, payload);
   }
 
-  getOrdenesPaginados(pageNumber: number, pageSize: number,  searchTerm:  string = ''): Observable<any> {
+  getOrdenesPaginados(
+    pageNumber: number = 1, 
+    pageSize: number = APP_CONSTANTS.PAGINATION.DEFAULT_PAGE_SIZE, 
+    searchTerm: string = ''
+  ): Observable<any> {
+    // Validar parámetros
+    pageSize = Math.min(pageSize, APP_CONSTANTS.PAGINATION.MAX_PAGE_SIZE);
+    
     let params = new HttpParams()
       .set('pageNumber', pageNumber.toString())
       .set('pageSize', pageSize.toString());
 
-    if (searchTerm) {
-      params = params.set('searchTerm', searchTerm);
+    if (searchTerm?.trim()) {
+      params = params.set('searchTerm', searchTerm.trim());
     }
 
     return this.http.get(`${this.baseUrl+this.myApiUrl}/paginados`, { params });

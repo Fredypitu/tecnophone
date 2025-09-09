@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { catchError, Observable, throwError } from 'rxjs';
 import { Cliente } from '../../models/cliente';
 import { environment } from 'src/environments/environment';
+import { APP_CONSTANTS } from '../../shared/constants/app-constants';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,7 @@ export class ClienteService {
 
   constructor(private http: HttpClient) {
     this.baseUrl = environment.endpoint;
-    this.myApiUrl = '/api/Clientes';
+    this.myApiUrl = APP_CONSTANTS.API_ENDPOINTS.CLIENTES;
   }
 
   // Obtener todos los clientes
@@ -48,13 +49,20 @@ export class ClienteService {
     );
   }
 
-  getClientesPaginados(pageNumber: number, pageSize: number, searchTerm: string = ''): Observable<any> {
+  getClientesPaginados(
+    pageNumber: number = 1, 
+    pageSize: number = APP_CONSTANTS.PAGINATION.DEFAULT_PAGE_SIZE, 
+    searchTerm: string = ''
+  ): Observable<any> {
+    // Validar parámetros
+    pageSize = Math.min(pageSize, APP_CONSTANTS.PAGINATION.MAX_PAGE_SIZE);
+    
     let params = new HttpParams()
       .set('pageNumber', pageNumber.toString())
       .set('pageSize', pageSize.toString());
 
-    if (searchTerm) {
-      params = params.set('searchTerm', searchTerm);
+    if (searchTerm?.trim()) {
+      params = params.set('searchTerm', searchTerm.trim());
     }
 
     return this.http.get(`${this.baseUrl + this.myApiUrl}/paginados`, { params });

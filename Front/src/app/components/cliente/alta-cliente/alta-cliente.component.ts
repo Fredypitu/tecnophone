@@ -2,8 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Cliente } from 'src/app/models/cliente';
 import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
-import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
+import { NotificationService } from 'src/app/services/notification/notification.service';
+import { LoadingService } from 'src/app/services/loading/loading.service';
+import { FormHelper } from 'src/app/helpers/form-helper';
+import { CustomValidators } from 'src/app/helpers/custom-validators';
+import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
 
 @Component({
   selector: 'app-alta-cliente',
@@ -16,8 +20,9 @@ export class AltaClienteComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private clienteService: ClienteService,
-    private toastr: ToastrService,
-    private router: Router
+    private router: Router,
+    private notificationService: NotificationService,
+    private loadingService: LoadingService
   ) {
     this.clienteForm = this.fb.group({});
   }
@@ -28,23 +33,61 @@ export class AltaClienteComponent implements OnInit {
 
   private initForm(): void {
     this.clienteForm = this.fb.group({
-      nombre: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/)]],
-      apellido: ['', [Validators.required,Validators.pattern(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/)]],
-      dni: ['', [Validators.required,Validators.pattern(/^\d{7,8}$/)]],
-      telefono: ['', [Validators.required,Validators.pattern(/^\d{7,15}$/)]],
-      direccion: [ '', [Validators.required,Validators.maxLength(20)]],
-      email: ['', [Validators.required,Validators.email]]
+      nombre: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(APP_CONSTANTS.VALIDATION.NAME.MIN_LENGTH),
+          Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH),
+          Validators.pattern(APP_CONSTANTS.PATTERNS.ONLY_LETTERS),
+        ],
+      ],
+      apellido: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(APP_CONSTANTS.VALIDATION.NAME.MIN_LENGTH),
+          Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH),
+          Validators.pattern(APP_CONSTANTS.PATTERNS.ONLY_LETTERS),
+        ],
+      ],
+      dni: ['', [Validators.required, CustomValidators.dniValidator()]],
+      telefono: ['', [Validators.required, CustomValidators.phoneValidator()]],
+      direccion: [
+        '',
+        [
+          Validators.required,
+          Validators.maxLength(APP_CONSTANTS.VALIDATION.ADDRESS.MAX_LENGTH),
+        ],
+      ],
+      email: [
+        '',
+        [
+          Validators.required,
+          Validators.email,
+          Validators.maxLength(APP_CONSTANTS.VALIDATION.EMAIL.MAX_LENGTH),
+        ],
+      ],
     });
   }
 
-  get f() {
-    return this.clienteForm.controls;
+  // Métodos usando FormHelper
+  isFieldInvalid(controlName: string): boolean {
+    return FormHelper.isFieldInvalid(this.clienteForm, controlName);
   }
 
+  getErrorMessage(controlName: string): string {
+    return FormHelper.getErrorMessage(this.clienteForm, controlName);
+  }
+
+  getFieldClasses(controlName: string): string {
+    return FormHelper.getFieldClasses(this.clienteForm, controlName);
+  }
+
+  // Métodos de validación de entrada mejorados
   allowOnlyLetters(event: KeyboardEvent): void {
     const char = String.fromCharCode(event.keyCode || event.which);
-    const pattern = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
-    if (!pattern.test(char)) {
+    if (!APP_CONSTANTS.PATTERNS.ONLY_LETTERS.test(char)) {
       event.preventDefault();
     }
   }
@@ -52,73 +95,77 @@ export class AltaClienteComponent implements OnInit {
   allowOnlyNumbers(event: KeyboardEvent, maxLength: number): void {
     const input = event.target as HTMLInputElement;
     const char = String.fromCharCode(event.keyCode || event.which);
-    const pattern = /^[0-9]+$/;
 
-    if (!pattern.test(char) || (input.value.length >= maxLength)) {
+    if (
+      !APP_CONSTANTS.PATTERNS.ONLY_NUMBERS.test(char) ||
+      input.value.length >= maxLength
+    ) {
       event.preventDefault();
     }
   }
 
-  onSubmit(): void {
-    if (this.clienteForm.invalid) {
-      this.markFormAsTouched();
+  async onSubmit(): Promise<void> {
+    if (!FormHelper.validateForm(this.clienteForm)) {
+      this.notificationService.validationError(
+        'Por favor, corrija los errores en el formulario'
+      );
       return;
     }
-    const clienteData: Cliente = this.clienteForm.value;
-    this.agregarCliente(clienteData);
+
+    const clienteData: Cliente = FormHelper.trimFormValues(this.clienteForm);
+    await this.agregarCliente(clienteData);
   }
 
-  private markFormAsTouched(): void {
-    Object.values(this.clienteForm.controls).forEach(control => control.markAsTouched());
-  }
+  async agregarCliente(cliente: Cliente): Promise<void> {
+    try {
+      await this.loadingService.executeWithLoading(
+        this.clienteService.addCliente(cliente).toPromise()
+      );
 
-  agregarCliente(cliente: Cliente): void {
-    this.clienteService.addCliente(cliente).subscribe({
-      next: () => {
-        this.toastr.success('Cliente agregado con éxito', 'Alta nuevo cliente', {
-          positionClass: 'toast-bottom-full-width',
-        });
-        this.handleSuccess();
-      },
-      error: (err) => this.handleError(err)
-    });
+      const nombreCompleto = `${cliente.nombre} ${cliente.apellido}`;
+      this.notificationService.clienteCreated(nombreCompleto);
+      this.handleSuccess();
+    } catch (err: any) {
+      this.handleError(err);
+    }
   }
 
   private handleSuccess(): void {
-    this.clienteForm.reset();
+    FormHelper.resetForm(this.clienteForm);
     this.router.navigate(['/cliente/listar-clientes']);
   }
 
-private handleError(err: any): void {
-  switch (err.type) {
-    case 'DNI_DUPLICADO':
-      this.toastr.warning('El DNI ingresado ya existe en el sistema', 'Cliente ya registrado', {
-        positionClass: 'toast-bottom-full-width',
-      });
-      this.clienteForm.get('dni')?.setErrors({ duplicate: true });
-      break;
+  private handleError(err: any): void {
+    switch (err.type) {
+      case 'DNI_DUPLICADO':
+        this.clienteForm.get('dni')?.setErrors({ duplicate: true });
+        this.notificationService.showWarning(
+          'El DNI ingresado ya existe en el sistema',
+          'Cliente ya registrado'
+        );
+        break;
 
-    case 'VALIDATION_ERROR':
-      // Backend puede devolver un objeto con campos específicos
-      Object.keys(err.fields || {}).forEach(field => {
-        this.clienteForm.get(field)?.setErrors({ backend: err.fields[field] });
-      });
-      this.toastr.warning('Por favor revise los campos indicados', 'Error de validación', {
-        positionClass: 'toast-bottom-full-width',
-      });
-      break;
+      case 'VALIDATION_ERROR':
+        // Backend puede devolver un objeto con campos específicos
+        Object.keys(err.fields || {}).forEach((field) => {
+          this.clienteForm
+            .get(field)
+            ?.setErrors({ backend: err.fields[field] });
+        });
+        this.notificationService.validationError(
+          'Por favor revise los campos indicados'
+        );
+        break;
 
-    default:
-      this.toastr.error(err.message || 'Ocurrió un error inesperado, por favor intente de nuevo', 'Error', {
-        positionClass: 'toast-bottom-full-width',
-      });
-      break;
+      default:
+        // El ErrorInterceptor ya maneja la mayoría de errores
+        console.error('Error al crear cliente:', err);
+        break;
+    }
   }
-}
 
   onCancel(): void {
-    this.clienteForm.reset();
+    FormHelper.resetForm(this.clienteForm);
+    this.notificationService.showInfo('Formulario limpiado', 'Información');
   }
 }
-
-
