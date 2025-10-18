@@ -1,6 +1,7 @@
 import {
   Component,
   OnInit,
+  OnDestroy,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
 } from '@angular/core';
@@ -24,7 +25,7 @@ import {
   styleUrls: ['./listar-clientes.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ListarClientesComponent implements OnInit {
+export class ListarClientesComponent implements OnInit, OnDestroy {
   clientes: Cliente[] = [];
   searchForm: FormGroup;
   pageNumber = 1;
@@ -54,12 +55,12 @@ export class ListarClientesComponent implements OnInit {
     this.searchForm
       .get('searchTerm')
       ?.valueChanges.pipe(
-        debounceTime(400), // Damos un poco más de tiempo antes de llamar al servidor
+        debounceTime(400),
         distinctUntilChanged()
       )
-      .subscribe((term) => {
-        this.pageNumber = 1; // Reiniciamos a la primera página en cada nueva búsqueda
-        this.obtenerClientes(); // Volvemos a llamar a la API con el término de búsqueda
+      .subscribe(() => {
+        this.pageNumber = 1;
+        this.obtenerClientes();
       });
   }
 
@@ -105,7 +106,7 @@ export class ListarClientesComponent implements OnInit {
   }
 
   // Método para trackBy en *ngFor (mejora performance)
-  trackByClienteId(index: number, cliente: Cliente): number {
+  trackByClienteId(_index: number, cliente: Cliente): number {
     return cliente.clienteId;
   }
 
@@ -139,31 +140,44 @@ export class ListarClientesComponent implements OnInit {
   async eliminarCliente(cliente: Cliente): Promise<void> {
     const nombreCompleto = `${cliente.nombre} ${cliente.apellido}`;
 
-    if (
-      !confirm(
-        `¿Estás seguro de que deseas eliminar al cliente ${nombreCompleto}?`
-      )
-    ) {
-      return;
-    }
+    // Importar el componente de confirmación
+    const { ConfirmDialogComponent } = await import('src/app/shared/confirm-dialog/confirm-dialog.component');
+    
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      data: {
+        title: 'Eliminar Cliente',
+        message: `¿Estás seguro de que deseas eliminar al cliente ${nombreCompleto}? Esta acción no se puede deshacer.`,
+        confirmText: 'Eliminar',
+        cancelText: 'Cancelar',
+        type: 'danger'
+      },
+      width: '500px',
+      disableClose: true
+    });
 
-    try {
-      await this.loadingService.executeWithLoading(
-        this.clienteService.deleteCliente(cliente.clienteId).toPromise()
-      );
-
-      this.notificationService.clienteDeleted(nombreCompleto);
-
-      // Si estamos en la última página y solo queda un elemento, ir a la página anterior
-      if (this.clientes.length === 1 && this.pageNumber > 1) {
-        this.pageNumber--;
+    dialogRef.afterClosed().subscribe(async (confirmed) => {
+      if (!confirmed) {
+        return;
       }
 
-      this.obtenerClientes();
-    } catch (error) {
-      console.error('Error al eliminar cliente:', error);
-      // El ErrorInterceptor ya maneja la notificación
-    }
+      try {
+        await this.loadingService.executeWithLoading(
+          this.clienteService.deleteCliente(cliente.clienteId).toPromise()
+        );
+
+        this.notificationService.clienteDeleted(nombreCompleto);
+
+        // Si estamos en la última página y solo queda un elemento, ir a la página anterior
+        if (this.clientes.length === 1 && this.pageNumber > 1) {
+          this.pageNumber--;
+        }
+
+        this.obtenerClientes();
+      } catch (error) {
+        console.error('Error al eliminar cliente:', error);
+        // El ErrorInterceptor ya maneja la notificación
+      }
+    });
   }
 
   navigateToAltaOrden(clientId: number): void {
@@ -211,26 +225,42 @@ export class ListarClientesComponent implements OnInit {
     return result;
   }
 
+  // === MÉTODOS PREMIUM ===
+  getDisplayRange(): { start: number; end: number } {
+    const start = (this.pageNumber - 1) * this.pageSize + 1;
+    const end = Math.min(this.pageNumber * this.pageSize, this.totalRecords);
+    return { start, end };
+  }
 
-
-  // Método para obtener números de página para paginación
   getPageNumbers(): number[] {
     const pages: number[] = [];
     const maxPagesToShow = 5;
     const halfRange = Math.floor(maxPagesToShow / 2);
-    
+
     let startPage = Math.max(1, this.pageNumber - halfRange);
     let endPage = Math.min(this.totalPages, startPage + maxPagesToShow - 1);
-    
+
     // Ajustar el inicio si estamos cerca del final
     if (endPage - startPage + 1 < maxPagesToShow) {
       startPage = Math.max(1, endPage - maxPagesToShow + 1);
     }
-    
+
     for (let i = startPage; i <= endPage; i++) {
       pages.push(i);
     }
-    
+
     return pages;
+  }
+
+  clearFilters(): void {
+    this.searchForm.patchValue({
+      searchTerm: '',
+    });
+    this.pageNumber = 1;
+    this.obtenerClientes();
+  }
+
+  ngOnDestroy(): void {
+    // Limpieza si es necesaria
   }
 }

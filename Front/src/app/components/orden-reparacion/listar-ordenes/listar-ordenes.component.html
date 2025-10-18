@@ -1,261 +1,436 @@
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-12">
-      <!-- Header -->
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">
-          <i class="fas fa-clipboard-list me-2"></i>
-          Órdenes de Reparación
-        </h2>
-        <div class="d-flex gap-2">
-          <button
-            class="btn btn-outline-secondary btn-sm"
-            (click)="refrescarLista()"
-            title="Actualizar lista"
-          >
-            <i class="fas fa-sync-alt"></i>
-          </button>
-          <a routerLink="/orden/alta-orden" class="btn btn-primary btn-sm">
-            <i class="fas fa-plus me-1"></i>
-            Nueva Orden
-          </a>
+<div class="premium-orders-container">
+  <!-- Header Premium -->
+  <div class="orders-header animate-slide-up">
+    <div class="header-content">
+      <div class="title-section">
+        <div class="icon-wrapper">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div class="title-text">
+          <h1 class="page-title">Órdenes de Reparación</h1>
+          <p class="page-subtitle">
+            Gestiona y supervisa todas las reparaciones
+          </p>
         </div>
       </div>
 
-      <!-- Búsqueda y filtros -->
-      <div class="card mb-3">
-        <div class="card-body">
-          <form [formGroup]="searchForm">
-            <div class="row align-items-end">
-              <div class="col-md-6">
-                <label for="searchTerm" class="form-label">Buscar orden</label>
-                <div class="input-group">
-                  <span class="input-group-text">
-                    <i class="fas fa-search"></i>
-                  </span>
-                  <input
-                    type="text"
-                    id="searchTerm"
-                    class="form-control"
-                    formControlName="searchTerm"
-                    placeholder="Número de orden..."
-                  />
-                </div>
-              </div>
-              <div class="col-md-3">
-                <label for="pageSize" class="form-label"
-                  >Elementos por página</label
-                >
-                <select
-                  id="pageSize"
-                  class="form-select"
-                  [value]="pageSize"
-                  (change)="cambiarTamanoPagina($event)"
-                >
-                  <option *ngFor="let size of pageSizeOptions" [value]="size">
-                    {{ size }}
-                  </option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <div class="text-muted small">
-                  Total: {{ totalRecords }} orden(es)
-                </div>
+      <div class="header-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">{{ totalRecords }}</span>
+            <span class="stat-label">Total</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon active">
+            <i class="fas fa-cog"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number">{{ getActiveOrders() }}</span>
+            <span class="stat-label">Activas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          class="btn-action refresh-btn"
+          (click)="refrescarLista()"
+          title="Actualizar lista"
+        >
+          <i class="fas fa-sync-alt"></i>
+        </button>
+        <a routerLink="/orden/alta-orden" class="btn-action primary-btn">
+          <i class="fas fa-plus"></i>
+          <span>Nueva Orden</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtros Premium -->
+  <div class="filters-section animate-slide-up" style="animation-delay: 0.1s">
+    <div class="filters-card">
+      <form [formGroup]="searchForm">
+        <div class="filters-grid">
+          <div class="filter-group">
+            <label class="filter-label">
+              <i class="fas fa-search"></i>
+              Buscar orden
+            </label>
+            <div class="search-wrapper">
+              <input
+                type="text"
+                id="searchTerm"
+                class="search-input"
+                formControlName="searchTerm"
+                placeholder="Número de orden, cliente..."
+              />
+              <div class="search-icon">
+                <i class="fas fa-search"></i>
               </div>
             </div>
-          </form>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">
+              <i class="fas fa-filter"></i>
+              Estado
+            </label>
+            <select class="filter-select" formControlName="estadoFilter">
+              <option value="">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="en_proceso">En Proceso</option>
+              <option value="completado">Completado</option>
+              <option value="entregado">Entregado</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">
+              <i class="fas fa-list"></i>
+              Por página
+            </label>
+            <select
+              class="filter-select"
+              [value]="pageSize"
+              (change)="cambiarTamanoPagina($event)"
+            >
+              <option *ngFor="let size of pageSizeOptions" [value]="size">
+                {{ size }}
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button
+              type="button"
+              class="filter-btn clear-btn"
+              (click)="clearFilters()"
+            >
+              <i class="fas fa-times"></i>
+              Limpiar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabla Premium Desktop -->
+  <div
+    class="orders-table-container d-none d-lg-block animate-slide-up"
+    style="animation-delay: 0.2s"
+  >
+    <div class="premium-table-card">
+      <div class="table-header">
+        <h3 class="table-title">
+          <i class="fas fa-list"></i>
+          Lista de Órdenes
+        </h3>
+        <div class="table-info">
+          Mostrando {{ getDisplayRange().start }}-{{ getDisplayRange().end }} de
+          {{ totalRecords }}
         </div>
       </div>
 
-      <!-- Tabla Desktop -->
-      <div class="card d-none d-lg-block">
-        <div class="table-responsive">
-          <table class="table table-hover mb-0">
-            <thead class="table-dark">
-              <tr>
-                <th>Nº Orden</th>
-                <th>F. Ingreso</th>
-                <th>Tipo</th>
-                <th>Estado</th>
-                <th>Precio</th>
-                <th>F. Egreso</th>
-                <th class="text-center">Acciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let orden of ordenes; trackBy: trackByOrdenId">
-                <td>
-                  <span class="badge bg-primary"
+      <div class="table-wrapper">
+        <table class="premium-table">
+          <thead>
+            <tr>
+              <th>
+                <div class="th-content">
+                  <i class="fas fa-hashtag"></i>
+                  Orden
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <i class="fas fa-calendar"></i>
+                  Ingreso
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <i class="fas fa-tag"></i>
+                  Tipo
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <i class="fas fa-info-circle"></i>
+                  Estado
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <i class="fas fa-dollar-sign"></i>
+                  Precio
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <i class="fas fa-calendar-check"></i>
+                  Egreso
+                </div>
+              </th>
+              <th class="actions-column">
+                <div class="th-content">
+                  <i class="fas fa-cogs"></i>
+                  Acciones
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="
+                let orden of ordenes;
+                trackBy: trackByOrdenId;
+                let i = index
+              "
+              class="table-row animate-slide-left"
+              [style.animation-delay.ms]="i * 50"
+            >
+              <td>
+                <div class="order-number">
+                  <span class="order-badge"
                     >#{{ orden.ordenDeReparacionId }}</span
                   >
-                </td>
-                <td>{{ orden.fechaIngreso | date : "dd/MM/yyyy" }}</td>
-                <td>
-                  <span
-                    class="badge"
-                    [class]="orden.tipoDeOrden === 1 ? 'bg-info' : 'bg-warning'"
-                  >
-                    {{ getOrderTypeName(orden.tipoDeOrden) }}
-                  </span>
-                </td>
-                <td>
-                  <span
-                    class="badge"
-                    [ngClass]="obtenerClaseEstado(orden.estadoNombre)"
-                  >
-                    {{ orden.estadoNombre }}
-                  </span>
-                </td>
-                <td>
-                  <span *ngIf="orden.precio" class="fw-bold text-success">
-                    {{ formatPrice(orden.precio) }}
-                  </span>
-                  <span *ngIf="!orden.precio" class="text-muted">-</span>
-                </td>
-                <td>
-                  <span *ngIf="orden.fechaEgreso">
-                    {{ orden.fechaEgreso | date : "dd/MM/yyyy" }}
-                  </span>
-                  <span *ngIf="!orden.fechaEgreso" class="text-muted">-</span>
-                </td>
-                <td class="text-center">
-                  <div class="btn-group btn-group-sm" role="group">
-                    <button
-                      class="btn btn-outline-primary"
-                      (click)="openEditDialog(orden)"
-                      title="Editar orden"
-                    >
-                      <i class="fas fa-edit"></i>
-                    </button>
-                    <button class="btn btn-outline-info" title="Ver detalles">
-                      <i class="fas fa-eye"></i>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-              <tr *ngIf="ordenes.length === 0">
-                <td colspan="7" class="text-center py-4 text-muted">
-                  <i class="fas fa-clipboard-list fa-2x mb-2"></i>
-                  <br />
-                  No se encontraron órdenes
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Cards Mobile/Tablet -->
-      <div class="d-lg-none">
-        <div class="row">
-          <div
-            class="col-12"
-            *ngFor="let orden of ordenes; trackBy: trackByOrdenId"
-          >
-            <div class="card mb-3">
-              <div class="card-body">
-                <div
-                  class="d-flex justify-content-between align-items-start mb-2"
+                </div>
+              </td>
+              <td>
+                <div class="date-cell">
+                  <i class="fas fa-calendar-alt"></i>
+                  {{ orden.fechaIngreso | date : "dd/MM/yyyy" }}
+                </div>
+              </td>
+              <td>
+                <span
+                  class="type-badge"
+                  [class]="getOrderTypeClass(orden.tipoDeOrden)"
                 >
-                  <h6 class="card-title mb-0">
-                    Orden #{{ orden.ordenDeReparacionId }}
-                  </h6>
-                  <span
-                    class="badge"
-                    [ngClass]="obtenerClaseEstado(orden.estadoNombre)"
-                  >
-                    {{ orden.estadoNombre }}
-                  </span>
+                  <i [class]="getOrderTypeIcon(orden.tipoDeOrden)"></i>
+                  {{ getOrderTypeName(orden.tipoDeOrden) }}
+                </span>
+              </td>
+              <td>
+                <span
+                  class="status-badge"
+                  [ngClass]="getPremiumStatusClass(orden.estadoNombre)"
+                >
+                  <i [class]="getStatusIcon(orden.estadoNombre)"></i>
+                  {{ orden.estadoNombre }}
+                </span>
+              </td>
+              <td>
+                <div class="price-cell" *ngIf="orden.precio">
+                  <span class="price-amount">{{
+                    formatPrice(orden.precio)
+                  }}</span>
                 </div>
-
-                <div class="mb-2">
-                  <small class="text-muted d-block">
-                    <i class="fas fa-calendar me-1"></i>
-                    Ingreso: {{ orden.fechaIngreso | date : "dd/MM/yyyy" }}
-                  </small>
-                  <small class="text-muted d-block" *ngIf="orden.fechaEgreso">
-                    <i class="fas fa-calendar-check me-1"></i>
-                    Egreso: {{ orden.fechaEgreso | date : "dd/MM/yyyy" }}
-                  </small>
-                  <small class="text-muted d-block">
-                    <i class="fas fa-tag me-1"></i>
-                    Tipo: {{ getOrderTypeName(orden.tipoDeOrden) }}
-                  </small>
-                  <small class="text-success d-block" *ngIf="orden.precio">
-                    <i class="fas fa-dollar-sign me-1"></i>
-                    {{ formatPrice(orden.precio) }}
-                  </small>
+                <span class="no-data" *ngIf="!orden.precio">-</span>
+              </td>
+              <td>
+                <div class="date-cell" *ngIf="orden.fechaEgreso">
+                  <i class="fas fa-calendar-check"></i>
+                  {{ orden.fechaEgreso | date : "dd/MM/yyyy" }}
                 </div>
-
-                <div class="d-flex justify-content-end gap-1">
+                <span class="no-data" *ngIf="!orden.fechaEgreso"
+                  >Pendiente</span
+                >
+              </td>
+              <td class="actions-cell">
+                <div class="action-buttons">
                   <button
-                    class="btn btn-outline-primary btn-sm"
+                    class="action-btn edit-btn"
                     (click)="openEditDialog(orden)"
-                    title="Editar"
+                    title="Editar orden"
                   >
                     <i class="fas fa-edit"></i>
                   </button>
                   <button
-                    class="btn btn-outline-info btn-sm"
+                    class="action-btn view-btn"
+                    (click)="viewOrderDetails(orden)"
                     title="Ver detalles"
                   >
                     <i class="fas fa-eye"></i>
                   </button>
+                  <button
+                    class="action-btn print-btn"
+                    (click)="printOrder(orden)"
+                    title="Imprimir"
+                  >
+                    <i class="fas fa-print"></i>
+                  </button>
                 </div>
-              </div>
-            </div>
-          </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-          <div class="col-12" *ngIf="ordenes.length === 0">
-            <div class="text-center py-5 text-muted">
-              <i class="fas fa-clipboard-list fa-3x mb-3"></i>
-              <h5>No se encontraron órdenes</h5>
-              <p>Intente con otros términos de búsqueda</p>
-            </div>
+        <!-- Estado vacío -->
+        <div class="empty-state" *ngIf="ordenes.length === 0">
+          <div class="empty-icon">
+            <i class="fas fa-clipboard-list"></i>
           </div>
+          <h3>No hay órdenes registradas</h3>
+          <p>Comienza creando tu primera orden de reparación</p>
+          <a routerLink="/orden/alta-orden" class="btn-empty-action">
+            <i class="fas fa-plus"></i>
+            Nueva Orden
+          </a>
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- Paginación -->
+  <!-- Cards Premium Mobile/Tablet -->
+  <div
+    class="orders-cards-container d-lg-none animate-slide-up"
+    style="animation-delay: 0.2s"
+  >
+    <div class="cards-grid">
       <div
-        class="d-flex justify-content-between align-items-center mt-4"
-        *ngIf="totalPages > 1"
+        class="order-card animate-slide-left"
+        *ngFor="let orden of ordenes; trackBy: trackByOrdenId; let i = index"
+        [style.animation-delay.ms]="i * 100"
       >
-        <div class="text-muted small">
-          Mostrando {{ (pageNumber - 1) * pageSize + 1 }} -
-          {{ getMaxRecords() }} de {{ totalRecords }} registros
+        <div class="card-header-mobile">
+          <div class="order-info">
+            <span class="order-number">#{{ orden.ordenDeReparacionId }}</span>
+            <span class="order-date">
+              <i class="fas fa-calendar"></i>
+              {{ orden.fechaIngreso | date : "dd/MM/yyyy" }}
+            </span>
+          </div>
+          <span
+            class="status-badge-mobile"
+            [ngClass]="getPremiumStatusClass(orden.estadoNombre)"
+          >
+            <i [class]="getStatusIcon(orden.estadoNombre)"></i>
+            {{ orden.estadoNombre }}
+          </span>
         </div>
 
-        <nav aria-label="Paginación de órdenes">
-          <ul class="pagination pagination-sm mb-0">
-            <li class="page-item" [class.disabled]="pageNumber === 1">
-              <button
-                class="page-link"
-                (click)="cambiarPagina(pageNumber - 1)"
-                [disabled]="pageNumber === 1"
-              >
-                <i class="fas fa-chevron-left"></i>
-              </button>
-            </li>
+        <div class="card-body-mobile">
+          <div class="order-details">
+            <div class="detail-item">
+              <i class="fas fa-tag"></i>
+              <span class="detail-label">Tipo:</span>
+              <span class="detail-value">{{
+                getOrderTypeName(orden.tipoDeOrden)
+              }}</span>
+            </div>
 
-            <li class="page-item active">
-              <span class="page-link">
-                {{ pageNumber }} de {{ totalPages }}
-              </span>
-            </li>
+            <div class="detail-item" *ngIf="orden.precio">
+              <i class="fas fa-dollar-sign"></i>
+              <span class="detail-label">Precio:</span>
+              <span class="detail-value price">{{
+                formatPrice(orden.precio)
+              }}</span>
+            </div>
 
-            <li class="page-item" [class.disabled]="pageNumber === totalPages">
-              <button
-                class="page-link"
-                (click)="cambiarPagina(pageNumber + 1)"
-                [disabled]="pageNumber === totalPages"
-              >
-                <i class="fas fa-chevron-right"></i>
-              </button>
-            </li>
-          </ul>
-        </nav>
+            <div class="detail-item" *ngIf="orden.fechaEgreso">
+              <i class="fas fa-calendar-check"></i>
+              <span class="detail-label">Egreso:</span>
+              <span class="detail-value">{{
+                orden.fechaEgreso | date : "dd/MM/yyyy"
+              }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions-mobile">
+          <button
+            class="mobile-action-btn edit"
+            (click)="openEditDialog(orden)"
+            title="Editar"
+          >
+            <i class="fas fa-edit"></i>
+            <span>Editar</span>
+          </button>
+          <button
+            class="mobile-action-btn view"
+            (click)="viewOrderDetails(orden)"
+            title="Ver detalles"
+          >
+            <i class="fas fa-eye"></i>
+            <span>Ver</span>
+          </button>
+          <button
+            class="mobile-action-btn print"
+            (click)="printOrder(orden)"
+            title="Imprimir"
+          >
+            <i class="fas fa-print"></i>
+          </button>
+        </div>
       </div>
+    </div>
+
+    <!-- Estado vacío móvil -->
+    <div class="empty-state-mobile" *ngIf="ordenes.length === 0">
+      <div class="empty-icon">
+        <i class="fas fa-clipboard-list"></i>
+      </div>
+      <h3>No hay órdenes</h3>
+      <p>Crea tu primera orden de reparación</p>
+      <a routerLink="/orden/alta-orden" class="btn-empty-mobile">
+        <i class="fas fa-plus"></i>
+        Nueva Orden
+      </a>
+    </div>
+  </div>
+
+  <!-- Paginación Premium -->
+  <div
+    class="pagination-container animate-slide-up"
+    *ngIf="totalPages > 1"
+    style="animation-delay: 0.3s"
+  >
+    <div class="pagination-info">
+      <span class="pagination-text">
+        Mostrando {{ getDisplayRange().start }}-{{ getDisplayRange().end }} de
+        {{ totalRecords }} órdenes
+      </span>
+    </div>
+
+    <div class="pagination-controls">
+      <button
+        class="pagination-btn prev"
+        (click)="cambiarPagina(pageNumber - 1)"
+        [disabled]="pageNumber === 1"
+        title="Página anterior"
+      >
+        <i class="fas fa-chevron-left"></i>
+        <span class="d-none d-md-inline">Anterior</span>
+      </button>
+
+      <div class="page-numbers">
+        <button
+          *ngFor="let page of getPageNumbers()"
+          class="page-btn"
+          [class.active]="page === pageNumber"
+          (click)="cambiarPagina(page)"
+        >
+          {{ page }}
+        </button>
+      </div>
+
+      <button
+        class="pagination-btn next"
+        (click)="cambiarPagina(pageNumber + 1)"
+        [disabled]="pageNumber === totalPages"
+        title="Página siguiente"
+      >
+        <span class="d-none d-md-inline">Siguiente</span>
+        <i class="fas fa-chevron-right"></i>
+      </button>
     </div>
   </div>
 </div>

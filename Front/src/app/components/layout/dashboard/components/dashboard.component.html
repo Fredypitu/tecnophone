@@ -1,19 +1,82 @@
-<div class="container">
-  <h2 class="title-h1">Bienvenido {{ userName }}</h2>
-  <section class="cards-container">
-    <div class="card-body" routerLink="/cliente">
-      <div class="card-icon">
-        <i class="fas fa-users"></i>
-      </div>
-      <h3>Clientes</h3>
-      <p>Administra y visualiza la información de los clientes.</p>
+<div class="dashboard-container">
+  <!-- Header del Dashboard -->
+  <div class="dashboard-header">
+    <div class="welcome-section">
+      <h1 class="welcome-title">
+        <span class="greeting">¡Bienvenido de vuelta!</span>
+        <span class="username">{{ userName }}</span>
+      </h1>
+      <p class="welcome-subtitle">Gestiona tu taller de reparaciones de manera eficiente</p>
     </div>
-    <div class="card-body"  routerLink="/orden">
-      <div class="card-icon">
-        <i class="fas fa-screwdriver-wrench"></i>
+    <div class="dashboard-stats">
+      <div class="stat-item">
+        <i class="fas fa-clock"></i>
+        <span>{{ getCurrentTime() }}</span>
       </div>
-      <h3>Orden de reparación</h3>
-      <p>Gestiona las reparaciones de dispositivos.</p>
+    </div>
+  </div>
+
+  <!-- Cards de Navegación -->
+  <section class="navigation-cards">
+    <div class="nav-card clients-card" routerLink="/cliente">
+      <div class="card-background">
+        <div class="card-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="card-content">
+          <h3>Gestión de Clientes</h3>
+          <p>Administra la información de tus clientes y mantén un registro completo</p>
+          <div class="card-stats">
+            <span class="stat-number">{{ totalClientes || 0 }}</span>
+            <span class="stat-label">Clientes registrados</span>
+          </div>
+        </div>
+        <div class="card-arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-card orders-card" routerLink="/orden">
+      <div class="card-background">
+        <div class="card-icon">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div class="card-content">
+          <h3>Órdenes de Reparación</h3>
+          <p>Gestiona las reparaciones de dispositivos y el seguimiento de trabajos</p>
+          <div class="card-stats">
+            <span class="stat-number">{{ totalOrdenes || 0 }}</span>
+            <span class="stat-label">Órdenes activas</span>
+          </div>
+        </div>
+        <div class="card-arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accesos Rápidos -->
+  <section class="quick-actions">
+    <h2 class="section-title">Accesos Rápidos</h2>
+    <div class="quick-actions-grid">
+      <button class="quick-action-btn" routerLink="/cliente/alta-cliente">
+        <i class="fas fa-user-plus"></i>
+        <span>Nuevo Cliente</span>
+      </button>
+      <button class="quick-action-btn" routerLink="/orden/alta-orden">
+        <i class="fas fa-plus-circle"></i>
+        <span>Nueva Orden</span>
+      </button>
+      <button class="quick-action-btn" (click)="verReportes()">
+        <i class="fas fa-chart-bar"></i>
+        <span>Reportes</span>
+      </button>
+      <button class="quick-action-btn" (click)="configuracion()">
+        <i class="fas fa-cog"></i>
+        <span>Configuración</span>
+      </button>
     </div>
   </section>
 </div>

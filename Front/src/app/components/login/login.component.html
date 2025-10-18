@@ -1,45 +1,103 @@
-<div class="login-container">
-
-  <!-- Sección logo -->
-  <div class="login-logo">
-    <img  class="logo-image" src="assets/img/logo.jpeg" alt="Logo"/>
-  </div>
-
-  <!-- Formulario de login -->
-  <div class="login-form">
-    <h2>Bienvenido</h2>
-    <p>Ingrese sus credenciales para continuar</p>
-    <div class="login-form-logo">
-      <img  class="logo-image" src="assets/img/logo.jpeg" alt="Logo" />
+<div class="premium-login-container">
+  <!-- Sección logo con animación -->
+  <div class="login-logo-section animate-slide-left">
+    <div class="logo-content">
+      <div class="logo-wrapper">
+        <img class="logo-image" src="assets/img/logo.jpeg" alt="Logo"/>
+      </div>
+      <div class="logo-text">
+        <h1 class="brand-title">Sistema de Gestión</h1>
+        <p class="brand-subtitle">Reparaciones y Órdenes</p>
+      </div>
+      <div class="decorative-elements">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+      </div>
     </div>
-    <form class="form" [formGroup]="loginForm" (ngSubmit)="login()">
-      <div class="form-group">
-        <label for="email">Correo electrónico</label>
-        <input type="email" id="email" formControlName="email" placeholder="Ingrese su correo" />
-        <small class="error-message" *ngIf="hasError('email', 'required')">
-          El correo electrónico es obligatorio.
-        </small>
-        <small class="error-message" *ngIf="hasError('email', 'email')">
-          Ingrese un correo electrónico válido.
-        </small>
-      </div>
-
-      <div class="form-group">
-        <label for="password">Contraseña</label>
-        <input type="password" id="password" formControlName="password" placeholder="Ingrese su contraseña" />
-        <small class="error-message" *ngIf="hasError('password', 'required')">
-          La contraseña es obligatoria.
-        </small>
-      </div>
-
-      <div class="form-actions">
-        <button type="submit" class="btn-login" [disabled]="loginForm.invalid">
-          Iniciar sesión
-        </button>
-      </div>
-
-      <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
-    </form>
   </div>
 
+  <!-- Formulario de login premium -->
+  <div class="login-form-section animate-slide-right">
+    <div class="form-container">
+      <div class="form-header">
+        <div class="mobile-logo">
+          <img class="logo-image-mobile" src="assets/img/logo.jpeg" alt="Logo" />
+        </div>
+        <h2 class="form-title">Bienvenido</h2>
+        <p class="form-subtitle">Ingrese sus credenciales para continuar</p>
+      </div>
+
+      <form class="premium-form" [formGroup]="loginForm" (ngSubmit)="login()">
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <i class="fas fa-envelope"></i>
+            Correo electrónico
+          </label>
+          <div class="input-wrapper">
+            <input 
+              type="email" 
+              id="email" 
+              class="form-input"
+              formControlName="email" 
+              placeholder="ejemplo@correo.com"
+            />
+            <div class="input-icon">
+              <i class="fas fa-user"></i>
+            </div>
+          </div>
+          <small class="error-text" *ngIf="hasError('email', 'required')">
+            <i class="fas fa-exclamation-circle"></i>
+            El correo electrónico es obligatorio
+          </small>
+          <small class="error-text" *ngIf="hasError('email', 'email')">
+            <i class="fas fa-exclamation-circle"></i>
+            Ingrese un correo electrónico válido
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <i class="fas fa-lock"></i>
+            Contraseña
+          </label>
+          <div class="input-wrapper">
+            <input 
+              type="password" 
+              id="password" 
+              class="form-input"
+              formControlName="password" 
+              placeholder="••••••••"
+            />
+            <div class="input-icon">
+              <i class="fas fa-key"></i>
+            </div>
+          </div>
+          <small class="error-text" *ngIf="hasError('password', 'required')">
+            <i class="fas fa-exclamation-circle"></i>
+            La contraseña es obligatoria
+          </small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-login-premium" [disabled]="loginForm.invalid">
+            <span class="btn-text">Iniciar sesión</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="error-alert" *ngIf="errorMessage">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+      </form>
+
+      <div class="form-footer">
+        <p class="footer-text">
+          <i class="fas fa-shield-alt"></i>
+          Conexión segura y encriptada
+        </p>
+      </div>
+    </div>
+  </div>
 </div>

@@ -168,4 +168,55 @@ export class AltaClienteComponent implements OnInit {
     FormHelper.resetForm(this.clienteForm);
     this.notificationService.showInfo('Formulario limpiado', 'Información');
   }
+  
+  // === MÉTODOS PREMIUM ===
+  isSubmitting = false;
+  
+  getFormProgress(): number {
+    const totalFields = Object.keys(this.clienteForm.controls).length;
+    const validFields = Object.keys(this.clienteForm.controls).filter(
+      key => this.clienteForm.get(key)?.valid
+    ).length;
+    return totalFields > 0 ? (validFields / totalFields) * 100 : 0;
+  }
+  
+  getPremiumFieldClasses(fieldName: string): string {
+    const field = this.clienteForm.get(fieldName);
+    if (!field) return 'form-control-premium';
+    
+    let classes = 'form-control-premium';
+    if (field.touched) {
+      if (field.valid) {
+        classes += ' valid';
+      } else if (field.invalid) {
+        classes += ' invalid';
+      }
+    }
+    return classes;
+  }
+  
+  isFieldValid(fieldName: string): boolean {
+    const field = this.clienteForm.get(fieldName);
+    return field ? field.valid && field.touched : false;
+  }
+  
+  onFieldFocus(fieldName: string): void {
+    const element = document.getElementById(fieldName);
+    if (element) {
+      const wrapper = element.closest('.input-wrapper');
+      if (wrapper) {
+        wrapper.classList.add('focused');
+      }
+    }
+  }
+  
+  onFieldBlur(fieldName: string): void {
+    const element = document.getElementById(fieldName);
+    if (element) {
+      const wrapper = element.closest('.input-wrapper');
+      if (wrapper) {
+        wrapper.classList.remove('focused');
+      }
+    }
+  }
 }

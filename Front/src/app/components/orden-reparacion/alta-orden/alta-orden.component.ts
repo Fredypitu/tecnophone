@@ -46,6 +46,8 @@ export class AltaOrdenComponent implements OnInit {
     return textos[estado];
   }
 
+  isSubmitting = false;
+
   constructor(
     private fb: FormBuilder,
     private OrdenReparacionService: OrdenReparacionService,
@@ -57,10 +59,34 @@ export class AltaOrdenComponent implements OnInit {
   ) {
     this.ordenForm = this.fb.group({});
   }
+  
+  // Método para calcular el progreso del formulario
+  getFormProgress(): number {
+    if (!this.ordenForm) return 0;
+    
+    const controls = Object.keys(this.ordenForm.controls);
+    const validControls = controls.filter(key => {
+      const control = this.ordenForm.get(key);
+      return control && control.valid && control.value;
+    });
+    
+    return Math.round((validControls.length / controls.length) * 100);
+  }
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.clientId = params['clientId'] || null;
+      
+      // Validar que exista un cliente antes de inicializar el formulario
+      if (!this.clientId) {
+        this.notificationService.showWarning(
+          'Debe seleccionar un cliente antes de crear una orden',
+          'Cliente Requerido'
+        );
+        this.router.navigate(['/cliente/listar-clientes']);
+        return;
+      }
+      
       this.initForm();
     });
   }
@@ -163,6 +189,7 @@ export class AltaOrdenComponent implements OnInit {
   }
 
   async agregarOrdenReparacion(ordenReparacion: OrdenReparacion): Promise<void> {
+    this.isSubmitting = true;
     try {
       const nuevaOrdenReparacion = await this.loadingService.executeWithLoading(
         this.OrdenReparacionService.addOrdenReparacion(ordenReparacion).toPromise()
@@ -177,6 +204,8 @@ export class AltaOrdenComponent implements OnInit {
       }
     } catch (error) {
       console.error('Error al crear orden:', error);
+    } finally {
+      this.isSubmitting = false;
     }
   }
 

@@ -1,17 +1,56 @@
-<div class="container" *ngIf="showCards">
-    <h2 class="title-h1">Gestión de Clientes</h2>
-    <section class="cards-container">
-      <div class="card-body" routerLink="alta-cliente">
-        <div class="card-icon"><i class="fas fa-user-plus"></i></div>
-        <h3>Alta Cliente</h3>
-        <p>Registra nuevos clientes en el sistema.</p>
+<div class="premium-module-container" *ngIf="showCards">
+  <div class="module-wrapper animate-slide-up">
+    <!-- Header Premium -->
+    <div class="module-header">
+      <div class="header-content">
+        <div class="icon-wrapper">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="header-text">
+          <h1 class="module-title">Gestión de Clientes</h1>
+          <p class="module-subtitle">Administra la información de tus clientes</p>
+        </div>
       </div>
-      <div class="card-body" routerLink="listar-clientes">
-        <div class="card-icon"><i class="fas fa-list"></i></div>
-        <h3>Listado de Clientes</h3>
-        <p>Consulta el listado completo de clientes.</p>
+      <div class="header-decoration"></div>
+    </div>
+
+    <!-- Cards Premium -->
+    <div class="premium-cards-grid">
+      <div class="premium-card animate-slide-left" routerLink="alta-cliente">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-icon-wrapper">
+            <div class="icon-bg"></div>
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">Alta Cliente</h3>
+            <p class="card-description">Registra nuevos clientes en el sistema</p>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
       </div>
-    </section>
+
+      <div class="premium-card animate-slide-left" style="animation-delay: 0.1s" routerLink="listar-clientes">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-icon-wrapper">
+            <div class="icon-bg"></div>
+            <i class="fas fa-list"></i>
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">Listado de Clientes</h3>
+            <p class="card-description">Consulta y gestiona todos los clientes</p>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <router-outlet></router-outlet>

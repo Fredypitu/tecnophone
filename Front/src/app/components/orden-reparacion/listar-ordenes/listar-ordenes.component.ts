@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 import { OrdenReparacion } from 'src/app/models/ordenReparacion';
-import { EditOrdenDialogComponent } from 'src/app/shared/edit-orden-dialog/edit-orden-dialog.component';
+// import { EditOrdenDialogComponent } from 'src/app/shared/edit-orden-dialog/edit-orden-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -37,16 +37,28 @@ export class ListarOrdenesComponent implements OnInit {
   ) {
     this.searchForm = this.fb.group({
       searchTerm: [''],
+      estadoFilter: ['']
     });
   }
 
   ngOnInit(): void {
     this.obtenerOrdenes();
+    
+    // Escuchar cambios en el campo de búsqueda
     this.searchForm
       .get('searchTerm')
       ?.valueChanges.pipe(debounceTime(300), distinctUntilChanged())
       .subscribe(() => {
-        this.pageNumber = 1; // Reiniciar a la primera página en cada nueva búsqueda
+        this.pageNumber = 1;
+        this.obtenerOrdenes();
+      });
+    
+    // Escuchar cambios en el filtro de estado
+    this.searchForm
+      .get('estadoFilter')
+      ?.valueChanges.pipe(distinctUntilChanged())
+      .subscribe(() => {
+        this.pageNumber = 1;
         this.obtenerOrdenes();
       });
   }
@@ -72,32 +84,41 @@ export class ListarOrdenesComponent implements OnInit {
   }
 
   openEditDialog(orden: OrdenReparacion): void {
-    const dialogRef = this.dialog.open(EditOrdenDialogComponent, {
-      data: { orden },
-      width: '800px',
-      disableClose: true,
-    });
+    // Importar el componente de edición
+    import('src/app/shared/edit-orden-dialog/edit-orden-dialog.component').then(({ EditOrdenDialogComponent }) => {
+      const dialogRef = this.dialog.open(EditOrdenDialogComponent, {
+        data: { orden },
+        width: '800px',
+        maxHeight: '90vh',
+        disableClose: true,
+      });
 
-    dialogRef.afterClosed().subscribe(async (result) => {
-      if (result) {
-        try {
-          await this.loadingService.executeWithLoading(
-            this.ordenService
-              .updateOrdenReparacion(
-                orden.ordenDeReparacionId,
-                result,
-                orden.tipoDeOrden
-              )
-              .toPromise()
-          );
+      dialogRef.afterClosed().subscribe(async (result) => {
+        if (result) {
+          try {
+            // Si el estado cambió a "Entregado" (código 4) y no tiene fecha de egreso, agregar fecha actual
+            if (result.estado === 4 && !result.fechaEgreso) {
+              result.fechaEgreso = new Date().toISOString().split('T')[0];
+            }
+            
+            await this.loadingService.executeWithLoading(
+              this.ordenService
+                .updateOrdenReparacion(
+                  orden.ordenDeReparacionId,
+                  result,
+                  orden.tipoDeOrden
+                )
+                .toPromise()
+            );
 
-          this.notificationService.ordenUpdated(orden.ordenDeReparacionId);
-          this.obtenerOrdenes();
-        } catch (error) {
-          console.error('Error al actualizar la orden:', error);
-          // El ErrorInterceptor ya maneja la notificación
+            this.notificationService.ordenUpdated(orden.ordenDeReparacionId);
+            this.obtenerOrdenes();
+          } catch (error) {
+            console.error('Error al actualizar la orden:', error);
+            // El ErrorInterceptor ya maneja la notificación
+          }
         }
-      }
+      });
     });
   }
 
@@ -114,7 +135,7 @@ export class ListarOrdenesComponent implements OnInit {
   }
 
   // Método para trackBy en *ngFor (mejora performance)
-  trackByOrdenId(index: number, orden: OrdenReparacion): number {
+  trackByOrdenId(_index: number, orden: OrdenReparacion): number {
     return orden.ordenDeReparacionId;
   }
 
@@ -190,4 +211,99 @@ export class ListarOrdenesComponent implements OnInit {
     if (!date) return '-';
     return new Date(date).toLocaleDateString('es-ES');
   };
+  
+  // === MÉTODOS PREMIUM ===
+  getActiveOrders(): number {
+    return this.ordenes.filter(orden => 
+      orden.estadoNombre !== 'Entregado' && orden.estadoNombre !== 'Cancelado'
+    ).length;
+  }
+  
+  getDisplayRange(): { start: number; end: number } {
+    const start = (this.pageNumber - 1) * this.pageSize + 1;
+    const end = Math.min(this.pageNumber * this.pageSize, this.totalRecords);
+    return { start, end };
+  }
+  
+  getPageNumbers(): number[] {
+    const pages: number[] = [];
+    const maxPagesToShow = 5;
+    const halfRange = Math.floor(maxPagesToShow / 2);
+    
+    let startPage = Math.max(1, this.pageNumber - halfRange);
+    let endPage = Math.min(this.totalPages, startPage + maxPagesToShow - 1);
+    
+    if (endPage - startPage + 1 < maxPagesToShow) {
+      startPage = Math.max(1, endPage - maxPagesToShow + 1);
+    }
+    
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    
+    return pages;
+  }
+  
+  getPremiumStatusClass(estado: string): string {
+    const statusMap: { [key: string]: string } = {
+      'Pendiente': 'status-pending',
+      'En Proceso': 'status-in-progress',
+      'En Reparación': 'status-in-progress',
+      'Completado': 'status-completed',
+      'Arreglado': 'status-completed',
+      'Entregado': 'status-delivered',
+      'Cancelado': 'status-cancelled',
+      'Sin Solución': 'status-cancelled'
+    };
+    return statusMap[estado] || 'status-pending';
+  }
+  
+  getStatusIcon(estado: string): string {
+    const iconMap: { [key: string]: string } = {
+      'Pendiente': 'fas fa-clock',
+      'En Proceso': 'fas fa-cog fa-spin',
+      'En Reparación': 'fas fa-tools',
+      'Completado': 'fas fa-check-circle',
+      'Arreglado': 'fas fa-check-circle',
+      'Entregado': 'fas fa-box',
+      'Cancelado': 'fas fa-times-circle',
+      'Sin Solución': 'fas fa-exclamation-triangle'
+    };
+    return iconMap[estado] || 'fas fa-question-circle';
+  }
+  
+  getOrderTypeClass(tipo: number): string {
+    return tipo === 1 ? 'type-repair' : 'type-maintenance';
+  }
+  
+  getOrderTypeIcon(tipo: number): string {
+    return tipo === 1 ? 'fas fa-wrench' : 'fas fa-cogs';
+  }
+  
+  clearFilters(): void {
+    this.searchForm.patchValue({
+      searchTerm: '',
+      estadoFilter: ''
+    });
+    this.pageNumber = 1;
+    this.obtenerOrdenes();
+  }
+  
+  viewOrderDetails(orden: OrdenReparacion): void {
+    // TODO: Implementar vista de detalles
+    this.notificationService.showInfo(
+      `Detalles de la orden #${orden.ordenDeReparacionId}`,
+      'Información'
+    );
+    console.log('Ver detalles de orden:', orden);
+  }
+  
+  printOrder(orden: OrdenReparacion): void {
+    // TODO: Implementar impresión
+    this.notificationService.showInfo(
+      `Imprimiendo orden #${orden.ordenDeReparacionId}`,
+      'Información'
+    );
+    console.log('Imprimir orden:', orden);
+  }
 }

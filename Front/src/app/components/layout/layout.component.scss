@@ -1,78 +1,128 @@
-/* Layout base */
+/* === LAYOUT REDISEÑADO === */
+
+// Variables
+$sidebar-width: 280px;
+$mobile-navbar-height: 60px;
+$footer-height: 60px;
+
+// Layout base
 .layout-container {
   display: flex;
-  flex-direction: row;
   min-height: 100vh;
-  background: #f9f9f9;
+  background-color: #f8f9fa;
+  position: relative;
+  flex-direction: column; // Cambiar a columna para mejor manejo del footer
+  
+  @media (min-width: 769px) {
+    flex-direction: row; // En desktop mantener fila
+  }
 }
 
-/* Sidebar */
+// Sidebar
 app-sidebar {
-  width: 300px;
+  width: 0; // El sidebar es fixed, no ocupa espacio en el layout
   flex-shrink: 0;
-
+  z-index: 1000;
+  
   @media (max-width: 768px) {
-      width: 0;             // no ocupa espacio
-      position: absolute;   // se saca del flujo
-      z-index: 1000;        // se superpone sobre el contenido
-    }
+    width: 0;
+    position: absolute;
+    z-index: 1100;
+  }
 }
 
-/* Contenido principal */
+// Contenido principal
 .main-content {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-
+  margin-left: $sidebar-width; // Dejar espacio para el sidebar fixed
+  
+  @media (max-width: 768px) {
+    margin-left: 0; // En mobile no hay margen
+  }
+  
   .content-wrapper {
     flex: 1;
-    background: #827d7d;
+    padding: 1.5rem;
+    background-color: transparent;
     box-sizing: border-box;
+    
+    // Para layout compacto, usar altura fija
+    &.compact-wrapper {
+      height: calc(100vh - #{$footer-height});
+      overflow: hidden;
+      padding: 0; // Sin padding para maximizar espacio
+      
+      @media (max-width: 768px) {
+        height: calc(100vh - #{$mobile-navbar-height} - #{$footer-height});
+      }
+    }
+    
+    @media (max-width: 768px) {
+      padding: 1rem;
+      margin-top: $mobile-navbar-height;
+    }
+    
+    @media (max-width: 576px) {
+      padding: 0.75rem;
+    }
+    
+    @media (max-width: 480px) {
+      padding: 0.5rem;
+    }
   }
-
+  
   app-footer {
-      height: 66px;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 900;
-    }
-}
-
-
-/* ====================
-   Responsive
-==================== */
-
-/* Tablet */ 
-@media (max-width: 768px) {
-  .main-content {
-    .content-wrapper {
-      margin-top: 52px;
-    }
+    height: $footer-height;
+    flex-shrink: 0;
+    position: relative; // Cambiar de sticky a relative
+    z-index: 100;
   }
 }
 
-/* 
-Mobile
-@media (max-width: 425px) {
+// === TEMA OSCURO ===
+:host-context([data-bs-theme="dark"]) {
+  .layout-container {
+    background-color: #121212;
+  }
+  
+  .main-content .content-wrapper {
+    background-color: transparent;
+  }
+}
+
+// === RESPONSIVE ===
+@media (max-width: 1200px) {
+  .main-content .content-wrapper {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .main-content .content-wrapper {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
   .layout-container {
     flex-direction: column;
   }
+}
 
-  app-sidebar {
-    width: 100%;
-    height: auto;
+@media (max-width: 576px) {
+  .main-content .content-wrapper {
+    padding: 1rem;
   }
+}
 
-  .main-content {
-    .content-wrapper {
-      margin-top: 52px;
-    }
+@media (max-width: 480px) {
+  .main-content .content-wrapper {
+    padding: 0.75rem;
   }
-} */
+}
 
 
   

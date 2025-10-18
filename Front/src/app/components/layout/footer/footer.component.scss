@@ -1,25 +1,112 @@
-$sidebar-width: 300px; // tu sidebar real
-$footer-height: 66px;
-$footer-bg: #f1f1f1;
-$footer-text: #555;
-$border-color: #ddd;
+// === FOOTER REDISEÑADO ===
+
+// Variables mejoradas
+$footer-height: 60px;
+$footer-bg-light: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+$footer-bg-dark: linear-gradient(135deg, #1a1d29 0%, #2d1b69 100%);
+$footer-text-light: #495057;
+$footer-text-dark: #ffffff;
+$border-color-light: rgba(13, 110, 253, 0.2);
+$border-color-dark: rgba(100, 255, 218, 0.2);
+$accent-color-light: #0d6efd;
+$accent-color-dark: #64ffda;
 
 .footer {
   display: flex;
   align-items: center;
   justify-content: center;
   height: $footer-height;
-  font-size: 0.9rem;
-  color: $footer-text;
-  background: $footer-bg;
-  border-top: 1px solid $border-color;
-  margin-left: $sidebar-width; // ocupa solo el espacio disponible
-  transition: margin-left 0.3s ease; // suave cuando sidebar desaparece
+  font-size: 0.875rem;
+  color: $footer-text-light;
+  background: $footer-bg-light;
+  border-top: 2px solid $border-color-light;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+  margin-left: 0;
+  width: 100%;
+  position: relative;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+
+  // Efecto de brillo superior
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      $accent-color-light,
+      transparent
+    );
+  }
+
+  // Texto del footer mejorado
+  .footer-text {
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.025em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: $accent-color-light;
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 576px) {
+      font-size: 0.75rem;
+    }
+  }
 }
 
-// 📱 En resoluciones chicas, el footer ocupa todo
+// === TEMA OSCURO MEJORADO ===
+:host-context([data-bs-theme="dark"]) {
+  .footer {
+    background: $footer-bg-dark;
+    border-top-color: $border-color-dark;
+    color: $footer-text-dark;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+
+    &::before {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        $accent-color-dark,
+        transparent
+      );
+    }
+
+    .footer-text {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+      &:hover {
+        color: $accent-color-dark;
+      }
+    }
+  }
+}
+
+// === RESPONSIVE ===
 @media (max-width: 768px) {
   .footer {
-    margin-left: 0;
+    height: $footer-height;
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer {
+    height: calc(#{$footer-height} - 10px);
+    padding: 0 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    height: calc(#{$footer-height} - 15px);
+    padding: 0 0.5rem;
   }
 }

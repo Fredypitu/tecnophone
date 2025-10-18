@@ -1,135 +1,424 @@
-<div class="container">
-  <div class="orden-container">
-    <h1>Datos de la orden</h1>
-    <div class="form-group">
-      <label for="clienteId">Cliente Nº:</label>
-      <input type="text" id="clienteId" [value]="clientId" readonly>
+<div class="premium-order-container">
+  <div class="order-form-wrapper animate-slide-up">
+    <div class="premium-order-card">
+      <!-- Header Premium -->
+      <div class="order-card-header">
+        <div class="header-content">
+          <div class="header-left">
+            <div class="icon-wrapper">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div class="header-text">
+              <h2 class="form-title">Nueva Orden de Reparación</h2>
+              <p class="form-subtitle">Complete los datos de la orden</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="client-badge">
+              <i class="fas fa-user"></i>
+              <div>
+                <div class="badge-label">Cliente Nº</div>
+                <div class="badge-value">{{ clientId }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-indicator">
+          <div class="progress-bar" [style.width.%]="getFormProgress()"></div>
+        </div>
+      </div>
+
+      <!-- Body Premium -->
+      <div class="order-card-body">
+        <form [formGroup]="ordenForm" (ngSubmit)="onSubmit()">
+          
+          <!-- Información General -->
+          <div class="order-form-section">
+            <h3 class="section-title">
+              <i class="fas fa-info-circle"></i>
+              Información General
+            </h3>
+            
+            <div class="order-form-grid grid-3">
+              <!-- Fecha de Ingreso -->
+              <div class="order-form-group animate-slide-left">
+                <label for="fechaIngreso" class="premium-label">
+                  <i class="fas fa-calendar-alt"></i>
+                  Fecha de Ingreso
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="fechaIngreso" 
+                    formControlName="fechaIngreso" 
+                    readonly
+                  />
+                  <div class="input-icon">
+                    <i class="fas fa-calendar"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tipo de Orden -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.1s">
+                <label for="tipoDeOrden" class="premium-label">
+                  <i class="fas fa-tag"></i>
+                  Tipo de Orden
+                  <span class="required-mark">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <select 
+                    id="tipoDeOrden" 
+                    formControlName="tipoDeOrden" 
+                    (change)="onTipoOrdenChange($event)"
+                  >
+                    <option value="celular">Celular</option>
+                    <option value="pc">PC</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Estado -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.2s">
+                <label for="estado" class="premium-label">
+                  <i class="fas fa-info-circle"></i>
+                  Estado
+                  <span class="required-mark">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <select id="estado" formControlName="estado">
+                    <option *ngFor="let estado of estadosOrdenLegibles" [value]="estado.valor">
+                      {{ estado.texto }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información Financiera -->
+          <div class="order-form-section">
+            <h3 class="section-title">
+              <i class="fas fa-dollar-sign"></i>
+              Información Financiera
+            </h3>
+            
+            <div class="order-form-grid grid-3">
+              <!-- Precio -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.3s">
+                <label for="precio" class="premium-label">
+                  <i class="fas fa-money-bill-wave"></i>
+                  Precio
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="number" 
+                    id="precio" 
+                    placeholder="0.00" 
+                    formControlName="precio"
+                  />
+                  <div class="input-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Presupuesto -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.4s">
+                <label for="presupuesto" class="premium-label">
+                  <i class="fas fa-calculator"></i>
+                  Presupuesto
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="number" 
+                    id="presupuesto" 
+                    placeholder="0.00" 
+                    formControlName="presupuesto"
+                  />
+                  <div class="input-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Seña -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.5s">
+                <label for="senia" class="premium-label">
+                  <i class="fas fa-hand-holding-usd"></i>
+                  Seña
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="number" 
+                    id="senia" 
+                    placeholder="0.00" 
+                    formControlName="senia"
+                  />
+                  <div class="input-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos para Celular -->
+          <div *ngIf="tipoOrden === 'celular'" class="order-form-section">
+            <h3 class="section-title">
+              <i class="fas fa-mobile-alt"></i>
+              Detalles del Celular
+              <span class="section-badge">CELULAR</span>
+            </h3>
+            
+            <div class="order-form-grid grid-3">
+              <!-- Marca -->
+              <div class="order-form-group animate-slide-left">
+                <label for="nombreMarcaCelular" class="premium-label">
+                  <i class="fas fa-copyright"></i>
+                  Marca
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="nombreMarcaCelular" 
+                    placeholder="Ej: Samsung" 
+                    formControlName="nombreMarcaCelular"
+                  />
+                </div>
+              </div>
+
+              <!-- Modelo -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.1s">
+                <label for="nombreModeloCelular" class="premium-label">
+                  <i class="fas fa-mobile"></i>
+                  Modelo
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="nombreModeloCelular" 
+                    placeholder="Ej: Galaxy S21" 
+                    formControlName="nombreModeloCelular"
+                  />
+                </div>
+              </div>
+
+              <!-- Versión -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.2s">
+                <label for="versionCelular" class="premium-label">
+                  <i class="fas fa-code-branch"></i>
+                  Versión
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="versionCelular" 
+                    placeholder="Ej: Android 12" 
+                    formControlName="versionCelular"
+                  />
+                </div>
+              </div>
+
+              <!-- Empresa -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.3s">
+                <label for="empresa" class="premium-label">
+                  <i class="fas fa-building"></i>
+                  Empresa
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="empresa" 
+                    placeholder="Ej: Movistar" 
+                    formControlName="empresa"
+                  />
+                </div>
+              </div>
+
+              <!-- Pin -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.4s">
+                <label for="pin" class="premium-label">
+                  <i class="fas fa-key"></i>
+                  Pin
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="pin" 
+                    placeholder="Ingrese el pin" 
+                    formControlName="pin"
+                  />
+                </div>
+              </div>
+
+              <!-- Patrón -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.5s">
+                <label for="patron" class="premium-label">
+                  <i class="fas fa-lock"></i>
+                  Patrón
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="patron" 
+                    placeholder="Ingrese el patrón" 
+                    formControlName="patron"
+                  />
+                </div>
+              </div>
+
+              <!-- Checkboxes -->
+              <div class="order-form-group checkbox-group animate-slide-left" style="animation-delay: 0.6s">
+                <input type="checkbox" id="enciende" formControlName="enciende">
+                <label for="enciende">
+                  <i class="fas fa-power-off"></i>
+                  Enciende
+                </label>
+              </div>
+
+              <div class="order-form-group checkbox-group animate-slide-left" style="animation-delay: 0.7s">
+                <input type="checkbox" id="chip" formControlName="chip">
+                <label for="chip">
+                  <i class="fas fa-sim-card"></i>
+                  Chip
+                </label>
+              </div>
+
+              <div class="order-form-group checkbox-group animate-slide-left" style="animation-delay: 0.8s">
+                <input type="checkbox" id="tarjetaSD" formControlName="tarjetaSD">
+                <label for="tarjetaSD">
+                  <i class="fas fa-sd-card"></i>
+                  Tarjeta SD
+                </label>
+              </div>
+
+              <!-- Diagnóstico -->
+              <div class="order-form-group full-width animate-slide-left" style="animation-delay: 0.9s">
+                <label for="diagnosticoCelular" class="premium-label">
+                  <i class="fas fa-stethoscope"></i>
+                  Diagnóstico Celular
+                </label>
+                <div class="input-wrapper">
+                  <textarea 
+                    id="diagnosticoCelular" 
+                    placeholder="Describa el problema o diagnóstico del celular..." 
+                    formControlName="diagnosticoCelular"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos para PC -->
+          <div *ngIf="tipoOrden === 'pc'" class="order-form-section">
+            <h3 class="section-title">
+              <i class="fas fa-laptop"></i>
+              Detalles de la PC
+              <span class="section-badge">PC</span>
+            </h3>
+            
+            <div class="order-form-grid grid-3">
+              <!-- Marca PC -->
+              <div class="order-form-group animate-slide-left">
+                <label for="nombreMarcaPC" class="premium-label">
+                  <i class="fas fa-copyright"></i>
+                  Marca PC
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="nombreMarcaPC" 
+                    placeholder="Ej: HP" 
+                    formControlName="nombreMarcaPC"
+                  />
+                </div>
+              </div>
+
+              <!-- Modelo PC -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.1s">
+                <label for="nombreModeloPC" class="premium-label">
+                  <i class="fas fa-desktop"></i>
+                  Modelo PC
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="nombreModeloPC" 
+                    placeholder="Ej: Pavilion" 
+                    formControlName="nombreModeloPC"
+                  />
+                </div>
+              </div>
+
+              <!-- Versión PC -->
+              <div class="order-form-group animate-slide-left" style="animation-delay: 0.2s">
+                <label for="versionPC" class="premium-label">
+                  <i class="fas fa-code-branch"></i>
+                  Versión PC
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="text" 
+                    id="versionPC" 
+                    placeholder="Ej: Windows 11" 
+                    formControlName="versionPC"
+                  />
+                </div>
+              </div>
+
+              <!-- Diagnóstico PC -->
+              <div class="order-form-group full-width animate-slide-left" style="animation-delay: 0.3s">
+                <label for="diagnosticoPC" class="premium-label">
+                  <i class="fas fa-stethoscope"></i>
+                  Diagnóstico PC
+                </label>
+                <div class="input-wrapper">
+                  <textarea 
+                    id="diagnosticoPC" 
+                    placeholder="Describa el problema o diagnóstico de la PC..." 
+                    formControlName="diagnosticoPC"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones Premium -->
+          <div class="order-form-actions animate-slide-up">
+            <button 
+              type="button" 
+              class="btn-order-premium btn-secondary-order"
+              (click)="onCancel()"
+              routerLink="/orden"
+            >
+              <div class="btn-content">
+                <i class="fas fa-times"></i>
+                <span>Cancelar</span>
+              </div>
+              <div class="btn-ripple"></div>
+            </button>
+            
+            <button 
+              type="submit" 
+              class="btn-order-premium btn-primary-order"
+              [disabled]="!ordenForm.valid"
+              [class.loading]="isSubmitting"
+            >
+              <div class="btn-content" *ngIf="!isSubmitting">
+                <i class="fas fa-save"></i>
+                <span>Guardar Orden</span>
+              </div>
+              <div class="btn-loading" *ngIf="isSubmitting">
+                <div class="spinner"></div>
+                <span>Guardando...</span>
+              </div>
+              <div class="btn-ripple"></div>
+            </button>
+          </div>
+
+        </form>
+      </div>
     </div>
   </div>
-
-  <form class="form-container" [formGroup]="ordenForm" (ngSubmit)="onSubmit()">
-
-    <div class="form-group">
-      <label for="fechaIngreso">Fecha de Ingreso</label>
-      <input type="text" id="fechaIngreso" formControlName="fechaIngreso" readonly>
-      <i class="fa fa-calendar icon"></i>
-    </div>
-
-    <div class="form-group">
-      <label for="tipoDeOrden">Tipo de Orden</label>
-      <select id="tipoDeOrden" formControlName="tipoDeOrden" (change)="onTipoOrdenChange($event)">
-        <option value="celular">Celular</option>
-        <option value="pc">PC</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="estado">Estado</label>
-      <select id="estado" formControlName="estado" class="form-select">
-        <option *ngFor="let estado of estadosOrdenLegibles" [value]="estado.valor">
-          {{ estado.texto }}
-        </option>
-      </select>
-    </div>
-
-    <!-- Precio (no es required según tu initForm original) -->
-    <div class="form-group">
-      <label for="precio">Precio</label>
-      <input type="number" id="precio" placeholder="Ingrese precio" formControlName="precio">
-      <i class="fa fa-dollar-sign icon"></i>
-    </div>
-
-    <div class="form-group">
-      <label for="presupuesto">Presupuesto</label>
-      <input type="number" id="presupuesto" placeholder="Ingrese el presupuesto" formControlName="presupuesto">
-      <i class="fa fa-dollar-sign icon"></i>
-    </div>
-
-    <div class="form-group">
-      <label for="senia">Seña</label>
-      <input type="number" id="senia" placeholder="Ingrese la seña" formControlName="senia">
-      <i class="fa fa-dollar-sign icon"></i>
-    </div>
-
-    <!-- Campos para celular -->
-    <div *ngIf="tipoOrden === 'celular'" class="orden-grid-container">
-      <div class="form-group">
-        <label for="nombreMarcaCelular">Marca</label>
-        <input type="text" id="nombreMarcaCelular" placeholder="Ingrese la marca" formControlName="nombreMarcaCelular">
-      </div>
-
-      <div class="form-group">
-        <label for="nombreModeloCelular">Modelo</label>
-        <input type="text" id="nombreModeloCelular" placeholder="Ingrese el modelo" formControlName="nombreModeloCelular">
-      </div>
-
-      <div class="form-group">
-        <label for="versionCelular">Versión</label>
-        <input type="text" id="versionCelular" placeholder="Ingrese la versión" formControlName="versionCelular">
-      </div>
-
-      <div class="form-group">
-        <label for="empresa">Empresa</label>
-        <input type="text" id="empresa" placeholder="Ingrese la empresa" formControlName="empresa">
-      </div>
-
-      <div class="form-group">
-        <label for="pin">Pin</label>
-        <input type="text" id="pin" placeholder="Ingrese el pin" formControlName="pin">
-      </div>
-
-      <div class="form-group">
-        <label for="patron">Patrón</label>
-        <input type="text" id="patron" placeholder="Ingrese el patrón" formControlName="patron">
-      </div>
-
-      <div class="form-group form-group-checkbox">
-        <input type="checkbox" id="enciende" formControlName="enciende">
-        <label for="enciende">Enciende</label>
-      </div>
-
-      <div class="form-group form-group-checkbox">
-        <input type="checkbox" id="chip" formControlName="chip">
-        <label for="chip">Chip</label>
-      </div>
-
-      <div class="form-group form-group-checkbox">
-        <input type="checkbox" id="tarjetaSD" formControlName="tarjetaSD">
-        <label for="tarjetaSD">Tarjeta SD</label>
-      </div>
-
-      <div class="form-group textarea-group">
-        <label for="diagnosticoCelular">Diagnóstico Celular</label>
-        <textarea id="diagnosticoCelular" placeholder="Ingrese el diagnóstico del celular" formControlName="diagnosticoCelular"></textarea>
-      </div>
-    </div>
-
-    <!-- Campos para PC -->
-    <div *ngIf="tipoOrden === 'pc'" class="orden-grid-container">
-      <div class="form-group">
-        <label for="nombreMarcaPC">Marca PC</label>
-        <input type="text" id="nombreMarcaPC" placeholder="Ingrese la marca de la PC" formControlName="nombreMarcaPC">
-      </div>
-
-      <div class="form-group">
-        <label for="nombreModeloPC">Modelo PC</label>
-        <input type="text" id="nombreModeloPC" placeholder="Ingrese el modelo de la PC" formControlName="nombreModeloPC">
-      </div>
-
-      <div class="form-group">
-        <label for="versionPC">Versión PC</label>
-        <input type="text" id="versionPC" placeholder="Ingrese la versión de la PC" formControlName="versionPC">
-      </div>
-
-      <div class="form-group textarea-group">
-        <label for="diagnosticoPC">Diagnóstico PC</label>
-        <textarea id="diagnosticoPC" placeholder="Ingrese el diagnóstico de la PC" formControlName="diagnosticoPC"></textarea>
-      </div>
-    </div>
-
-    <div class="form-buttons">
-      <button type="button" class="btn btn-cancel" (click)="onCancel()" routerLink="/orden">Cancelar</button>
-      <button type="submit" class="btn btn-accept" [disabled]="!ordenForm.valid">Aceptar</button>
-    </div>
-  </form>
 </div>

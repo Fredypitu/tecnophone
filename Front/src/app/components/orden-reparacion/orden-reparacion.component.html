@@ -1,20 +1,60 @@
-<div class="container" *ngIf="showCards">
-    <h2 class="title-h1">Gestión de Ordenes de Reparación</h2>
-    <section class="cards-container">
-      <div class="card-body"  routerLink="alta-orden">
-        <div class="card-icon">
-          <i class="fas fa-user-plus"></i>
+<div class="premium-module-container" *ngIf="showCards">
+  <div class="module-wrapper animate-slide-up">
+    <!-- Header Premium -->
+    <div class="module-header">
+      <div class="header-content">
+        <div class="icon-wrapper">
+          <i class="fas fa-tools"></i>
         </div>
-        <h3>Alta Orden</h3>
-        <p>Registra nuevos ordenes en el sistema.</p>
+        <div class="header-text">
+          <h1 class="module-title">Gestión de Órdenes de Reparación</h1>
+          <p class="module-subtitle">Administra las órdenes de reparación de dispositivos</p>
+        </div>
+      </div>
+      <div class="header-decoration"></div>
+    </div>
+
+    <!-- Cards Premium -->
+    <div class="premium-cards-grid">
+      <div class="premium-card animate-slide-left" routerLink="alta-orden">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-icon-wrapper">
+            <div class="icon-bg"></div>
+            <i class="fas fa-plus-circle"></i>
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">Alta Orden</h3>
+            <p class="card-description">Crea nuevas órdenes de reparación</p>
+            <div class="card-note">
+              <i class="fas fa-info-circle"></i>
+              <span>Requiere cliente asociado</span>
+            </div>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
       </div>
 
-      <div class="card-body"  routerLink="listar-ordenes">
-        <div class="card-icon">
-          <i class="fas fa-list"></i>
+      <div class="premium-card animate-slide-left" style="animation-delay: 0.1s" routerLink="listar-ordenes">
+        <div class="card-glow"></div>
+        <div class="card-content">
+          <div class="card-icon-wrapper">
+            <div class="icon-bg"></div>
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">Listado de Órdenes</h3>
+            <p class="card-description">Consulta y gestiona todas las órdenes</p>
+          </div>
+          <div class="card-arrow">
+            <i class="fas fa-arrow-right"></i>
+          </div>
         </div>
-        <h3>Listado de Ordenes</h3>
-        <p>Consulta el listado completo de ordenes.</p>
       </div>
-    </section>
+    </div>
   </div>
+</div>
+
+<router-outlet></router-outlet>

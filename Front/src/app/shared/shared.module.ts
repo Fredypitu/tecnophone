@@ -12,6 +12,7 @@ import { SidebarComponent } from '../components/layout/sidebar/sidebar.component
 import { LazyImageDirective } from './directives/lazy-image.directive';
 import { SkeletonLoaderComponent } from './components/skeleton-loader/skeleton-loader.component';
 import { ThemeToggleComponent } from './components/theme-toggle/theme-toggle.component';
+import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 
 @NgModule({
   declarations: [
@@ -23,6 +24,7 @@ import { ThemeToggleComponent } from './components/theme-toggle/theme-toggle.com
     LazyImageDirective,
     SkeletonLoaderComponent,
     ThemeToggleComponent,
+    ConfirmDialogComponent,
   ],
   imports: [
     CommonModule,
@@ -42,6 +44,7 @@ import { ThemeToggleComponent } from './components/theme-toggle/theme-toggle.com
     LazyImageDirective,
     SkeletonLoaderComponent,
     ThemeToggleComponent,
+    ConfirmDialogComponent,
   ],
 })
 export class SharedModule { }

@@ -4,10 +4,10 @@
 @import "~bootstrap/scss/bootstrap";
 
 // Importar Font Awesome
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css");
 
 // Importar fuente Inter
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
 // Variables personalizadas
 :root {
@@ -21,7 +21,8 @@
 
 // Estilos base
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -33,12 +34,12 @@ body {
   border-radius: 0.375rem;
   font-weight: 500;
   transition: all 0.15s ease-in-out;
-  
+
   &:hover {
     transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
-  
+
   &:active {
     transform: translateY(0);
   }
@@ -49,7 +50,7 @@ body {
   border-radius: 0.5rem;
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
   transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
-  
+
   &:hover {
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
@@ -62,10 +63,11 @@ body {
 }
 
 // Mejoras para formularios
-.form-control, .form-select {
+.form-control,
+.form-select {
   border-radius: 0.375rem;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-  
+
   &:focus {
     box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
   }
@@ -77,42 +79,43 @@ body {
     background-color: var(--bs-dark);
     border-color: #495057;
   }
-  
+
   .table {
     --bs-table-bg: var(--bs-dark);
     --bs-table-color: var(--bs-light);
   }
-  
-  .form-control, .form-select {
+
+  .form-control,
+  .form-select {
     background-color: var(--bs-dark);
     border-color: #495057;
     color: var(--bs-light);
-    
+
     &:focus {
       background-color: var(--bs-dark);
       border-color: #86b7fe;
       color: var(--bs-light);
     }
-    
+
     &::placeholder {
       color: #adb5bd;
     }
   }
-  
+
   .input-group-text {
     background-color: #343a40;
     border-color: #495057;
     color: var(--bs-light);
   }
-  
+
   .dropdown-menu {
     background-color: var(--bs-dark);
     border-color: #495057;
   }
-  
+
   .dropdown-item {
     color: var(--bs-light);
-    
+
     &:hover {
       background-color: #495057;
       color: var(--bs-light);
@@ -142,7 +145,7 @@ body {
     padding-left: 1rem;
     padding-right: 1rem;
   }
-  
+
   .card-body {
     padding: 1rem;
   }
@@ -153,4 +156,435 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+// === ES
+
+// Reset y base
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  // Eliminar height: 100% para permitir scroll natural
+}
+
+body {
+  background-color: #f8f9fa;
+}
+
+// Contenedores responsivos mejorados
+.container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+
+  @media (min-width: 576px) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+// Mejoras para tablas responsivas
+.table-responsive {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+// Scrollbar personalizado
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+
+  &:hover {
+    background: #a8a8a8;
+  }
+}
+
+// Dark mode scrollbar
+[data-bs-theme="dark"] {
+  ::-webkit-scrollbar-track {
+    background: #2d3748;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #4a5568;
+
+    &:hover {
+      background: #718096;
+    }
+  }
+}
+
+// Utilidades de espaciado
+.gap-1 {
+  gap: 0.25rem !important;
+}
+.gap-2 {
+  gap: 0.5rem !important;
+}
+.gap-3 {
+  gap: 1rem !important;
+}
+.gap-4 {
+  gap: 1.5rem !important;
+}
+.gap-5 {
+  gap: 3rem !important;
+}
+
+// Animaciones suaves
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Mejoras para formularios
+.form-control,
+.form-select {
+  border-radius: 0.375rem;
+
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  }
+}
+
+// Dark mode global
+[data-bs-theme="dark"] {
+  body {
+    background-color: #121212;
+  }
+
+  .bg-light {
+    background-color: #1e1e1e !important;
+  }
+
+  .text-muted {
+    color: #adb5bd !important;
+  }
+}
+
+// Responsive utilities
+@media (max-width: 768px) {
+  .d-md-none-mobile {
+    display: none !important;
+  }
+
+  .container-fluid {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .btn-group-vertical .btn {
+    margin-bottom: 0.25rem;
+  }
+
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+}
+// === EFECTOS VISUALES MEJORADOS ===
+
+// Animaciones globales
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+// Clases de utilidad para animaciones
+.animate-slide-up {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+// Efectos de hover mejorados para botones
+.btn {
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  &:hover::before {
+    left: 100%;
+  }
+}
+
+// Mejoras para cards globales
+.card {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// Scrollbar mejorado con gradientes
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #f1f3f4 0%, #e8eaed 100%);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  
+  &:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    background-clip: content-box;
+  }
+}
+
+// Dark mode scrollbar
+[data-bs-theme="dark"] {
+  ::-webkit-scrollbar-track {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #64ffda 0%, #a855f7 100%);
+    background-clip: content-box;
+    
+    &:hover {
+      background: linear-gradient(135deg, #4fd1c7 0%, #9333ea 100%);
+      background-clip: content-box;
+    }
+  }
+}
+
+// Efectos de focus mejorados
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  border-color: #667eea;
+}
+
+[data-bs-theme="dark"] {
+  .form-control:focus,
+  .form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(100, 255, 218, 0.25);
+    border-color: #64ffda;
+  }
+}
+
+// Efectos de loading sutil
+.loading-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+[data-bs-theme="dark"] .loading-shimmer {
+  background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+  background-size: 200px 100%;
+}
+
+// Transiciones suaves globales
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}// =
+
+
+// Scrollbars mejorados para modales
+.modal-body-premium::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body-premium::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.modal-body-premium::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 3px;
+  
+  &:hover {
+    background: linear-gradient(135deg, #5a6fd8, #6a4190);
+  }
+}
+
+[data-bs-theme="dark"] .modal-body-premium::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #64ffda, #a855f7);
+  
+  &:hover {
+    background: linear-gradient(135deg, #4fd1c7, #9333ea);
+  }
+}
+
+// Efectos de transición suaves para elementos interactivos
+.premium-interactive {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: translateY(-1px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Mejoras para elementos con focus
+.premium-focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--focus-color, #667eea);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+[data-bs-theme="dark"] .premium-focus-ring {
+  --focus-color: #64ffda;
+}
+
+// Animación de pulso para elementos importantes
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+  }
+}
+
+.pulse-effect {
+  animation: pulse-glow 2s infinite;
+}
+
+[data-bs-theme="dark"] .pulse-effect {
+  animation: pulse-glow-dark 2s infinite;
+}
+
+@keyframes pulse-glow-dark {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(100, 255, 218, 0);
+  }
+}
+
+// Mejoras para estados de carga
+.loading-state {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+[data-bs-theme="dark"] .loading-state::after {
+  background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.2), transparent);
 }

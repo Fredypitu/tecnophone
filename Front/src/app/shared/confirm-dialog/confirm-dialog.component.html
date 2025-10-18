@@ -1,0 +1,35 @@
+<div class="premium-confirm-dialog">
+  <div class="dialog-header" [ngClass]="'header-' + data.type">
+    <div class="header-icon">
+      <i class="fas" [ngClass]="{
+        'fa-exclamation-triangle': data.type === 'danger',
+        'fa-exclamation-circle': data.type === 'warning',
+        'fa-info-circle': data.type === 'info'
+      }"></i>
+    </div>
+    <h2 class="dialog-title">{{ data.title }}</h2>
+  </div>
+  
+  <div class="dialog-content">
+    <p class="dialog-message">{{ data.message }}</p>
+  </div>
+  
+  <div class="dialog-actions">
+    <button 
+      type="button" 
+      class="btn-dialog btn-cancel"
+      (click)="onCancel()">
+      <i class="fas fa-times"></i>
+      <span>{{ data.cancelText }}</span>
+    </button>
+    
+    <button 
+      type="button" 
+      class="btn-dialog btn-confirm"
+      [ngClass]="'btn-' + data.type"
+      (click)="onConfirm()">
+      <i class="fas fa-check"></i>
+      <span>{{ data.confirmText }}</span>
+    </button>
+  </div>
+</div>

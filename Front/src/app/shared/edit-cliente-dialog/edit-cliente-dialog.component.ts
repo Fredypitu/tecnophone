@@ -14,6 +14,7 @@ import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
 })
 export class EditClienteDialogComponent implements OnInit {
   editForm!: FormGroup;
+  isSubmitting = false;
 
   constructor(
     private fb: FormBuilder,
@@ -82,16 +83,108 @@ export class EditClienteDialogComponent implements OnInit {
     return FormHelper.getFieldClasses(this.editForm, controlName);
   }
 
-  onSave(): void {
+  // === MÉTODOS PREMIUM PARA MODAL ===
+  
+  // Clases premium para campos
+  getPremiumFieldClasses(fieldName: string): string {
+    const field = this.editForm.get(fieldName);
+    if (!field) return 'form-control-premium';
+    
+    let classes = 'form-control-premium';
+    if (field.touched) {
+      if (field.valid) {
+        classes += ' valid';
+      } else if (field.invalid) {
+        classes += ' invalid';
+      }
+    }
+    return classes;
+  }
+  
+  // Verificar si el campo es válido
+  isFieldValid(fieldName: string): boolean {
+    const field = this.editForm.get(fieldName);
+    return field ? field.valid && field.touched : false;
+  }
+  
+  // Eventos de focus y blur para efectos visuales
+  onFieldFocus(fieldName: string): void {
+    const element = document.getElementById(fieldName);
+    if (element) {
+      const wrapper = element.closest('.input-wrapper');
+      if (wrapper) {
+        wrapper.classList.add('focused');
+        const border = wrapper.querySelector('.input-border') as HTMLElement;
+        if (border) {
+          border.style.width = '100%';
+        }
+      }
+    }
+  }
+  
+  onFieldBlur(fieldName: string): void {
+    const element = document.getElementById(fieldName);
+    if (element) {
+      const wrapper = element.closest('.input-wrapper');
+      if (wrapper) {
+        wrapper.classList.remove('focused');
+        const border = wrapper.querySelector('.input-border') as HTMLElement;
+        if (border) {
+          border.style.width = '0%';
+        }
+      }
+    }
+  }
+  
+  // Método onSave con loading
+  async onSave(): Promise<void> {
     if (!FormHelper.validateForm(this.editForm)) {
+      this.showValidationErrors();
       return;
     }
 
-    const formData = FormHelper.trimFormValues(this.editForm);
-    this.dialogRef.close(formData);
+    this.isSubmitting = true;
+    this.cdr.markForCheck();
+    
+    try {
+      const formData = FormHelper.trimFormValues(this.editForm);
+      
+      // Simular delay para mostrar loading
+      await new Promise(resolve => setTimeout(resolve, 800));
+      
+      this.dialogRef.close(formData);
+    } catch (error) {
+      console.error('Error al guardar:', error);
+      this.isSubmitting = false;
+      this.cdr.markForCheck();
+    }
   }
 
   onCancel(): void {
     this.dialogRef.close();
+  }
+  
+  private showValidationErrors(): void {
+    // Marcar todos los campos como touched
+    Object.keys(this.editForm.controls).forEach(key => {
+      this.editForm.get(key)?.markAsTouched();
+    });
+    
+    // Agregar animación shake a campos inválidos
+    const invalidFields = Object.keys(this.editForm.controls).filter(
+      key => this.editForm.get(key)?.invalid
+    );
+    
+    invalidFields.forEach(fieldName => {
+      const element = document.getElementById(fieldName);
+      if (element) {
+        element.classList.add('invalid');
+        setTimeout(() => {
+          element.classList.remove('invalid');
+        }, 500);
+      }
+    });
+    
+    this.cdr.markForCheck();
   }
 }

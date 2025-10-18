@@ -1,126 +1,238 @@
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-md-8">
-      <div class="card shadow">
-        <div class="card-header bg-primary text-white">
-          <h4 class="mb-0">
-            <i class="fas fa-user-plus me-2"></i>
-            Nuevo Cliente
-          </h4>
+<div class="premium-form-container">
+  <div class="form-wrapper animate-slide-up">
+    <div class="premium-card">
+      <div class="card-header-premium">
+        <div class="header-content">
+          <div class="icon-wrapper">
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <div class="header-text">
+            <h2 class="form-title">Nuevo Cliente</h2>
+            <p class="form-subtitle">Registra la información del cliente</p>
+          </div>
         </div>
-        <div class="card-body">
+        <div class="progress-indicator">
+          <div class="progress-bar" [style.width.%]="getFormProgress()"></div>
+        </div>
+      </div>
+      <div class="card-body-premium">
           <form [formGroup]="clienteForm" (ngSubmit)="onSubmit()">
             
-            <div class="row">
-              <!-- Nombre -->
-              <div class="col-md-6 mb-3">
-                <label for="nombre" class="form-label">Nombre *</label>
-                <input 
-                  type="text" 
-                  id="nombre" 
-                  formControlName="nombre"
-                  [class]="getFieldClasses('nombre')"
-                  placeholder="Ingrese el nombre"
-                  (keypress)="allowOnlyLetters($event)">
-                <div class="invalid-feedback" *ngIf="isFieldInvalid('nombre')">
-                  {{ getErrorMessage('nombre') }}
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-user"></i>
+                Información Personal
+              </h3>
+              
+              <div class="form-grid">
+                <!-- Nombre -->
+                <div class="form-group animate-slide-left">
+                  <label for="nombre" class="premium-label">
+                    <i class="fas fa-signature"></i>
+                    Nombre *
+                  </label>
+                  <div class="input-wrapper">
+                    <input 
+                      type="text" 
+                      id="nombre" 
+                      formControlName="nombre"
+                      [class]="getPremiumFieldClasses('nombre')"
+                      placeholder="Ingrese el nombre"
+                      (keypress)="allowOnlyLetters($event)"
+                      (focus)="onFieldFocus('nombre')"
+                      (blur)="onFieldBlur('nombre')">
+                    <div class="input-border"></div>
+                    <div class="success-icon" *ngIf="isFieldValid('nombre')">
+                      <i class="fas fa-check"></i>
+                    </div>
+                  </div>
+                  <div class="error-message animate-slide-up" *ngIf="isFieldInvalid('nombre')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    {{ getErrorMessage('nombre') }}
+                  </div>
                 </div>
-              </div>
 
-              <!-- Apellido -->
-              <div class="col-md-6 mb-3">
-                <label for="apellido" class="form-label">Apellido *</label>
-                <input 
-                  type="text" 
-                  id="apellido" 
-                  formControlName="apellido"
-                  [class]="getFieldClasses('apellido')"
-                  placeholder="Ingrese el apellido"
-                  (keypress)="allowOnlyLetters($event)">
-                <div class="invalid-feedback" *ngIf="isFieldInvalid('apellido')">
-                  {{ getErrorMessage('apellido') }}
-                </div>
-              </div>
-            </div>
-
-            <div class="row">
-              <!-- DNI -->
-              <div class="col-md-6 mb-3">
-                <label for="dni" class="form-label">DNI *</label>
-                <input 
-                  type="text" 
-                  id="dni" 
-                  formControlName="dni"
-                  [class]="getFieldClasses('dni')"
-                  placeholder="Ej: 12345678"
-                  maxlength="8"
-                  (keypress)="allowOnlyNumbers($event, 8)">
-                <div class="invalid-feedback" *ngIf="isFieldInvalid('dni')">
-                  {{ getErrorMessage('dni') }}
-                </div>
-              </div>
-
-              <!-- Teléfono -->
-              <div class="col-md-6 mb-3">
-                <label for="telefono" class="form-label">Teléfono *</label>
-                <input 
-                  type="tel" 
-                  id="telefono" 
-                  formControlName="telefono"
-                  [class]="getFieldClasses('telefono')"
-                  placeholder="Ej: 11-1234-5678"
-                  maxlength="15"
-                  (keypress)="allowOnlyNumbers($event, 15)">
-                <div class="invalid-feedback" *ngIf="isFieldInvalid('telefono')">
-                  {{ getErrorMessage('telefono') }}
+                <!-- Apellido -->
+                <div class="form-group animate-slide-left" style="animation-delay: 0.1s">
+                  <label for="apellido" class="premium-label">
+                    <i class="fas fa-signature"></i>
+                    Apellido *
+                  </label>
+                  <div class="input-wrapper">
+                    <input 
+                      type="text" 
+                      id="apellido" 
+                      formControlName="apellido"
+                      [class]="getPremiumFieldClasses('apellido')"
+                      placeholder="Ingrese el apellido"
+                      (keypress)="allowOnlyLetters($event)"
+                      (focus)="onFieldFocus('apellido')"
+                      (blur)="onFieldBlur('apellido')">
+                    <div class="input-border"></div>
+                    <div class="success-icon" *ngIf="isFieldValid('apellido')">
+                      <i class="fas fa-check"></i>
+                    </div>
+                  </div>
+                  <div class="error-message animate-slide-up" *ngIf="isFieldInvalid('apellido')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    {{ getErrorMessage('apellido') }}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- Email -->
-            <div class="mb-3">
-              <label for="email" class="form-label">Email *</label>
-              <input 
-                type="email" 
-                id="email" 
-                formControlName="email"
-                [class]="getFieldClasses('email')"
-                placeholder="ejemplo@email.com">
-              <div class="invalid-feedback" *ngIf="isFieldInvalid('email')">
-                {{ getErrorMessage('email') }}
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-id-card"></i>
+                Datos de Identificación
+              </h3>
+              
+              <div class="form-grid">
+                <!-- DNI -->
+                <div class="form-group animate-slide-left" style="animation-delay: 0.2s">
+                  <label for="dni" class="premium-label">
+                    <i class="fas fa-id-badge"></i>
+                    DNI *
+                  </label>
+                  <div class="input-wrapper">
+                    <input 
+                      type="text" 
+                      id="dni" 
+                      formControlName="dni"
+                      [class]="getPremiumFieldClasses('dni')"
+                      placeholder="Ej: 12345678"
+                      maxlength="8"
+                      (keypress)="allowOnlyNumbers($event, 8)"
+                      (focus)="onFieldFocus('dni')"
+                      (blur)="onFieldBlur('dni')">
+                    <div class="input-border"></div>
+                    <div class="success-icon" *ngIf="isFieldValid('dni')">
+                      <i class="fas fa-check"></i>
+                    </div>
+                  </div>
+                  <div class="error-message animate-slide-up" *ngIf="isFieldInvalid('dni')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    {{ getErrorMessage('dni') }}
+                  </div>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="form-group animate-slide-left" style="animation-delay: 0.3s">
+                  <label for="telefono" class="premium-label">
+                    <i class="fas fa-phone"></i>
+                    Teléfono *
+                  </label>
+                  <div class="input-wrapper">
+                    <input 
+                      type="tel" 
+                      id="telefono" 
+                      formControlName="telefono"
+                      [class]="getPremiumFieldClasses('telefono')"
+                      placeholder="Ej: 11-1234-5678"
+                      maxlength="15"
+                      (keypress)="allowOnlyNumbers($event, 15)"
+                      (focus)="onFieldFocus('telefono')"
+                      (blur)="onFieldBlur('telefono')">
+                    <div class="input-border"></div>
+                    <div class="success-icon" *ngIf="isFieldValid('telefono')">
+                      <i class="fas fa-check"></i>
+                    </div>
+                  </div>
+                  <div class="error-message animate-slide-up" *ngIf="isFieldInvalid('telefono')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    {{ getErrorMessage('telefono') }}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Dirección -->
-            <div class="mb-3">
-              <label for="direccion" class="form-label">Dirección *</label>
-              <textarea 
-                id="direccion" 
-                formControlName="direccion"
-                [class]="getFieldClasses('direccion')"
-                placeholder="Ingrese la dirección completa"
-                rows="2"
-                maxlength="200"></textarea>
-              <div class="invalid-feedback" *ngIf="isFieldInvalid('direccion')">
-                {{ getErrorMessage('direccion') }}
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-envelope"></i>
+                Información de Contacto
+              </h3>
+              
+              <!-- Email -->
+              <div class="form-group animate-slide-left" style="animation-delay: 0.4s">
+                <label for="email" class="premium-label">
+                  <i class="fas fa-at"></i>
+                  Email *
+                </label>
+                <div class="input-wrapper">
+                  <input 
+                    type="email" 
+                    id="email" 
+                    formControlName="email"
+                    [class]="getPremiumFieldClasses('email')"
+                    placeholder="ejemplo@email.com"
+                    (focus)="onFieldFocus('email')"
+                    (blur)="onFieldBlur('email')">
+                  <div class="input-border"></div>
+                  <div class="success-icon" *ngIf="isFieldValid('email')">
+                    <i class="fas fa-check"></i>
+                  </div>
+                </div>
+                <div class="error-message animate-slide-up" *ngIf="isFieldInvalid('email')">
+                  <i class="fas fa-exclamation-triangle"></i>
+                  {{ getErrorMessage('email') }}
+                </div>
+              </div>
+
+              <!-- Dirección -->
+              <div class="form-group animate-slide-left" style="animation-delay: 0.5s">
+                <label for="direccion" class="premium-label">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Dirección *
+                </label>
+                <div class="input-wrapper">
+                  <textarea 
+                    id="direccion" 
+                    formControlName="direccion"
+                    [class]="getPremiumFieldClasses('direccion')"
+                    placeholder="Ingrese la dirección completa"
+                    rows="3"
+                    maxlength="200"
+                    (focus)="onFieldFocus('direccion')"
+                    (blur)="onFieldBlur('direccion')"></textarea>
+                  <div class="input-border"></div>
+                  <div class="success-icon" *ngIf="isFieldValid('direccion')">
+                    <i class="fas fa-check"></i>
+                  </div>
+                </div>
+                <div class="error-message animate-slide-up" *ngIf="isFieldInvalid('direccion')">
+                  <i class="fas fa-exclamation-triangle"></i>
+                  {{ getErrorMessage('direccion') }}
+                </div>
               </div>
             </div>
 
-            <!-- Botones -->
-            <div class="d-flex justify-content-end gap-2">
+            <!-- Botones Premium -->
+            <div class="form-actions animate-slide-up" style="animation-delay: 0.6s">
               <button 
                 type="button" 
-                class="btn btn-secondary"
+                class="btn-premium btn-secondary-premium"
                 (click)="onCancel()">
-                <i class="fas fa-times me-1"></i>
-                Cancelar
+                <div class="btn-content">
+                  <i class="fas fa-times"></i>
+                  <span>Cancelar</span>
+                </div>
+                <div class="btn-ripple"></div>
               </button>
+              
               <button 
                 type="submit" 
-                class="btn btn-primary"
-                [disabled]="clienteForm.invalid">
-                <i class="fas fa-save me-1"></i>
-                Guardar Cliente
+                class="btn-premium btn-primary-premium"
+                [disabled]="clienteForm.invalid"
+                [class.loading]="isSubmitting">
+                <div class="btn-content" *ngIf="!isSubmitting">
+                  <i class="fas fa-save"></i>
+                  <span>Guardar Cliente</span>
+                </div>
+                <div class="btn-loading" *ngIf="isSubmitting">
+                  <div class="spinner"></div>
+                  <span>Guardando...</span>
+                </div>
+                <div class="btn-ripple"></div>
               </button>
             </div>
 
@@ -129,4 +241,3 @@
       </div>
     </div>
   </div>
-</div>
