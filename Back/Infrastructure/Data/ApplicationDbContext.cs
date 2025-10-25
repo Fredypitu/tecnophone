@@ -27,6 +27,15 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
         .Property(o => o.TipoDeOrden)
         .HasConversion<string>();
 
+    // Configuración de fechas para PostgreSQL
+    modelBuilder.Entity<OrdenDeReparacion>()
+        .Property(o => o.FechaIngreso)
+        .HasColumnType("timestamp without time zone");
+        
+    modelBuilder.Entity<OrdenDeReparacion>()
+        .Property(o => o.FechaEgreso)
+        .HasColumnType("timestamp without time zone");
+
     // Configuración del discriminador para la herencia
     modelBuilder.Entity<OrdenDeReparacion>()
         .HasDiscriminator<TipoDeOrden>("TipoDeOrden") // Columna discriminadora

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: tecnophone-backend
+    env: docker
+    dockerfilePath: ./Back/Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: DatabaseProvider
+        value: PostgreSQL
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: tecnophone-db
+          property: connectionString
+      - key: AllowedOrigins__0
+        value: https://tu-app.web.app
+      - key: AllowedOrigins__1
+        value: https://tu-app.firebaseapp.com
+
+databases:
+  - name: tecnophone-db
+    databaseName: tecnophone
+    user: tecnophone_user
+    plan: free

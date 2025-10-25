@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  endpoint: "http://localhost:5000",
+  endpoint: "http://localhost:5000", // Para Docker local, cambiar para producción
   firebase : {
     apiKey: "AIzaSyDWJGQhvImrDAOjH0cJ2GDzDL0ZkIEtAQA",
     authDomain: "tecnophone-d871f.firebaseapp.com",
