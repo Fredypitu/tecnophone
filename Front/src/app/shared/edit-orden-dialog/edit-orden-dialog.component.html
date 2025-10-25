@@ -177,20 +177,32 @@
               <div class="form-group" style="grid-column: span 3;">
                 <label class="premium-label">
                   <i class="fas fa-check-circle"></i>
-                  Características
+                  Características del Dispositivo
                 </label>
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <div class="premium-checkboxes-grid">
+                  <label class="premium-checkbox">
                     <input type="checkbox" id="enciende" formControlName="enciende" />
-                    <span>Enciende</span>
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-label">
+                      <i class="fas fa-power-off"></i>
+                      Enciende
+                    </span>
                   </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                  <label class="premium-checkbox">
                     <input type="checkbox" id="chip" formControlName="chip" />
-                    <span>Chip</span>
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-label">
+                      <i class="fas fa-sim-card"></i>
+                      Chip
+                    </span>
                   </label>
-                  <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                  <label class="premium-checkbox">
                     <input type="checkbox" id="tarjetaSD" formControlName="tarjetaSD" />
-                    <span>Tarjeta SD</span>
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-label">
+                      <i class="fas fa-sd-card"></i>
+                      Tarjeta SD
+                    </span>
                   </label>
                 </div>
               </div>

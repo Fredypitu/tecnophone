@@ -1,55 +1,68 @@
-Backend
-# Ignorar archivos de compilación y ejecución
+# ============================================
+# BACKEND (.NET)
+# ============================================
+
+# Build results
 [Bb]in/
 [Oo]bj/
+[Ll]og/
+[Ll]ogs/
 
-# Ignorar otros archivos y carpetas comunes en proyectos de C#
+# User-specific files
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
-*.vscode/
-*.idea/
-*.vs/
-*.swp
-*.swo
-*.log
-*.tmp
-*.bak
-*.cache
-*.DS_Store
-*.orig
-*.rej
-*.sublime-project
-*.sublime-workspace
-*.vscode/
-*.idea/
-*.vs/
-*.swp
-*.swo
-*.log
-*.tmp
-*.bak
-*.cache
-*.DS_Store
-*.orig
-*.rej
-*.sublime-project
-*.sublime-workspace
 
-Frontend
-# See http://help.github.com/ignore-files/ for more about ignoring files.
+# Visual Studio
+.vs/
+*.vscode/
+
+# Rider
+.idea/
+
+# Environment files - PROTEGIDOS
+Back/appsettings.Development.json
+Back/appsettings.Production.json
+Back/appsettings.Local.json
+
+# Otros
+*.swp
+*.swo
+*.log
+*.tmp
+*.bak
+*.cache
+*.DS_Store
+*.orig
+*.rej
+
+# ============================================
+# FRONTEND (Angular)
+# ============================================
 
 # Compiled output
 /Front/dist/
-/tmp
-/out-tsc
-/bazel-out
+/Front/tmp/
+/Front/out-tsc/
+/Front/bazel-out/
 
-# Node
-*/node_modules
+# Node modules
+**/node_modules/
 npm-debug.log
 yarn-error.log
+package-lock.json
+
+# Environment files - PROTEGIDOS
+Front/src/environments/environment.ts
+Front/src/environments/environment.prod.ts
+Front/src/environments/environment.*.ts
+!Front/src/environments/environment.template.ts
+!Front/src/environments/environment.prod.template.ts
+
+# Angular cache
+**/.angular/cache/
+.sass-cache/
 
 # IDEs and editors
 .idea/
@@ -59,6 +72,7 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+*.sublime-project
 
 # Visual Studio Code
 .vscode/*
@@ -68,14 +82,11 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
-# Miscellaneous
-**/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
+# Testing
+/coverage/
 /libpeerconnection.log
 testem.log
-/typings
+/typings/
 
 # System files
 .DS_Store
@@ -83,8 +94,79 @@ Thumbs.db
 *.angular
 
 # Firebase
-.firebase
+.firebase/
 *-debug.log
 .runtimeconfig.json
-*/package-lock.json
-*/package.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# ============================================
+# DOCKER
+# ============================================
+
+# Docker volumes
+docker-volumes/
+*.dockerignore.local
+
+# ============================================
+# DOCUMENTACIÓN - PROTEGIDA
+# ============================================
+
+# Proteger todos los archivos .md EXCEPTO README.md
+*.md
+!README.md
+!README_*.md
+
+# Si necesitas incluir algún .md específico, agrégalo aquí:
+# !CONTRIBUTING.md
+# !CHANGELOG.md
+
+# ============================================
+# VARIABLES DE ENTORNO
+# ============================================
+
+# Archivos de environment
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# ============================================
+# OTROS
+# ============================================
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# Secrets y credenciales
+secrets/
+credentials/
+*.pem
+*.key
+*.cert
+*.crt
+
+# Backups
+backup/
+*.backup
+*.old

@@ -1,0 +1,20 @@
+# Configuración híbrida: Frontend en Docker, Backend local
+# Esto permite que el backend use tu base de datos local TecnophoneDb
+services:
+  # Solo Frontend en Docker
+  frontend:
+    build:
+      context: ./Front
+      dockerfile: Dockerfile
+    container_name: tecnophone-frontend
+    ports:
+      - "4200:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

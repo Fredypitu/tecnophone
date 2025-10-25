@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # Backend API - Development
+  backend:
+    build:
+      context: ./Back
+      dockerfile: Dockerfile
+    container_name: tecnophone-backend-dev
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=tecnophoneDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;
+    depends_on:
+      - sqlserver
+    networks:
+      - tecnophone-network
+    restart: unless-stopped
+    volumes:
+      - ./Back:/src
+    command: dotnet watch run
+
+  # Frontend Angular - Development
+  frontend:
+    build:
+      context: ./Front
+      dockerfile: Dockerfile
+      target: build
+    container_name: tecnophone-frontend-dev
+    ports:
+      - "4200:4200"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - tecnophone-network
+    restart: unless-stopped
+    volumes:
+      - ./Front:/app
+      - /app/node_modules
+    command: npm start -- --host 0.0.0.0 --poll 2000
+
+  # SQL Server Database
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: tecnophone-sqlserver-dev
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    volumes:
+      - sqlserver-data-dev:/var/opt/mssql
+    networks:
+      - tecnophone-network
+    restart: unless-stopped
+
+networks:
+  tecnophone-network:
+    driver: bridge
+
+volumes:
+  sqlserver-data-dev:
+    driver: local

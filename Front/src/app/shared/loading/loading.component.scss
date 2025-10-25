@@ -1,59 +1,152 @@
+// === LOADING PREMIUM ===
+
 .loading-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 242, 245, 0.95) 100%);
+  backdrop-filter: blur(10px);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  transition: opacity 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  animation: fadeIn 0.3s ease-in-out;
 
   .loading-container {
     text-align: center;
-    padding: 2rem;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 2.5rem 3rem;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 50%, #4facfe 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+    }
 
     .loading-spinner {
       display: flex;
       justify-content: center;
       align-items: center;
+      margin-bottom: 1.5rem;
+      
+      .spinner-grow {
+        width: 1rem;
+        height: 1rem;
+        margin: 0 0.25rem;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        animation: spinnerGrow 1.5s ease-in-out infinite;
+        
+        &:nth-child(1) {
+          animation-delay: 0s;
+        }
+        &:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+        &:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+      }
     }
 
     .loading-text {
-      color: #6c757d;
-      font-size: 0.9rem;
-      font-weight: 500;
+      color: #495057;
+      font-size: 1rem;
+      font-weight: 600;
       margin: 0;
       letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
   }
 }
 
-// Animación personalizada para los spinners
-.spinner-grow {
-  animation-duration: 1.5s;
+// Animaciones
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-// Tema oscuro
-@media (prefers-color-scheme: dark) {
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spinnerGrow {
+  0%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// === TEMA OSCURO ===
+:host-context([data-bs-theme="dark"]) {
   .loading-overlay {
-    background-color: rgba(0, 0, 0, 0.8);
+    background: linear-gradient(135deg, rgba(26, 29, 41, 0.95) 0%, rgba(45, 27, 105, 0.95) 100%);
 
     .loading-container {
-      background: #2d3748;
-      color: white;
+      background: rgba(30, 30, 30, 0.98);
       border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      
+      &::before {
+        background: linear-gradient(90deg, #64ffda 0%, #a855f7 50%, #64ffda 100%);
+        background-size: 200% 100%;
+      }
+
+      .loading-spinner {
+        .spinner-grow {
+          background: linear-gradient(135deg, #64ffda 0%, #a855f7 100%);
+        }
+      }
 
       .loading-text {
-        color: #a0aec0;
+        color: #e2e8f0;
+        background: linear-gradient(135deg, #64ffda 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
+    }
+  }
+}
+
+// Fallback para navegadores sin soporte de backdrop-filter
+@supports not (backdrop-filter: blur(10px)) {
+  .loading-overlay {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  
+  :host-context([data-bs-theme="dark"]) {
+    .loading-overlay {
+      background: rgba(26, 29, 41, 0.95);
     }
   }
 }

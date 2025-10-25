@@ -225,6 +225,111 @@
     }
   }
   
+  // === CHECKBOXES PREMIUM ===
+  .premium-checkboxes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .premium-checkbox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:hover {
+      background: #e9ecef;
+      border-color: #f093fb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(240, 147, 251, 0.2);
+    }
+    
+    input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      
+      &:checked + .checkbox-custom {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-color: #f093fb;
+        
+        &::after {
+          opacity: 1;
+          transform: scale(1) rotate(45deg);
+        }
+      }
+      
+      &:focus + .checkbox-custom {
+        box-shadow: 0 0 0 4px rgba(240, 147, 251, 0.2);
+      }
+    }
+    
+    .checkbox-custom {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border: 2px solid #dee2e6;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 3px;
+        width: 6px;
+        height: 12px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        opacity: 0;
+        transform: scale(0) rotate(45deg);
+        transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+    }
+    
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: #495057;
+      font-size: 0.9rem;
+      user-select: none;
+      
+      i {
+        color: #6c757d;
+        font-size: 0.85rem;
+        transition: color 0.3s ease;
+      }
+    }
+    
+    &:hover .checkbox-label i {
+      color: #f093fb;
+    }
+    
+    input[type="checkbox"]:checked ~ .checkbox-label {
+      color: #f093fb;
+      
+      i {
+        color: #f093fb;
+      }
+    }
+  }
+  
   .input-wrapper {
     position: relative;
     

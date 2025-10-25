@@ -1,0 +1,50 @@
+services:
+  # Backend API
+  backend:
+    build:
+      context: ./Back
+      dockerfile: Dockerfile
+    container_name: tecnophone-backend
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal\\mssqllocaldb;Database=TecnophoneDb;Trusted_Connection=True;MultipleActiveResultSets=true
+    networks:
+      - tecnophone-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Frontend Angular
+  frontend:
+    build:
+      context: ./Front
+      dockerfile: Dockerfile
+    container_name: tecnophone-frontend
+    ports:
+      - "4200:80"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - tecnophone-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+
+
+networks:
+  tecnophone-network:
+    driver: bridge
+
+

@@ -96,9 +96,13 @@ export class ListarOrdenesComponent implements OnInit {
       dialogRef.afterClosed().subscribe(async (result) => {
         if (result) {
           try {
-            // Si el estado cambió a "Entregado" (código 4) y no tiene fecha de egreso, agregar fecha actual
-            if (result.estado === 4 && !result.fechaEgreso) {
+            // Si el estado cambió a "Reparado" (código 2) o "Entregado" (código 4) y no tiene fecha de egreso
+            if ((result.estado === 2 || result.estado === 4) && !result.fechaEgreso) {
               result.fechaEgreso = new Date().toISOString().split('T')[0];
+              this.notificationService.showInfo(
+                'Se ha establecido automáticamente la fecha de egreso',
+                'Información'
+              );
             }
             
             await this.loadingService.executeWithLoading(
