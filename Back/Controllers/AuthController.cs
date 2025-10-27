@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Back.Core.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
@@ -10,10 +11,12 @@ namespace Back.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly FirebaseAuthService _firebaseAuthService;
+    private readonly ILogger<AuthController> _logger;
 
-    public AuthController(FirebaseAuthService firebaseAuthService)
+    public AuthController(FirebaseAuthService firebaseAuthService, ILogger<AuthController> logger)
     {
         _firebaseAuthService = firebaseAuthService;
+        _logger = logger;
     }
 
     [HttpPost("validate")]
@@ -28,11 +31,25 @@ public class AuthController : ControllerBase
         {
             var user = await _firebaseAuthService.ValidateTokenAsync(request.Token);
             var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            return Ok(new { UserId = userId, Message = "Token is valid" });
+            var email = user.FindFirst(ClaimTypes.Email)?.Value;
+            
+            _logger.LogInformation("Token validated for user {UserId}", userId);
+            
+            return Ok(new { 
+                UserId = userId, 
+                Email = email,
+                Message = "Token is valid" 
+            });
         }
         catch (SecurityTokenException ex)
         {
+            _logger.LogWarning("Invalid token: {Error}", ex.Message);
             return Unauthorized(new { Message = "Invalid token", Error = ex.Message });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error validating token");
+            return StatusCode(500, new { Message = "Internal server error" });
         }
     }
 }

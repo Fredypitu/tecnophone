@@ -8,92 +8,122 @@ import { ThemeService, Theme } from '../../../services/theme/theme.service';
     <button 
       class="theme-toggle-btn"
       (click)="toggleTheme()"
-      [class.dark]="isDark"
-      [title]="isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'">
-      <div class="toggle-track">
-        <div class="toggle-thumb">
-          <i [class]="isDark ? 'fas fa-moon' : 'fas fa-sun'"></i>
-        </div>
+      [class.dark-mode]="isDark"
+      [attr.aria-label]="isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+      type="button">
+      <div class="icon-container">
+        <i [class]="isDark ? 'fas fa-sun' : 'fas fa-moon'" 
+           [class.rotate]="isAnimating"></i>
       </div>
+      <span class="theme-text">{{ isDark ? 'Claro' : 'Oscuro' }}</span>
     </button>
   `,
   styles: [`
     .theme-toggle-btn {
-      position: relative;
-      width: 60px;
-      height: 32px;
-      background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #ffffff;
       border: 2px solid #dee2e6;
-      border-radius: 16px;
+      border-radius: 25px;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      padding: 0;
-      overflow: hidden;
-      
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      }
-      
-      &:active {
-        transform: translateY(0);
-      }
-      
-      &:focus {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.3);
-      }
-      
-      &.dark {
-        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
-        border-color: #4a5568;
-        
-        &:focus {
-          box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.3);
-        }
-        
-        .toggle-thumb {
-          transform: translateX(28px);
-          background: linear-gradient(135deg, #64ffda 0%, #a855f7 100%);
-          box-shadow: 0 2px 8px rgba(100, 255, 218, 0.4);
-          
-          i {
-            color: #1a1d29;
-          }
-        }
-      }
+      transition: all 0.3s ease;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #212529;
+      min-height: 44px;
+      min-width: 44px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     
-    .toggle-track {
-      position: relative;
-      width: 100%;
-      height: 100%;
+    .theme-toggle-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-color: #0d6efd;
     }
     
-    .toggle-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 24px;
-      height: 24px;
-      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-      border-radius: 50%;
+    .theme-toggle-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+    }
+    
+    .theme-toggle-btn.dark-mode {
+      background: #212529;
+      border-color: #6c757d;
+      color: #f8f9fa;
+    }
+    
+    .theme-toggle-btn.dark-mode .icon-container {
+      background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+    }
+    
+    .theme-toggle-btn.dark-mode .icon-container i {
+      color: #1a1d29;
+    }
+    
+    .theme-toggle-btn.dark-mode:hover {
+      border-color: #ffd700;
+    }
+    
+    .theme-toggle-btn.dark-mode:focus {
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
+    }
+    
+    .icon-container {
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 2px 8px rgba(79, 172, 254, 0.4);
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+    
+    .icon-container i {
+      font-size: 0.875rem;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .icon-container i.rotate {
+      transform: rotate(360deg);
+    }
+    
+    .theme-text {
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    @media (max-width: 480px) {
+      .theme-text {
+        display: none;
+      }
+    }
+    
+    @media (hover: none) and (pointer: coarse) {
+      .theme-toggle-btn:hover {
+        transform: none;
+        box-shadow: none;
+      }
       
-      i {
-        font-size: 0.75rem;
-        color: white;
-        transition: all 0.3s ease;
+      .theme-toggle-btn:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
       }
     }
   `]
 })
 export class ThemeToggleComponent implements OnInit, OnDestroy {
   isDark = false;
+  isAnimating = false;
   private themeSubscription?: Subscription;
 
   constructor(private themeService: ThemeService) {}
@@ -117,6 +147,15 @@ export class ThemeToggleComponent implements OnInit, OnDestroy {
   }
 
   toggleTheme(): void {
+    // Activar animación
+    this.isAnimating = true;
+    
+    // Cambiar tema
     this.themeService.toggleTheme();
+    
+    // Desactivar animación después de completarse
+    setTimeout(() => {
+      this.isAnimating = false;
+    }, 300);
   }
 }

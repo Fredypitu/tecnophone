@@ -14,6 +14,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { ErrorInterceptor } from './helpers/errorInterceptor';
 import { LoadingInterceptor } from './helpers/loading.interceptor';
+import { AuthInterceptor } from './services/auth/auth.interceptor';
 import { OrdenReparacionModule } from './components/orden-reparacion/orden-reparacion.module';
 import { SharedModule } from './shared/shared.module';
 
@@ -44,6 +45,7 @@ import { SharedModule } from './shared/shared.module';
     SharedModule, 
   ],
   providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoadingInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
   ],

@@ -17,13 +17,14 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IClienteService, ClienteService>();
 builder.Services.AddScoped<IOrdenDeReparacionService, OrdenDeReparacionService>();
 builder.Services.AddScoped<IFirebaseAuthService, FirebaseAuthService>();
+// Token service removido temporalmente
 
 builder.Services.AddAutoMapper(typeof(MapperProfile));
 
 // Configurar base de datos según el proveedor
 builder.Services.AddDatabaseProvider(builder.Configuration);
 
-// Configuración de JWT
+// Configuración de JWT simplificada - solo Firebase por ahora
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -35,7 +36,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidAudience = builder.Configuration["Jwt:Audience"],
             ValidateLifetime = true,
-            ClockSkew = TimeSpan.Zero // Ajusta el reloj para evitar desfases
+            ClockSkew = TimeSpan.FromMinutes(5) // Permitir 5 minutos de diferencia
         };
     });
 
@@ -47,21 +48,22 @@ builder.Logging.AddConsole();
 
 builder.Services.AddControllers();
 
-// Add Swagger services
+// Configuración CORS mejorada y segura
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowSpecificOrigins",
-        corsBuilder =>
-        {
-            var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>() 
-                ?? new[] { "http://localhost:4200" };
-            
-            corsBuilder.WithOrigins(allowedOrigins)
-                   .AllowAnyMethod()
-                   .AllowAnyHeader()
-                   .AllowCredentials()
-                   .WithExposedHeaders("Content-Disposition"); // Para descargas de archivos
-        });
+    options.AddPolicy("SecureCorsPolicy", corsBuilder =>
+    {
+        var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>() 
+            ?? new[] { "http://localhost:4200" };
+        
+        corsBuilder
+            .WithOrigins(allowedOrigins)
+            .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+            .WithHeaders("Content-Type", "Authorization", "X-Requested-With", "Accept", "Origin")
+            .AllowCredentials()
+            .WithExposedHeaders("Content-Disposition", "X-Total-Count")
+            .SetPreflightMaxAge(TimeSpan.FromMinutes(10)); // Cache preflight por 10 minutos
+    });
 });
 
 builder.Services.AddEndpointsApiExplorer();
@@ -100,7 +102,7 @@ app.UseSwaggerUI(c =>
     c.DocumentTitle = "Tecnophone API Documentation";
 });
 
-app.UseCors("AllowSpecificOrigins");
+app.UseCors("SecureCorsPolicy");
 
 app.UseHttpsRedirection();
 

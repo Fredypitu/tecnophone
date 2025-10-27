@@ -12,6 +12,7 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<Cliente> Clientes { get; set; }
     public DbSet<OrdenDeReparacion> OrdenesDeReparacion { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
 
 protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
@@ -34,6 +35,19 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
         
     modelBuilder.Entity<OrdenDeReparacion>()
         .Property(o => o.FechaEgreso)
+        .HasColumnType("timestamp without time zone");
+
+    // Configuración de RefreshToken
+    modelBuilder.Entity<RefreshToken>()
+        .HasIndex(rt => rt.Token)
+        .IsUnique();
+        
+    modelBuilder.Entity<RefreshToken>()
+        .Property(rt => rt.CreatedAt)
+        .HasColumnType("timestamp without time zone");
+        
+    modelBuilder.Entity<RefreshToken>()
+        .Property(rt => rt.ExpiryDate)
         .HasColumnType("timestamp without time zone");
 
     // Configuración del discriminador para la herencia
