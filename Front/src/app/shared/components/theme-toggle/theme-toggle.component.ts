@@ -129,9 +129,12 @@ export class ThemeToggleComponent implements OnInit, OnDestroy {
   constructor(private themeService: ThemeService) {}
 
   ngOnInit(): void {
-    // Suscribirse a cambios de tema
+    // Suscribirse a cambios de tema con debounce para evitar renders excesivos
     this.themeSubscription = this.themeService.theme$.subscribe(theme => {
-      this.updateThemeState();
+      // Usar setTimeout para evitar problemas de renderizado
+      setTimeout(() => {
+        this.updateThemeState();
+      }, 0);
     });
     
     // Estado inicial
@@ -147,11 +150,16 @@ export class ThemeToggleComponent implements OnInit, OnDestroy {
   }
 
   toggleTheme(): void {
+    // Prevenir múltiples clicks durante la animación
+    if (this.isAnimating) return;
+    
     // Activar animación
     this.isAnimating = true;
     
-    // Cambiar tema
-    this.themeService.toggleTheme();
+    // Cambiar tema con un pequeño delay para suavizar la transición
+    requestAnimationFrame(() => {
+      this.themeService.toggleTheme();
+    });
     
     // Desactivar animación después de completarse
     setTimeout(() => {

@@ -275,6 +275,15 @@
         opacity: 0.7;
       }
       
+      // Prevenir iconos de bloqueo no deseados
+      &:hover {
+        cursor: text;
+      }
+      
+      &:not(:disabled):not(:read-only) {
+        cursor: text;
+      }
+      
       &.valid {
         border-color: #28a745;
         background: linear-gradient(135deg, #ffffff 0%, #f8fff9 100%);
@@ -639,6 +648,34 @@
   }
 }
 
+
+// === PREVENIR ICONOS NO DESEADOS ===
+.order-form-group .input-wrapper {
+  &::before,
+  &::after {
+    display: none !important;
+  }
+  
+  input, select, textarea {
+    &::before,
+    &::after {
+      display: none !important;
+    }
+    
+    // Eliminar cualquier icono de bloqueo del navegador
+    &::-webkit-input-placeholder {
+      color: #adb5bd;
+    }
+    
+    &::-moz-placeholder {
+      color: #adb5bd;
+    }
+    
+    &:-ms-input-placeholder {
+      color: #adb5bd;
+    }
+  }
+}
 
 // === ANIMACIONES GLOBALES ===
 .animate-slide-up {

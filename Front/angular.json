@@ -29,7 +29,12 @@
               "src/assets/bootstrap-5.3.3/scss/bootstrap.scss",
               "src/assets/styles/main.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "allowedCommonJsDependencies": [
+              "pdfmake",
+              "pdfmake/build/pdfmake",
+              "pdfmake/build/vfs_fonts"
+            ]
           },
           "configurations": {
             "production": {

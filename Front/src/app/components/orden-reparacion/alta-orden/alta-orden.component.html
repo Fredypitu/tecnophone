@@ -298,6 +298,7 @@
                 <label for="diagnosticoCelular" class="premium-label">
                   <i class="fas fa-stethoscope"></i>
                   Diagnóstico Celular
+                  <span class="required-mark">*</span>
                 </label>
                 <div class="input-wrapper">
                   <textarea 
@@ -321,16 +322,16 @@
             <div class="order-form-grid grid-3">
               <!-- Marca PC -->
               <div class="order-form-group animate-slide-left">
-                <label for="nombreMarcaPC" class="premium-label">
+                <label for="nombreMarcaPc" class="premium-label">
                   <i class="fas fa-copyright"></i>
                   Marca PC
                 </label>
                 <div class="input-wrapper">
                   <input 
                     type="text" 
-                    id="nombreMarcaPC" 
+                    id="nombreMarcaPc" 
                     placeholder="Ej: HP" 
-                    formControlName="nombreMarcaPC"
+                    formControlName="nombreMarcaPc"
                   />
                 </div>
               </div>
@@ -353,31 +354,32 @@
 
               <!-- Versión PC -->
               <div class="order-form-group animate-slide-left" style="animation-delay: 0.2s">
-                <label for="versionPC" class="premium-label">
+                <label for="versionPc" class="premium-label">
                   <i class="fas fa-code-branch"></i>
                   Versión PC
                 </label>
                 <div class="input-wrapper">
                   <input 
                     type="text" 
-                    id="versionPC" 
+                    id="versionPc" 
                     placeholder="Ej: Windows 11" 
-                    formControlName="versionPC"
+                    formControlName="versionPc"
                   />
                 </div>
               </div>
 
               <!-- Diagnóstico PC -->
               <div class="order-form-group full-width animate-slide-left" style="animation-delay: 0.3s">
-                <label for="diagnosticoPC" class="premium-label">
+                <label for="diagnosticoPc" class="premium-label">
                   <i class="fas fa-stethoscope"></i>
                   Diagnóstico PC
+                  <span class="required-mark">*</span>
                 </label>
                 <div class="input-wrapper">
                   <textarea 
-                    id="diagnosticoPC" 
+                    id="diagnosticoPc" 
                     placeholder="Describa el problema o diagnóstico de la PC..." 
-                    formControlName="diagnosticoPC"
+                    formControlName="diagnosticoPc"
                   ></textarea>
                 </div>
               </div>
@@ -402,7 +404,7 @@
             <button 
               type="submit" 
               class="btn-order-premium btn-primary-order"
-              [disabled]="!ordenForm.valid"
+              [disabled]="!isFormValid() || isSubmitting"
               [class.loading]="isSubmitting"
             >
               <div class="btn-content" *ngIf="!isSubmitting">

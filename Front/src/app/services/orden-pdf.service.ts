@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
+import { OrdenReparacion } from 'src/app/models/ordenReparacion';
+import { ThemeService } from './theme/theme.service';
 import * as pdfMake from 'pdfmake/build/pdfmake';
 import * as pdfFonts from 'pdfmake/build/vfs_fonts';
-import { OrdenReparacion } from 'src/app/models/ordenReparacion';
 
+// Configurar fuentes
 (pdfMake as any).vfs = pdfFonts.vfs;
 
 export interface PrintOptions {
@@ -16,10 +18,14 @@ export interface PrintOptions {
 })
 export class OrdenPdfService {
 
-  constructor() { }
+  constructor(private themeService: ThemeService) { }
 
   imprimirOrden(orden: OrdenReparacion, opts?: PrintOptions): void {
     opts = opts || {};
+
+    // Detectar tema actual para adaptar colores
+    const isDarkMode = this.themeService.isDarkMode();
+    const themeColors = this.getThemeColors(isDarkMode);
 
     const formatearFecha = (fechaStr?: string | Date): string | null => {
       if (!fechaStr) return null;
@@ -188,6 +194,9 @@ Si el producto no fuera retirado dentro del plazo de 10 días a partir de la fec
       });
     }
 
+    // Aplicar colores del tema
+    this.applyThemeColors(docDefinition, themeColors);
+
     const nombreArchivo = `orden-n${orden.ordenDeReparacionId || orden.ordenDeReparacionId}.pdf`;
     const pdfDocGenerator = (pdfMake as any).createPdf(docDefinition);
 
@@ -201,6 +210,34 @@ Si el producto no fuera retirado dentro del plazo de 10 días a partir de la fec
       a.click();
       URL.revokeObjectURL(url);
     });
+  }
+
+  private getThemeColors(isDarkMode: boolean) {
+    return {
+      background: isDarkMode ? '#1f2937' : '#ffffff',
+      text: isDarkMode ? '#f9fafb' : '#111827',
+      border: isDarkMode ? '#4b5563' : '#e5e7eb',
+      header: isDarkMode ? '#374151' : '#f3f4f6',
+      accent: isDarkMode ? '#3b82f6' : '#2563eb'
+    };
+  }
+
+  private applyThemeColors(docDefinition: any, colors: any): void {
+    // Aplicar colores del tema al documento
+    if (docDefinition.styles) {
+      docDefinition.styles.header = {
+        ...docDefinition.styles.header,
+        color: colors.text
+      };
+    }
+    
+    // Aplicar color de fondo si es modo oscuro
+    if (colors.background !== '#ffffff') {
+      docDefinition.pageMargins = [40, 40, 40, 40];
+      docDefinition.background = {
+        color: colors.background
+      };
+    }
   }
 }
 

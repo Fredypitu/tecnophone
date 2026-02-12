@@ -64,13 +64,34 @@ export class AltaOrdenComponent implements OnInit {
   getFormProgress(): number {
     if (!this.ordenForm) return 0;
     
-    const controls = Object.keys(this.ordenForm.controls);
-    const validControls = controls.filter(key => {
+    const requiredFields = this.getRequiredFieldsForCurrentType();
+    const validControls = requiredFields.filter(key => {
       const control = this.ordenForm.get(key);
-      return control && control.valid && control.value;
+      return control && control.valid && control.value !== null && control.value !== '';
     });
     
-    return Math.round((validControls.length / controls.length) * 100);
+    return Math.round((validControls.length / requiredFields.length) * 100);
+  }
+
+  private getRequiredFieldsForCurrentType(): string[] {
+    const commonRequired = ['clienteId', 'fechaIngreso', 'tipoDeOrden', 'estado'];
+    
+    if (this.tipoOrden === 'celular') {
+      return [...commonRequired, 'diagnosticoCelular'];
+    } else {
+      return [...commonRequired, 'diagnosticoPc'];
+    }
+  }
+
+  // Método para verificar si el formulario es válido
+  isFormValid(): boolean {
+    if (!this.ordenForm) return false;
+    
+    const requiredFields = this.getRequiredFieldsForCurrentType();
+    return requiredFields.every(field => {
+      const control = this.ordenForm.get(field);
+      return control && control.valid && control.value !== null && control.value !== '';
+    });
   }
 
   ngOnInit(): void {
@@ -134,10 +155,18 @@ export class AltaOrdenComponent implements OnInit {
     if (!diagCel || !diagPC) return;
 
     if (tipo === 'celular') {
+      // Limpiar campos de PC
+      this.clearPcFields();
+      
+      // Configurar validaciones para celular
       diagCel.setValidators([Validators.required]);
       diagPC.clearValidators();
       diagPC.setValue('');
     } else { // 'pc'
+      // Limpiar campos de celular
+      this.clearCelularFields();
+      
+      // Configurar validaciones para PC
       diagPC.setValidators([Validators.required]);
       diagCel.clearValidators();
       diagCel.setValue('');
@@ -145,6 +174,39 @@ export class AltaOrdenComponent implements OnInit {
 
     diagCel.updateValueAndValidity();
     diagPC.updateValueAndValidity();
+  }
+
+  private clearCelularFields(): void {
+    const celularFields = [
+      'nombreMarcaCelular', 'nombreModeloCelular', 'versionCelular',
+      'empresa', 'pin', 'patron', 'enciende', 'chip', 'tarjetaSD'
+    ];
+    
+    celularFields.forEach(field => {
+      const control = this.ordenForm.get(field);
+      if (control) {
+        if (field === 'enciende' || field === 'chip' || field === 'tarjetaSD') {
+          control.setValue(false);
+        } else if (field === 'pin') {
+          control.setValue('0');
+        } else {
+          control.setValue('');
+        }
+      }
+    });
+  }
+
+  private clearPcFields(): void {
+    const pcFields = [
+      'nombreMarcaPc', 'nombreModeloPC', 'versionPc'
+    ];
+    
+    pcFields.forEach(field => {
+      const control = this.ordenForm.get(field);
+      if (control) {
+        control.setValue('');
+      }
+    });
   }
 
   // Métodos usando FormHelper
@@ -166,9 +228,17 @@ export class AltaOrdenComponent implements OnInit {
   }
 
   onTipoOrdenChange(event: any) {
-    const val = event?.target?.value;
-    if (val) {
+    const val = event?.target?.value as 'celular' | 'pc';
+    if (val && val !== this.tipoOrden) {
+      this.tipoOrden = val;
       this.ordenForm.get('tipoDeOrden')?.setValue(val);
+      this.updateValidatorsForTipo(val);
+      
+      // Mostrar notificación de cambio
+      this.notificationService.showInfo(
+        `Campos cambiados a modo ${val.toUpperCase()}`,
+        'Tipo de Orden'
+      );
     }
   }
 

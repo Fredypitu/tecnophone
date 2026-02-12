@@ -58,16 +58,26 @@ export class ThemeService {
 
   private applyTheme(theme: 'light' | 'dark'): void {
     const root = document.documentElement;
-
-    if (theme === 'dark') {
-      root.setAttribute('data-bs-theme', 'dark');
-      root.setAttribute('data-theme', 'dark');
-      root.classList.add('dark');
-    } else {
-      root.setAttribute('data-bs-theme', 'light');
-      root.setAttribute('data-theme', 'light');
-      root.classList.remove('dark');
-    }
+    
+    // Usar requestAnimationFrame para evitar problemas de renderizado
+    requestAnimationFrame(() => {
+      if (theme === 'dark') {
+        root.setAttribute('data-bs-theme', 'dark');
+        root.setAttribute('data-theme', 'dark');
+        root.classList.add('dark');
+        document.body.classList.add('dark-mode');
+      } else {
+        root.setAttribute('data-bs-theme', 'light');
+        root.setAttribute('data-theme', 'light');
+        root.classList.remove('dark');
+        document.body.classList.remove('dark-mode');
+      }
+      
+      // Forzar repaint para evitar problemas de renderizado
+      root.style.display = 'none';
+      root.offsetHeight; // trigger reflow
+      root.style.display = '';
+    });
   }
 
   getCurrentTheme(): Theme {
