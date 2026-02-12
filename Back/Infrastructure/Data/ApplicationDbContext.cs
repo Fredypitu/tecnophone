@@ -31,11 +31,11 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
     // Configuración de fechas para PostgreSQL
     modelBuilder.Entity<OrdenDeReparacion>()
         .Property(o => o.FechaIngreso)
-        .HasColumnType("timestamp without time zone");
+        .HasColumnType("timestamp with time zone");
         
     modelBuilder.Entity<OrdenDeReparacion>()
         .Property(o => o.FechaEgreso)
-        .HasColumnType("timestamp without time zone");
+        .HasColumnType("timestamp with time zone");
 
     // Configuración de RefreshToken
     modelBuilder.Entity<RefreshToken>()
@@ -44,11 +44,11 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
         
     modelBuilder.Entity<RefreshToken>()
         .Property(rt => rt.CreatedAt)
-        .HasColumnType("timestamp without time zone");
+        .HasColumnType("timestamp with time zone");
         
     modelBuilder.Entity<RefreshToken>()
         .Property(rt => rt.ExpiryDate)
-        .HasColumnType("timestamp without time zone");
+        .HasColumnType("timestamp with time zone");
 
     // Configuración del discriminador para la herencia
     modelBuilder.Entity<OrdenDeReparacion>()

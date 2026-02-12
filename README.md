@@ -144,14 +144,6 @@ Ver más en **[INSTRUCCIONES_INICIO.md](INSTRUCCIONES_INICIO.md)**
 
 ---
 
-## 📝 Datos de Prueba
-
-El archivo `data-backup.json` contiene:
-- 29 clientes
-- 48 órdenes de reparación
-
----
-
 ## 🤝 Contribuir
 
 1. Fork el proyecto
