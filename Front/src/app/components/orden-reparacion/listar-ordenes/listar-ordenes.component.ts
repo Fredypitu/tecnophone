@@ -96,13 +96,14 @@ export class ListarOrdenesComponent implements OnInit {
       dialogRef.afterClosed().subscribe(async (result) => {
         if (result) {
           try {
-            // Si el estado cambió a "Reparado" (código 2) o "Entregado" (código 4) y no tiene fecha de egreso
-            if ((result.estado === 2 || result.estado === 4) && !result.fechaEgreso) {
-              result.fechaEgreso = new Date().toISOString().split('T')[0];
-              this.notificationService.showInfo(
-                'Se ha establecido automáticamente la fecha de egreso',
-                'Información'
-              );
+            // Asegurar que el estado sea un número
+            result.estado = Number(result.estado);
+            
+            // Formatear la fecha de egreso si existe
+            if (result.fechaEgreso) {
+              // Asegurar que la fecha esté en formato ISO
+              const fecha = new Date(result.fechaEgreso);
+              result.fechaEgreso = fecha.toISOString();
             }
             
             await this.loadingService.executeWithLoading(
@@ -249,31 +250,14 @@ export class ListarOrdenesComponent implements OnInit {
   }
   
   getPremiumStatusClass(estado: string): string {
-    const statusMap: { [key: string]: string } = {
-      'Pendiente': 'status-pending',
-      'En Proceso': 'status-in-progress',
-      'En Reparación': 'status-in-progress',
-      'Completado': 'status-completed',
-      'Arreglado': 'status-completed',
-      'Entregado': 'status-delivered',
-      'Cancelado': 'status-cancelled',
-      'Sin Solución': 'status-cancelled'
-    };
-    return statusMap[estado] || 'status-pending';
+    return APP_UTILS.getOrderStateClassByName(estado);
   }
   
   getStatusIcon(estado: string): string {
-    const iconMap: { [key: string]: string } = {
-      'Pendiente': 'fas fa-clock',
-      'En Proceso': 'fas fa-cog fa-spin',
-      'En Reparación': 'fas fa-tools',
-      'Completado': 'fas fa-check-circle',
-      'Arreglado': 'fas fa-check-circle',
-      'Entregado': 'fas fa-box',
-      'Cancelado': 'fas fa-times-circle',
-      'Sin Solución': 'fas fa-exclamation-triangle'
-    };
-    return iconMap[estado] || 'fas fa-question-circle';
+    const state = Object.values(APP_CONSTANTS.ORDER_STATES).find(
+      s => s.name.toLowerCase() === estado.toLowerCase()
+    );
+    return state?.icon || 'fas fa-question-circle';
   }
   
   getOrderTypeClass(tipo: number): string {

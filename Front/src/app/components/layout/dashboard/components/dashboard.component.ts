@@ -5,6 +5,7 @@ import { AuthService } from 'src/app/services/auth/auth.service';
 import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
 import { NotificationService } from 'src/app/services/notification/notification.service';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
+import { DataStateService } from 'src/app/services/data-state/data-state.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -23,6 +24,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private clienteService: ClienteService,
     private ordenService: OrdenReparacionService,
+    private dataStateService: DataStateService
   ) {}
   
   ngOnInit(): void {
@@ -34,7 +36,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
       })
     );
 
-    // Simular carga de estadísticas (puedes conectar con servicios reales)
+    // Suscribirse a cambios en las estadísticas (reactivo)
+    this.subscription.add(
+      this.dataStateService.stats$.subscribe(stats => {
+        this.totalClientes = stats.totalClientes;
+        this.totalOrdenes = stats.totalOrdenes;
+      })
+    );
+
+    // Cargar estadísticas (solo si no están en caché)
     this.loadDashboardStats();
   }
 
@@ -50,13 +60,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   private async loadDashboardStats(): Promise<void> {
+    // Si las estadísticas ya están cacheadas, no hacer nada
+    if (this.dataStateService.isStatsCached()) {
+      return;
+    }
+
     try {
-      // Cargar total de clientes
-      this.totalClientes = await this.clienteService.getTotalClientes();
+      // Cargar en paralelo sin bloquear la UI
+      const [totalClientes, totalOrdenes] = await Promise.all([
+        this.clienteService.getTotalClientes(),
+        this.ordenService.getTotalOrdenes()
+      ]);
       
-      // Aquí cargas el total de órdenes cuando tengas el servicio
-      this.totalOrdenes = await this.ordenService.getTotalOrdenes();
-      
+      // Las estadísticas ya se actualizaron automáticamente vía los servicios
+      // No es necesario hacer nada más aquí
     } catch (error) {
       console.error('Error al cargar estadísticas del dashboard', error);
     }

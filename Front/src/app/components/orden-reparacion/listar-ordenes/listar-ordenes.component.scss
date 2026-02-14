@@ -235,7 +235,7 @@
     padding: 0.875rem 3rem 0.875rem 2.8rem;
     border-radius: 12px;
     font-size: 0.95rem;
-    border: 2px solid #e9ecef;
+    border: 2px solid #58595a;
     transition: all 0.3s ease;
     
     &:focus {
@@ -350,7 +350,7 @@
       gap: 0.75rem;
       font-size: 1.25rem;
       font-weight: 700;
-      color: #495057;
+      color: #797f85;
       margin: 0;
       
       i {
@@ -475,29 +475,35 @@
     border-radius: 8px;
     font-size: 0.8rem;
     font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     
-    &.status-pending {
-      background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
-      color: #212529;
-    }
-    
-    &.status-in-progress {
+    // En reparación (id: 0) - Cyan
+    &.status-in-repair {
       background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
       color: white;
     }
     
-    &.status-completed {
+    // En espera de repuesto (id: 1) - Amarillo
+    &.status-waiting-parts {
+      background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+      color: #212529;
+    }
+    
+    // Arreglado (id: 2) - Verde
+    &.status-fixed {
       background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
       color: white;
     }
     
-    &.status-delivered {
-      background: linear-gradient(135deg, #6f42c1 0%, #59359a 100%);
+    // Sin solución (id: 3) - Rojo
+    &.status-no-solution {
+      background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
       color: white;
     }
     
-    &.status-cancelled {
-      background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    // Entregado (id: 4) - Púrpura
+    &.status-delivered {
+      background: linear-gradient(135deg, #6f42c1 0%, #59359a 100%);
       color: white;
     }
   }
@@ -546,7 +552,7 @@
       
       &.edit-btn {
         background: rgba(13, 110, 253, 0.1);
-        color: #0d6efd;
+        color: #0d89fd;
         
         &:hover {
           background: #0d6efd;
@@ -1031,11 +1037,11 @@
   
   .premium-table {
     thead {
-      background: linear-gradient(135deg, #263f6b 0%, #4a5568 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important; 
       
       th {
-        color: #e2e8f0;
-        border-bottom-color: #4a5568;
+        color: #94a3b8 !important;
+        border-bottom: 2px solid #334155 !important;
         
         .th-content i {
           color: #64ffda;

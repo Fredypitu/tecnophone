@@ -97,10 +97,10 @@
   
   .close-btn {
     position: absolute;
-    top: 1.2rem;
-    right: 1.2rem;
-    width: 36px;
-    height: 36px;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
     background: rgba(255, 255, 255, 0.15);
     border: none;
     border-radius: 10px;
@@ -110,8 +110,16 @@
     align-items: center;
     justify-content: center;
     transition: all 0.2s ease;
+    z-index: 2;
     
-    &:hover { background: rgba(255, 255, 255, 0.25); transform: rotate(90deg); }
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: rotate(90deg)
+    }
+    
+    i {
+      font-size: 1.1rem;
+    }
   }
 }
 
@@ -249,7 +257,7 @@
   input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: #f5576c;
+    accent-color: #64ffda;
   }
 
   .checkbox-label {
@@ -488,5 +496,12 @@
     padding: 0.75rem 1.25rem;
     font-size: 0.9rem;
     min-width: 120px;
+  }
+
+  .close-btn {
+  &:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+    }
   }
 }

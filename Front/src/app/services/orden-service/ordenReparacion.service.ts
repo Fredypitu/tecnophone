@@ -1,9 +1,11 @@
 import { OrdenReparacion } from 'src/app/models/ordenReparacion';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, tap, catchError, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
+import { CacheService } from '../cache/cache.service';
+import { DataStateService } from '../data-state/data-state.service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,15 +13,34 @@ import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
 export class OrdenReparacionService {
   private baseUrl: string;
   private myApiUrl: string;
+  private readonly CACHE_KEY_PREFIX = 'ordenes';
+  private readonly CACHE_DURATION = 5 * 60 * 1000; // 5 minutos
   
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient,
+    private cacheService: CacheService,
+    private dataStateService: DataStateService
+  ) {
     this.baseUrl = environment.endpoint;
     this.myApiUrl = APP_CONSTANTS.API_ENDPOINTS.ORDENES;
   }
 
     // Crear un nueva orden
   addOrdenReparacion(ordenReparacion: OrdenReparacion): Observable<OrdenReparacion> {
-      return this.http.post<OrdenReparacion>(this.baseUrl + this.myApiUrl, ordenReparacion)
+    // Optimistic update: incrementar contador antes de la respuesta
+    this.dataStateService.incrementOrdenes();
+    
+    return this.http.post<OrdenReparacion>(this.baseUrl + this.myApiUrl, ordenReparacion).pipe(
+      tap(() => {
+        // Invalidar caché de listados
+        this.cacheService.invalidatePattern(`${this.CACHE_KEY_PREFIX}_.*`);
+      }),
+      catchError(error => {
+        // Revertir optimistic update en caso de error
+        this.dataStateService.decrementOrdenes();
+        return throwError(() => error);
+      })
+    );
   }
 
   // Obtener un orden por ID
@@ -35,19 +56,26 @@ export class OrdenReparacionService {
   }
 
   // Actualizar un orden existente
-    updateOrdenReparacion(ordenReparacionId: number, ordenData: any, tipoDeOrden: 1 | 2): Observable<any> {
+  updateOrdenReparacion(ordenReparacionId: number, ordenData: any, tipoDeOrden: 1 | 2): Observable<any> {
     const endpointSuffix = tipoDeOrden === 1 ? 'celular' : 'pc';
     const updateUrl = `${this.baseUrl}${this.myApiUrl}/${endpointSuffix}/${ordenReparacionId}`;
+
+    // Formatear fechas correctamente
+    let fechaEgresoFormateada = null;
+    if (ordenData.fechaEgreso) {
+      const fecha = new Date(ordenData.fechaEgreso);
+      fechaEgresoFormateada = fecha.toISOString();
+    }
 
     const payload = {
       ordenDeReparacionId: ordenData.ordenDeReparacionId,
       clienteId: ordenData.clienteId,
-      fechaIngreso: ordenData.fechaIngreso,
-      fechaEgreso: ordenData.fechaEgreso,
+      fechaIngreso: new Date(ordenData.fechaIngreso).toISOString(),
+      fechaEgreso: fechaEgresoFormateada,
       estado: Number(ordenData.estado),
-      precio: ordenData.precio,
-      presupuesto: ordenData.presupuesto,
-      senia: ordenData.senia,
+      precio: ordenData.precio ? Number(ordenData.precio) : null,
+      presupuesto: ordenData.presupuesto ? Number(ordenData.presupuesto) : null,
+      senia: ordenData.senia ? Number(ordenData.senia) : null,
       detalleReparacion: ordenData.detalleReparacion,
       tipoDeOrden: tipoDeOrden,
 
@@ -57,9 +85,9 @@ export class OrdenReparacionService {
         nombreModeloCelular: ordenData.modeloCelular,
         versionCelular: ordenData.versionCelular,
         empresa: ordenData.empresa,
-        enciende: ordenData.enciende,
-        chip: ordenData.chip,
-        tarjetaSD: ordenData.tarjetaSD,
+        enciende: Boolean(ordenData.enciende),
+        chip: Boolean(ordenData.chip),
+        tarjetaSD: Boolean(ordenData.tarjetaSD),
         pin: ordenData.pin,
         patron: ordenData.patron,
         diagnosticoCelular: ordenData.diagnosticoCelular,
@@ -70,7 +98,15 @@ export class OrdenReparacionService {
         diagnosticoPc: ordenData.diagnosticoPc,
       })
     };
-    return this.http.put(updateUrl, payload);
+    
+    console.log('Payload enviado al backend:', payload);
+    return this.http.put(updateUrl, payload).pipe(
+      tap(() => {
+        // Invalidar caché específico y listados
+        this.cacheService.invalidate(`${this.CACHE_KEY_PREFIX}_${ordenReparacionId}`);
+        this.cacheService.invalidatePattern(`${this.CACHE_KEY_PREFIX}_.*`);
+      })
+    );
   }
 
   getOrdenesPaginados(
@@ -93,9 +129,29 @@ export class OrdenReparacionService {
   }
 
   async getTotalOrdenes(searchTerm: string = ''): Promise<number> {
+    const cacheKey = `${this.CACHE_KEY_PREFIX}_total_${searchTerm}`;
+    
+    // Intentar obtener del caché primero
+    if (this.cacheService.isValid(cacheKey)) {
+      const cached = this.cacheService.getValue<number>(cacheKey);
+      if (cached !== null) {
+        return cached;
+      }
+    }
+
     try {
       const response = await this.getOrdenesPaginados(1, 1, searchTerm).toPromise();
-      return response.totalRecords;
+      const total = response.totalRecords;
+      
+      // Guardar en caché
+      this.cacheService.set(cacheKey, total, this.CACHE_DURATION);
+      
+      // Actualizar estado global si no hay filtro de búsqueda
+      if (!searchTerm) {
+        this.dataStateService.updateStats({ totalOrdenes: total });
+      }
+      
+      return total;
     } catch (error) {
       console.error('Error al obtener total de órdenes', error);
       return 0;

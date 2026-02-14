@@ -50,13 +50,39 @@ export const APP_CONSTANTS = {
     MAX_YEAR: new Date().getFullYear() + 10
   },
 
-  // Estados de órdenes
+  // Estados de órdenes - ÚNICA FUENTE DE VERDAD
+  // Estos valores deben coincidir EXACTAMENTE con Back/Core/Enums/EstadoOrden.cs
   ORDER_STATES: {
-    PENDIENTE: 1,
-    EN_PROCESO: 2,
-    COMPLETADA: 3,
-    CANCELADA: 4,
-    ENTREGADA: 5
+    EN_REPARACION: {
+      id: 0,
+      name: 'En reparación',
+      cssClass: 'status-in-repair',
+      icon: 'fas fa-tools'
+    },
+    EN_ESPERA_DE_REPUESTO: {
+      id: 1,
+      name: 'En espera de repuesto',
+      cssClass: 'status-waiting-parts',
+      icon: 'fas fa-clock'
+    },
+    ARREGLADO: {
+      id: 2,
+      name: 'Arreglado',
+      cssClass: 'status-fixed',
+      icon: 'fas fa-check-circle'
+    },
+    SIN_SOLUCION: {
+      id: 3,
+      name: 'Sin solución',
+      cssClass: 'status-no-solution',
+      icon: 'fas fa-times-circle'
+    },
+    ENTREGADO: {
+      id: 4,
+      name: 'Entregado',
+      cssClass: 'status-delivered',
+      icon: 'fas fa-box'
+    }
   },
 
   // Tipos de orden
@@ -156,17 +182,54 @@ export const APP_UTILS = {
   },
 
   /**
-   * Obtiene el nombre del estado de una orden
+   * Obtiene el nombre del estado de una orden por su ID
    */
   getOrderStateName: (stateId: number): string => {
-    const states: { [key: number]: string } = {
-      1: 'Pendiente',
-      2: 'En Proceso',
-      3: 'Completada',
-      4: 'Cancelada',
-      5: 'Entregada'
-    };
-    return states[stateId] || 'Desconocido';
+    const state = Object.values(APP_CONSTANTS.ORDER_STATES).find(s => s.id === stateId);
+    return state?.name || 'Desconocido';
+  },
+
+  /**
+   * Obtiene la clase CSS del estado de una orden por su ID
+   */
+  getOrderStateClass: (stateId: number): string => {
+    const state = Object.values(APP_CONSTANTS.ORDER_STATES).find(s => s.id === stateId);
+    return state?.cssClass || 'status-unknown';
+  },
+
+  /**
+   * Obtiene la clase CSS del estado de una orden por su nombre
+   */
+  getOrderStateClassByName: (stateName: string): string => {
+    const state = Object.values(APP_CONSTANTS.ORDER_STATES).find(
+      s => s.name.toLowerCase() === stateName.toLowerCase()
+    );
+    return state?.cssClass || 'status-unknown';
+  },
+
+  /**
+   * Obtiene el icono del estado de una orden por su ID
+   */
+  getOrderStateIcon: (stateId: number): string => {
+    const state = Object.values(APP_CONSTANTS.ORDER_STATES).find(s => s.id === stateId);
+    return state?.icon || 'fas fa-question-circle';
+  },
+
+  /**
+   * Obtiene todos los estados disponibles como array
+   */
+  getAllOrderStates: (): Array<{id: number, name: string, cssClass: string, icon: string}> => {
+    return Object.values(APP_CONSTANTS.ORDER_STATES);
+  },
+
+  /**
+   * Obtiene los estados disponibles para alta de orden
+   */
+  getOrderStatesForCreate: (): Array<{id: number, name: string, cssClass: string, icon: string}> => {
+    return [
+      APP_CONSTANTS.ORDER_STATES.EN_REPARACION,
+      APP_CONSTANTS.ORDER_STATES.EN_ESPERA_DE_REPUESTO
+    ];
   },
 
   /**

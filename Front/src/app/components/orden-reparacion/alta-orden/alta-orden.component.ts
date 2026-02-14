@@ -2,14 +2,13 @@ import { OrdenReparacion } from 'src/app/models/ordenReparacion';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { EstadoOrden, EstadoOrdenAlta } from 'src/app/models/estadoOrden';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 import { OrdenPdfService } from 'src/app/services/orden-pdf.service';
 import { NotificationService } from 'src/app/services/notification/notification.service';
 import { LoadingService } from 'src/app/services/loading/loading.service';
 import { FormHelper } from 'src/app/helpers/form-helper';
 import { CustomValidators } from 'src/app/helpers/custom-validators';
-import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
+import { APP_CONSTANTS, APP_UTILS } from 'src/app/shared/constants/app-constants';
 
 @Component({
   selector: 'app-alta-orden',
@@ -20,31 +19,19 @@ export class AltaOrdenComponent implements OnInit {
   ordenForm: FormGroup;
   tipoOrden: 'celular' | 'pc' = 'celular';
   clientId: string | null = null;
-  estados = EstadoOrdenAlta;
-
-  private readonly ESTADO_ORDEN_MAP: Record<EstadoOrdenAlta, number> = {
-    [EstadoOrdenAlta.EnReparacion]: 0,
-    [EstadoOrdenAlta.EnEsperaDeRepuesto]: 1,
-  };
 
   private readonly TIPO_ORDEN_MAP: { celular: number; pc: number } = {
     'celular': 1,
     'pc': 2
   };
 
-  estadosOrdenLegibles = Object.values(EstadoOrdenAlta).map(estado => ({
-    valor: estado,
-    texto: this.estadoToText(estado),
-    codigo: this.ESTADO_ORDEN_MAP[estado]
+  // Usar la única fuente de verdad para los estados disponibles en alta
+  estadosOrdenLegibles = APP_UTILS.getOrderStatesForCreate().map(estado => ({
+    valor: estado.id,
+    texto: estado.name,
+    codigo: estado.id,
+    icon: estado.icon
   }));
-
-  private estadoToText(estado: EstadoOrdenAlta): string {
-    const textos = {
-      [EstadoOrdenAlta.EnReparacion]: 'En reparación',
-      [EstadoOrdenAlta.EnEsperaDeRepuesto]: 'Esperando repuestos'
-    };
-    return textos[estado];
-  }
 
   isSubmitting = false;
 
@@ -117,7 +104,7 @@ export class AltaOrdenComponent implements OnInit {
       clienteId: [this.clientId, [Validators.required]],
       fechaIngreso: [this.getCurrentDate(), [Validators.required]],
       tipoDeOrden: ['celular', [Validators.required]],
-      estado: [EstadoOrden.EnReparacion, [Validators.required]],
+      estado: [APP_CONSTANTS.ORDER_STATES.EN_REPARACION.id, [Validators.required]],
       precio: [null, [CustomValidators.priceValidator(0, 999999)]],
       presupuesto: [null, [CustomValidators.priceValidator(0, 999999)]],
       senia: [null, [CustomValidators.priceValidator(0, 999999)]],
@@ -252,7 +239,7 @@ export class AltaOrdenComponent implements OnInit {
     const ordenData = {
       ...formData,
       tipoDeOrden: this.TIPO_ORDEN_MAP[this.tipoOrden],
-      estado: this.ESTADO_ORDEN_MAP[formData.estado as EstadoOrdenAlta]
+      estado: Number(formData.estado) // El estado ya viene como número del formulario
     };
 
     await this.agregarOrdenReparacion(ordenData as OrdenReparacion);

@@ -290,7 +290,7 @@
           <div class="btn-ripple"></div>
         </button>
         
-        <button type="submit" class="btn-premium btn-primary-premium" (click)="onSave()" [disabled]="editForm.invalid">
+        <button type="submit" class="btn-premium btn-primary-premium" (click)="onSave()" [disabled]="!editForm || editForm.invalid">
           <div class="btn-content">
             <i class="fas fa-save"></i>
             <span>Guardar Cambios</span>

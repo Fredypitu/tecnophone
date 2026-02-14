@@ -215,7 +215,7 @@
   
   .search-wrapper {
     position: relative;
-      
+
     .search-icon {
       position: absolute;
       left: 1rem;
@@ -227,7 +227,7 @@
     }
     
     .search-input {
-    width: 100%;
+    width: calc(100% + 20px);
     padding: 0.875rem 3rem 0.875rem 2.8rem;
     border-radius: 12px;
     font-size: 0.95rem;
@@ -794,7 +794,7 @@
   
   .pagination-info {
     .pagination-text {
-      color: #6c757d;
+      color:  #adb5bd;
       font-size: 0.875rem;
       font-weight: 500;
     }
@@ -960,11 +960,11 @@
   
   .premium-table {
     thead {
-      background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important; 
       
       th {
-        color: #e2e8f0;
-        border-bottom-color: #4a5568;
+        color: #94a3b8 !important;
+        border-bottom: 2px solid #334155 !important;
         
         .th-content i {
           color: #64ffda;

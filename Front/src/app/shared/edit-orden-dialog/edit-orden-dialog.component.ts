@@ -5,7 +5,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 import { FormHelper } from 'src/app/helpers/form-helper';
 import { CustomValidators } from 'src/app/helpers/custom-validators';
-import { APP_CONSTANTS } from 'src/app/shared/constants/app-constants';
+import { APP_CONSTANTS, APP_UTILS } from 'src/app/shared/constants/app-constants';
 import { LoadingService } from 'src/app/services/loading/loading.service';
 
 @Component({
@@ -17,13 +17,13 @@ export class EditOrdenDialogComponent implements OnInit {
   editForm!: FormGroup;
   tipoOrden: 'celular' | 'pc' = 'celular';
   fechaIngreso: Date = new Date();
-  estadosOrdenLegibles = [
-    { codigo: 0, texto: 'En reparación' },
-    { codigo: 1, texto: 'Esperando repuestos' },
-    { codigo: 2, texto: 'Reparado' },
-    { codigo: 3, texto: 'Sin solución' },
-    { codigo: 4, texto: 'Entregado' }
-  ];
+  
+  // Usar la única fuente de verdad para los estados
+  estadosOrdenLegibles = APP_UTILS.getAllOrderStates().map(estado => ({
+    codigo: estado.id,
+    texto: estado.name,
+    icon: estado.icon
+  }));
 
   constructor(
     private ordenService: OrdenReparacionService,
@@ -59,10 +59,17 @@ export class EditOrdenDialogComponent implements OnInit {
   }
 
   initForm(orden: OrdenReparacion): void {
+    // Formatear la fecha de egreso si existe
+    let fechaEgresoFormateada = null;
+    if (orden.fechaEgreso) {
+      const fecha = new Date(orden.fechaEgreso);
+      fechaEgresoFormateada = fecha.toISOString().split('T')[0];
+    }
+
     this.editForm = this.fb.group({
       ordenDeReparacionId: [orden.ordenDeReparacionId],
       fechaIngreso: [orden.fechaIngreso, [Validators.required]],
-      fechaEgreso: [orden.fechaEgreso || null],
+      fechaEgreso: [fechaEgresoFormateada],
       precio: [orden.precio, [CustomValidators.priceValidator(0, 999999)]],
       estado: [orden.estado, [Validators.required]],
       presupuesto: [orden.presupuesto, [CustomValidators.priceValidator(0, 999999)]],
@@ -87,10 +94,14 @@ export class EditOrdenDialogComponent implements OnInit {
 
     // Escuchar cambios en el estado para actualizar automáticamente la fecha de egreso
     this.editForm.get('estado')?.valueChanges.subscribe(estadoValue => {
-      // Si el estado cambia a "Entregado" (4) y no hay fecha de egreso, establecerla automáticamente
-      if (estadoValue === 4 && !this.editForm.get('fechaEgreso')?.value) {
+      const estadoNumerico = Number(estadoValue);
+      const fechaEgresoActual = this.editForm.get('fechaEgreso')?.value;
+      
+      // Si el estado cambia a "Entregado" (APP_CONSTANTS.ORDER_STATES.ENTREGADO.id = 4) 
+      // y no hay fecha de egreso, establecerla automáticamente
+      if (estadoNumerico === APP_CONSTANTS.ORDER_STATES.ENTREGADO.id && !fechaEgresoActual) {
         const fechaActual = new Date().toISOString().split('T')[0];
-        this.editForm.patchValue({ fechaEgreso: fechaActual });
+        this.editForm.patchValue({ fechaEgreso: fechaActual }, { emitEvent: false });
       }
     });
   }
