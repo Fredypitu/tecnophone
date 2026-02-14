@@ -11,6 +11,29 @@ using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ===== DIAGNÓSTICO DE CONFIGURACIÓN =====
+Console.WriteLine("╔════════════════════════════════════════════════════════════════╗");
+Console.WriteLine("║           RAILWAY CONFIGURATION DIAGNOSTICS                    ║");
+Console.WriteLine("╚════════════════════════════════════════════════════════════════╝");
+Console.WriteLine();
+
+// Mostrar todas las variables de entorno relevantes
+Console.WriteLine("Environment Variables:");
+Console.WriteLine($"   ASPNETCORE_ENVIRONMENT: {Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ?? "[NOT SET]"}");
+Console.WriteLine($"   DatabaseProvider: {Environment.GetEnvironmentVariable("DatabaseProvider") ?? "[NOT SET]"}");
+Console.WriteLine($"   DATABASE_URL: {(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DATABASE_URL")) ? "[NOT SET]" : "***SET***")}");
+Console.WriteLine($"   ConnectionStrings__DefaultConnection: {(string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")) ? "[NOT SET]" : "***SET***")}");
+Console.WriteLine();
+
+// Mostrar configuración desde appsettings
+Console.WriteLine("Configuration from appsettings:");
+Console.WriteLine($"   DatabaseProvider: {builder.Configuration["DatabaseProvider"] ?? "[NOT SET]"}");
+Console.WriteLine($"   ConnectionStrings:DefaultConnection: {(string.IsNullOrEmpty(builder.Configuration["ConnectionStrings:DefaultConnection"]) ? "[NOT SET]" : "***SET***")}");
+Console.WriteLine();
+
+Console.WriteLine("════════════════════════════════════════════════════════════════");
+Console.WriteLine();
+
 // Add services to the container.
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 

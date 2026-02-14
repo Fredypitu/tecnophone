@@ -38,7 +38,7 @@ function Test-EnvVar {
 }
 
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Gray
-Write-Host "📋 VARIABLES DE ENTORNO REQUERIDAS" -ForegroundColor Cyan
+Write-Host "VARIABLES DE ENTORNO REQUERIDAS" -ForegroundColor Cyan
 Write-Host ""
 
 $allOk = $true
@@ -49,7 +49,7 @@ $allOk = (Test-EnvVar "DatabaseProvider" "PostgreSQL") -and $allOk
 
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Gray
-Write-Host "🗄️  CONEXIÓN A BASE DE DATOS" -ForegroundColor Cyan
+Write-Host "CONEXIÓN A BASE DE DATOS" -ForegroundColor Cyan
 Write-Host ""
 
 # Verificar connection string (una de las dos debe existir)
@@ -57,18 +57,18 @@ $hasConnectionString = Test-EnvVar "ConnectionStrings__DefaultConnection" "" $fa
 $hasDatabaseUrl = Test-EnvVar "DATABASE_URL" "" $false
 
 if (-not $hasConnectionString -and -not $hasDatabaseUrl) {
-    Write-Host "❌ ERROR: No hay connection string configurada" -ForegroundColor Red
+    Write-Host "ERROR: No hay connection string configurada" -ForegroundColor Red
     Write-Host "   Debes configurar una de estas variables:" -ForegroundColor Yellow
     Write-Host "   - DATABASE_URL (automática de Railway)" -ForegroundColor Gray
     Write-Host "   - ConnectionStrings__DefaultConnection (manual)" -ForegroundColor Gray
     $allOk = $false
 } else {
-    Write-Host "✅ Connection string encontrada" -ForegroundColor Green
+    Write-Host "Connection string encontrada" -ForegroundColor Green
 }
 
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Gray
-Write-Host "🔒 CONFIGURACIÓN DE CORS" -ForegroundColor Cyan
+Write-Host "CONFIGURACIÓN DE CORS" -ForegroundColor Cyan
 Write-Host ""
 
 $allOk = (Test-EnvVar "AllowedOrigins__0" "https://tecnophone-d871f.web.app") -and $allOk
@@ -76,7 +76,7 @@ $allOk = (Test-EnvVar "AllowedOrigins__1" "https://tecnophone-d871f.firebaseapp.
 
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Gray
-Write-Host "🔐 CONFIGURACIÓN DE JWT" -ForegroundColor Cyan
+Write-Host "CONFIGURACIÓN DE JWT" -ForegroundColor Cyan
 Write-Host ""
 
 $allOk = (Test-EnvVar "Jwt__Issuer" "https://securetoken.google.com/tecnophone-d871f") -and $allOk
@@ -85,11 +85,11 @@ $allOk = (Test-EnvVar "Jwt__SecretKey") -and $allOk
 
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Gray
-Write-Host "📊 RESUMEN" -ForegroundColor Cyan
+Write-Host "RESUMEN" -ForegroundColor Cyan
 Write-Host ""
 
 if ($allOk) {
-    Write-Host "🎉 ¡Todas las variables están configuradas correctamente!" -ForegroundColor Green
+    Write-Host "¡Todas las variables están configuradas correctamente!" -ForegroundColor Green
     Write-Host ""
     Write-Host "Próximos pasos:" -ForegroundColor Yellow
     Write-Host "1. Commit y push del código actualizado" -ForegroundColor White
@@ -97,14 +97,14 @@ if ($allOk) {
     Write-Host "3. Verifica los logs en Railway" -ForegroundColor White
     Write-Host "4. Prueba el health check" -ForegroundColor White
 } else {
-    Write-Host "⚠️  Hay problemas con la configuración" -ForegroundColor Yellow
+    Write-Host " Hay problemas con la configuración" -ForegroundColor Yellow
     Write-Host ""
     Write-Host "Acciones requeridas:" -ForegroundColor Yellow
     Write-Host "1. Ve a Railway Dashboard" -ForegroundColor White
     Write-Host "2. Selecciona tu proyecto" -ForegroundColor White
     Write-Host "3. Click en el servicio Backend" -ForegroundColor White
     Write-Host "4. Ve a la pestaña Variables" -ForegroundColor White
-    Write-Host "5. Configura las variables marcadas con ❌" -ForegroundColor White
+    Write-Host "5. Configura las variables marcadas con X" -ForegroundColor White
     Write-Host ""
     Write-Host "Ver guía completa en: RAILWAY_CONFIGURACION.md" -ForegroundColor Cyan
 }
@@ -112,7 +112,7 @@ if ($allOk) {
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Gray
 Write-Host ""
-Write-Host "💡 Nota: Este script verifica variables LOCALES" -ForegroundColor Yellow
-Write-Host "   Las variables de Railway se configuran en el dashboard" -ForegroundColor Yellow
-Write-Host "   Este script es solo para referencia" -ForegroundColor Yellow
+Write-Host "Nota: Este script verifica variables LOCALES" -ForegroundColor Yellow
+Write-Host "Las variables de Railway se configuran en el dashboard" -ForegroundColor Yellow
+Write-Host "Este script es solo para referencia" -ForegroundColor Yellow
 Write-Host ""
