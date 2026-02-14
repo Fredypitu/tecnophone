@@ -23,9 +23,6 @@ export class OrdenPdfService {
   imprimirOrden(orden: OrdenReparacion, opts?: PrintOptions): void {
     opts = opts || {};
 
-    // Detectar tema actual para adaptar colores
-    const isDarkMode = this.themeService.isDarkMode();
-    const themeColors = this.getThemeColors(isDarkMode);
 
     const formatearFecha = (fechaStr?: string | Date): string | null => {
       if (!fechaStr) return null;
@@ -186,16 +183,13 @@ Si el producto no fuera retirado dentro del plazo de 10 días a partir de la fec
     };
 
     if (opts.backgroundBase64) {
-      docDefinition.background = (currentPage: number, pageSize: any) => ({
+      docDefinition.background = () => ({
         image: 'bg',
         width: 590,
         height: 600,
         opacity: 0.2
       });
     }
-
-    // Aplicar colores del tema
-    this.applyThemeColors(docDefinition, themeColors);
 
     const nombreArchivo = `orden-n${orden.ordenDeReparacionId || orden.ordenDeReparacionId}.pdf`;
     const pdfDocGenerator = (pdfMake as any).createPdf(docDefinition);
@@ -212,33 +206,7 @@ Si el producto no fuera retirado dentro del plazo de 10 días a partir de la fec
     });
   }
 
-  private getThemeColors(isDarkMode: boolean) {
-    return {
-      background: isDarkMode ? '#1f2937' : '#ffffff',
-      text: isDarkMode ? '#f9fafb' : '#111827',
-      border: isDarkMode ? '#4b5563' : '#e5e7eb',
-      header: isDarkMode ? '#374151' : '#f3f4f6',
-      accent: isDarkMode ? '#3b82f6' : '#2563eb'
-    };
-  }
 
-  private applyThemeColors(docDefinition: any, colors: any): void {
-    // Aplicar colores del tema al documento
-    if (docDefinition.styles) {
-      docDefinition.styles.header = {
-        ...docDefinition.styles.header,
-        color: colors.text
-      };
-    }
-    
-    // Aplicar color de fondo si es modo oscuro
-    if (colors.background !== '#ffffff') {
-      docDefinition.pageMargins = [40, 40, 40, 40];
-      docDefinition.background = {
-        color: colors.background
-      };
-    }
-  }
 }
 
 

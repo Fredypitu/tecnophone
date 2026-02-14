@@ -66,6 +66,7 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
     
     .d-flex {
       width: 100%;
+      justify-content: center;
     }
 
     .logo {
@@ -76,6 +77,7 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       border: 2px solid rgba(255, 255, 255, 0.3);
       transition: all 0.3s ease;
+      margin-right: 1rem;
       
       &:hover {
         transform: scale(1.05);
@@ -279,21 +281,21 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1rem;
-  background-color: $sidebar-bg-light;
+  background: $sidebar-bg-light;
   color: $sidebar-text-light;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: $mobile-navbar-height;
-  z-index: 1100;
+  z-index: 9;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   border-bottom: 1px solid $border-color-light;
 
   .navbar-left {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
   .hamburger {
@@ -302,10 +304,10 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
     justify-content: space-between;
     width: 24px;
     height: 18px;
+    padding: 0;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0;
 
     span {
       display: block;
@@ -424,10 +426,11 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
   }
 
   .mobile-navbar {
-    background-color: $sidebar-bg-dark;
+    background: $sidebar-bg-dark;
     color: $sidebar-text-dark;
     border-bottom-color: $border-color-dark;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
 
     .brand {
       color: $sidebar-text-dark;

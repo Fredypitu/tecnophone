@@ -51,6 +51,9 @@
               Buscar cliente
             </label>
             <div class="search-wrapper">
+              <span class="search-icon">
+                <i class="fas fa-search"></i>
+              </span>
               <input
                 type="text"
                 id="searchTerm"
@@ -58,9 +61,15 @@
                 formControlName="searchTerm"
                 placeholder="DNI, nombre, apellido o email..."
               />
-              <div class="search-icon">
-                <i class="fas fa-search"></i>
-              </div>
+              <button 
+                type="button" 
+                class="search-clear-btn"
+                *ngIf="searchForm.get('searchTerm')?.value"
+                (click)="clearFilters()"
+                aria-label="Limpiar búsqueda"
+              >
+                <i class="fas fa-times"></i>
+              </button>
             </div>
           </div>
           
@@ -78,13 +87,6 @@
                 {{ size }}
               </option>
             </select>
-          </div>
-          
-          <div class="filter-actions">
-            <button type="button" class="filter-btn clear-btn" (click)="clearFilters()">
-              <i class="fas fa-times"></i>
-              Limpiar
-            </button>
           </div>
         </div>
       </form>
@@ -164,7 +166,7 @@
               <td>
                 <div class="dni-cell">
                   <i class="fas fa-id-card"></i>
-                  {{ formatDNI(cliente.dni) }}
+                  {{ cliente.dni }}
                 </div>
               </td>
               <td>
@@ -252,7 +254,7 @@
             <span class="client-id">#{{ cliente.clienteId }}</span>
             <span class="client-dni">
               <i class="fas fa-id-card"></i>
-              {{ formatDNI(cliente.dni) }}
+              {{ cliente.dni }}
             </span>
           </div>
         </div>

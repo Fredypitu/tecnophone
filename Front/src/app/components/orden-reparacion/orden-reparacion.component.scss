@@ -168,6 +168,10 @@
     align-items: center;
     gap: 1.5rem;
     
+    &.card-container {
+      padding-top: 1rem;
+    }
+
     @media (max-width: 768px) {
       flex-direction: column;
       text-align: center;

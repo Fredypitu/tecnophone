@@ -2,7 +2,7 @@ export const APP_CONSTANTS = {
   // Configuración de paginación
   PAGINATION: {
     DEFAULT_PAGE_SIZE: 10,
-    PAGE_SIZE_OPTIONS: [5, 10, 25, 50, 100],
+    PAGE_SIZE_OPTIONS: [10, 20, 50],
     MAX_PAGE_SIZE: 100
   },
 

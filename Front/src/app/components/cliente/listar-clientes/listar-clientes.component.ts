@@ -80,7 +80,6 @@ export class ListarClientesComponent implements OnInit, OnDestroy {
       this.cdr.markForCheck();
     } catch (error) {
       console.error('Error al cargar clientes', error);
-      // El ErrorInterceptor ya maneja la notificación de error
     }
   }
 
@@ -97,9 +96,9 @@ export class ListarClientesComponent implements OnInit, OnDestroy {
   }
 
   // Métodos de utilidad para el template
-  formatDNI(dni: string): string {
+/*   formatDNI(dni: string): string {
     return APP_UTILS.formatDNI(dni);
-  }
+  } */
 
   formatPhone(phone: string): string {
     return APP_UTILS.formatPhone(phone);

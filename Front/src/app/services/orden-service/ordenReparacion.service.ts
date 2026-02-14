@@ -91,4 +91,15 @@ export class OrdenReparacionService {
 
     return this.http.get(`${this.baseUrl+this.myApiUrl}/paginados`, { params });
   }
+
+  async getTotalOrdenes(searchTerm: string = ''): Promise<number> {
+    try {
+      const response = await this.getOrdenesPaginados(1, 1, searchTerm).toPromise();
+      return response.totalRecords;
+    } catch (error) {
+      console.error('Error al obtener total de órdenes', error);
+      return 0;
+    }
+  }
+
 }

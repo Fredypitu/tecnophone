@@ -67,4 +67,14 @@ export class ClienteService {
 
     return this.http.get(`${this.baseUrl + this.myApiUrl}/paginados`, { params });
   }
+
+  async getTotalClientes(searchTerm: string = ''): Promise<number> {
+    try {
+      const response = await this.getClientesPaginados(1, 1, searchTerm).toPromise();
+      return response.totalRecords;
+    } catch (error) {
+      console.error('Error al obtener total de clientes', error);
+      return 0;
+    }
+  }
 }

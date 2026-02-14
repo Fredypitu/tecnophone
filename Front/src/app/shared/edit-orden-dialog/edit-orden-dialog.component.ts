@@ -84,6 +84,15 @@ export class EditOrdenDialogComponent implements OnInit {
       modeloPC: [orden.nombreModeloPc, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
       versionPC: [orden.versionPc, [Validators.maxLength(APP_CONSTANTS.VALIDATION.NAME.MAX_LENGTH)]],
     });
+
+    // Escuchar cambios en el estado para actualizar automáticamente la fecha de egreso
+    this.editForm.get('estado')?.valueChanges.subscribe(estadoValue => {
+      // Si el estado cambia a "Entregado" (4) y no hay fecha de egreso, establecerla automáticamente
+      if (estadoValue === 4 && !this.editForm.get('fechaEgreso')?.value) {
+        const fechaActual = new Date().toISOString().split('T')[0];
+        this.editForm.patchValue({ fechaEgreso: fechaActual });
+      }
+    });
   }
 
   // Métodos usando FormHelper

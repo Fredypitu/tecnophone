@@ -25,7 +25,7 @@
           </div>
         </div>
 
-        <div class="stat-card">
+       <!--  <div class="stat-card">
           <div class="stat-icon active">
             <i class="fas fa-cog"></i>
           </div>
@@ -33,7 +33,7 @@
             <span class="stat-number">{{ getActiveOrders() }}</span>
             <span class="stat-label">Activas</span>
           </div>
-        </div>
+        </div> -->
       </div>
 
       <div class="header-actions">
@@ -59,24 +59,33 @@
         <div class="filters-grid">
           <div class="filter-group">
             <label class="filter-label">
-              <i class="fas fa-search"></i>
-              Buscar orden
+                <i class="fas fa-search"></i>
+                Buscar orden
             </label>
             <div class="search-wrapper">
+              <span class="search-icon">
+                <i class="fas fa-search"></i>
+              </span>
               <input
                 type="text"
                 id="searchTerm"
                 class="search-input"
                 formControlName="searchTerm"
-                placeholder="Número de orden, cliente..."
+                placeholder="Nº de orden"
               />
-              <div class="search-icon">
-                <i class="fas fa-search"></i>
-              </div>
+              <!-- Icono X que aparece solo cuando hay texto -->
+              <button 
+                type="button" 
+                class="search-clear-btn"
+                *ngIf="searchForm.get('searchTerm')?.value"
+                (click)="clearFilters()"
+                aria-label="Limpiar búsqueda"
+              >
+                <i class="fas fa-times"></i>
+              </button>
             </div>
-          </div>
-
-          <div class="filter-group">
+            </div>
+<!--      <div class="filter-group">
             <label class="filter-label">
               <i class="fas fa-filter"></i>
               Estado
@@ -88,8 +97,7 @@
               <option value="completado">Completado</option>
               <option value="entregado">Entregado</option>
             </select>
-          </div>
-
+          </div> -->
           <div class="filter-group">
             <label class="filter-label">
               <i class="fas fa-list"></i>
@@ -104,17 +112,6 @@
                 {{ size }}
               </option>
             </select>
-          </div>
-
-          <div class="filter-actions">
-            <button
-              type="button"
-              class="filter-btn clear-btn"
-              (click)="clearFilters()"
-            >
-              <i class="fas fa-times"></i>
-              Limpiar
-            </button>
           </div>
         </div>
       </form>

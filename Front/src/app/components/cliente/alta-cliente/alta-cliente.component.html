@@ -179,21 +179,20 @@
               </div>
 
               <!-- Dirección -->
-              <div class="form-group animate-slide-left" style="animation-delay: 0.5s">
+              <div class="form-group animate-slide-left" style="animation-delay: 0.5s; margin-top: 1rem">
                 <label for="direccion" class="premium-label">
                   <i class="fas fa-map-marker-alt"></i>
                   Dirección *
                 </label>
                 <div class="input-wrapper">
-                  <textarea 
+                  <input 
                     id="direccion" 
                     formControlName="direccion"
                     [class]="getPremiumFieldClasses('direccion')"
                     placeholder="Ingrese la dirección completa"
-                    rows="3"
-                    maxlength="200"
+                    maxlength="25"
                     (focus)="onFieldFocus('direccion')"
-                    (blur)="onFieldBlur('direccion')"></textarea>
+                    (blur)="onFieldBlur('direccion')">
                   <div class="input-border"></div>
                   <div class="success-icon" *ngIf="isFieldValid('direccion')">
                     <i class="fas fa-check"></i>

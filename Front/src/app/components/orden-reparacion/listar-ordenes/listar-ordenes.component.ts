@@ -216,12 +216,12 @@ export class ListarOrdenesComponent implements OnInit {
     return new Date(date).toLocaleDateString('es-ES');
   };
   
-  // === MÉTODOS PREMIUM ===
-  getActiveOrders(): number {
+  // === MÉTODOS PREMIUM  ===
+/*   getActiveOrders(): number {
     return this.ordenes.filter(orden => 
-      orden.estadoNombre !== 'Entregado' && orden.estadoNombre !== 'Cancelado'
+      orden.estadoNombre !== 'Entregado'
     ).length;
-  }
+  } */
   
   getDisplayRange(): { start: number; end: number } {
     const start = (this.pageNumber - 1) * this.pageSize + 1;

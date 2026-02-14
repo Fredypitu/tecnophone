@@ -2,7 +2,9 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/services/auth/auth.service';
+import { ClienteService } from 'src/app/services/cliente-service/cliente.service';
 import { NotificationService } from 'src/app/services/notification/notification.service';
+import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -18,7 +20,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   constructor(
     private authService: AuthService,
     private router: Router,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private clienteService: ClienteService,
+    private ordenService: OrdenReparacionService,
   ) {}
   
   ngOnInit(): void {
@@ -45,11 +49,17 @@ export class DashboardComponent implements OnInit, OnDestroy {
     });
   }
 
-  private loadDashboardStats(): void {
-    // Aquí puedes cargar estadísticas reales desde tus servicios
-    // Por ahora usamos valores simulados
-    this.totalClientes = 0; // Conectar con ClienteService
-    this.totalOrdenes = 0;  // Conectar con OrdenService
+  private async loadDashboardStats(): Promise<void> {
+    try {
+      // Cargar total de clientes
+      this.totalClientes = await this.clienteService.getTotalClientes();
+      
+      // Aquí cargas el total de órdenes cuando tengas el servicio
+      this.totalOrdenes = await this.ordenService.getTotalOrdenes();
+      
+    } catch (error) {
+      console.error('Error al cargar estadísticas del dashboard', error);
+    }
   }
 
   verReportes(): void {

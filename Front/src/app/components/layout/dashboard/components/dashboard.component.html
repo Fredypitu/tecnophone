@@ -30,12 +30,9 @@
           <h3>Gestión de Clientes</h3>
           <p>Administra la información de tus clientes y mantén un registro completo</p>
           <div class="card-stats">
-            <span class="stat-number">{{ totalClientes || 0 }}</span>
+            <span class="stat-number">{{ totalClientes }}</span>
             <span class="stat-label">Clientes registrados</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i class="fas fa-arrow-right"></i>
         </div>
       </div>
     </div>
@@ -49,12 +46,9 @@
           <h3>Órdenes de Reparación</h3>
           <p>Gestiona las reparaciones de dispositivos y el seguimiento de trabajos</p>
           <div class="card-stats">
-            <span class="stat-number">{{ totalOrdenes || 0 }}</span>
-            <span class="stat-label">Órdenes activas</span>
+            <span>{{ totalOrdenes }}</span>
+            <span>Ordenes registradas</span>
           </div>
-        </div>
-        <div class="card-arrow">
-          <i class="fas fa-arrow-right"></i>
         </div>
       </div>
     </div>
