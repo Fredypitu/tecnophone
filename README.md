@@ -86,8 +86,53 @@ docker-compose -f docker-compose.unified.yml restart
 - **[INICIO_RAPIDO.md](INICIO_RAPIDO.md)** - Inicio en 3 pasos
 - **[INSTRUCCIONES_INICIO.md](INSTRUCCIONES_INICIO.md)** - Guía completa con comandos y troubleshooting
 - **[CONFIGURACION_BD.md](CONFIGURACION_BD.md)** - Detalles de configuración de base de datos
+- **[DESPLIEGUE_COMPLETO.md](DESPLIEGUE_COMPLETO.md)** - 🚀 **Guía de despliegue a producción**
 - **[RESUMEN_LIMPIEZA.md](RESUMEN_LIMPIEZA.md)** - Archivos eliminados y creados
 - **[CORRECCION_FINAL.md](CORRECCION_FINAL.md)** - Corrección de nombres de BD
+
+---
+
+## 🌐 Despliegue a Producción
+
+### URLs de Producción
+- **Frontend:** https://tecnophone-d871f.web.app
+- **Backend:** [Configurar en Railway]
+- **Base de Datos:** PostgreSQL en Railway (1GB gratis)
+
+### Despliegue Rápido
+
+#### 1. Backend (Railway)
+```bash
+# Subir código a GitHub
+git push origin main
+
+# En Railway (https://railway.app):
+# 1. New Project → Deploy from GitHub
+# 2. Add PostgreSQL database
+# 3. Configurar variables de entorno
+# 4. Deploy automático
+```
+
+#### 2. Frontend (Firebase)
+```powershell
+# Actualizar URL del backend en environment.prod.ts
+# Ejecutar script de deploy
+.\deploy-frontend.ps1
+```
+
+#### 3. Verificar Despliegue
+```powershell
+.\check-deployment.ps1 -BackendUrl "https://tu-backend.railway.app"
+```
+
+### Scripts de Despliegue
+
+- **`deploy-frontend.ps1`** - Despliega frontend a Firebase
+- **`convert-connection-string.ps1`** - Convierte Railway URL a formato .NET
+- **`check-deployment.ps1`** - Verifica estado del despliegue
+
+### Guía Completa
+Ver **[DESPLIEGUE_COMPLETO.md](DESPLIEGUE_COMPLETO.md)** para instrucciones detalladas paso a paso.
 
 ---
 

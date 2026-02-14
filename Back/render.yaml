@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: tecnophone-backend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: DatabaseProvider
+        value: PostgreSQL
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: tecnophone-db
+          property: connectionString
+      - key: AllowedOrigins__0
+        value: https://tecnophone-d871f.web.app
+      - key: AllowedOrigins__1
+        value: https://tecnophone-d871f.firebaseapp.com
+      - key: Jwt__Issuer
+        value: https://securetoken.google.com/tecnophone-d871f
+      - key: Jwt__Audience
+        value: tecnophone-d871f
+      - key: Jwt__SecretKey
+        generateValue: true
+
+databases:
+  - name: tecnophone-db
+    databaseName: tecnophone
+    plan: free
+    user: tecnophone_user
