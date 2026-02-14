@@ -16,7 +16,7 @@ public static class DatabaseProviderExtensions
         var connectionString =
             Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
             ?? Environment.GetEnvironmentVariable("DATABASE_URL") // Railway usa DATABASE_URL
-            ?? configuration["ConnectionStrings:DefaultConnection"];
+            ?? configuration["ConnectionStrings:ConnectionStrings__DefaultConnection"];
 
         // Logs de diagnóstico
         Console.WriteLine("=== DATABASE CONFIGURATION ===");
