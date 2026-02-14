@@ -6,8 +6,17 @@ public static class DatabaseProviderExtensions
 {
     public static IServiceCollection AddDatabaseProvider(this IServiceCollection services, IConfiguration configuration)
     {
-        var databaseProvider = configuration.GetValue<string>("DatabaseProvider") ?? "SqlServer";
-        var connectionString = configuration.GetConnectionString("DefaultConnection");
+        var databaseProvider =
+            Environment.GetEnvironmentVariable("DatabaseProvider")
+            ?? configuration.GetValue<string>("DatabaseProvider")
+            ?? "SqlServer";
+
+        var connectionString =
+            Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+            ?? configuration["ConnectionStrings:DefaultConnection"];
+
+        Console.WriteLine("DatabaseProvider: " + databaseProvider);
+        Console.WriteLine("ConnectionString: " + connectionString);
 
         switch (databaseProvider.ToLower())
         {
@@ -15,7 +24,7 @@ public static class DatabaseProviderExtensions
                 services.AddDbContext<ApplicationDbContext>(options =>
                     options.UseNpgsql(connectionString));
                 break;
-            
+
             case "sqlserver":
             default:
                 services.AddDbContext<ApplicationDbContext>(options =>

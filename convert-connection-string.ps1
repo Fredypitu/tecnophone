@@ -1,6 +1,3 @@
-# Script para convertir Railway PostgreSQL URL a formato .NET
-# Uso: .\convert-connection-string.ps1 "postgresql://user:pass@host:port/db"
-
 param(
     [Parameter(Mandatory=$true)]
     [string]$RailwayUrl
@@ -9,46 +6,45 @@ param(
 Write-Host "Convirtiendo Connection String..." -ForegroundColor Cyan
 Write-Host ""
 
-if ($RailwayUrl -match 'postgresql://([^:]+):([^@]+)@([^:]+):(\d+)/(.+)') {
+$pattern = 'postgresql://([^:]+):([^@]+)@([^:]+):(\d+)/(.+)'
+
+if ($RailwayUrl -match $pattern) {
+
     $user = $matches[1]
     $pass = $matches[2]
-    $host = $matches[3]
+    $dbHost = $matches[3]
     $port = $matches[4]
-    $db = $matches[5]
-    
-    $dotnetFormat = "Host=$host;Port=$port;Database=$db;Username=$user;Password=$pass;SSL Mode=Require"
-    
+    $db   = $matches[5]
+
+    $dotnetFormat = "Host=$($dbHost);Port=$($port);Database=$($db);Username=$($user);Password=$($pass);SSL Mode=Require;Trust Server Certificate=true"
+
     Write-Host "Conversión exitosa!" -ForegroundColor Green
     Write-Host ""
     Write-Host "Connection String para .NET:" -ForegroundColor Yellow
     Write-Host $dotnetFormat -ForegroundColor White
     Write-Host ""
-    
-    # Copiar al portapapeles
+
     try {
         $dotnetFormat | Set-Clipboard
-        Write-Host "📎 ¡Copiado al portapapeles!" -ForegroundColor Green
-    } catch {
-        Write-Host "No se pudo copiar al portapapeles automáticamente" -ForegroundColor Yellow
+        Write-Host "Copiado al portapapeles!" -ForegroundColor Green
     }
-    
+    catch {
+        Write-Host "No se pudo copiar automáticamente." -ForegroundColor Yellow
+    }
+
     Write-Host ""
-    Write-Host "Componentes:" -ForegroundColor Cyan
-    Write-Host "   Host:     $host" -ForegroundColor White
-    Write-Host "   Port:     $port" -ForegroundColor White
-    Write-Host "   Database: $db" -ForegroundColor White
-    Write-Host "   Username: $user" -ForegroundColor White
-    Write-Host "   Password: $pass" -ForegroundColor White
+    Write-Host "Componentes detectados:" -ForegroundColor Cyan
+    Write-Host "Host:     $host"
+    Write-Host "Port:     $port"
+    Write-Host "Database: $db"
+    Write-Host "Username: $user"
+    Write-Host "Password: $pass"
+}
+else {
     Write-Host ""
-    
-} else {
-    Write-Host "Error: Formato de URL inválido" -ForegroundColor Red
+    Write-Host "Error: Formato inválido." -ForegroundColor Red
     Write-Host ""
-    Write-Host "Formato esperado:" -ForegroundColor Yellow
-    Write-Host "postgresql://usuario:contraseña@host:puerto/database" -ForegroundColor White
-    Write-Host ""
-    Write-Host "Ejemplo:" -ForegroundColor Yellow
-    Write-Host "postgresql://postgres:abc123@containers-us-west-123.railway.app:5432/railway" -ForegroundColor White
-    Write-Host ""
+    Write-Host "Formato esperado:"
+    Write-Host "postgresql://usuario:password@host:puerto/database"
     exit 1
 }
