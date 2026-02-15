@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  endpoint: "https://tecnophone.up.railway.app/",
+  endpoint: "https://tecnophone.up.railway.app",
   firebase : {
     apiKey: "AIzaSyDWJGQhvImrDAOjH0cJ2GDzDL0ZkIEtAQA",
     authDomain: "tecnophone-d871f.firebaseapp.com",
