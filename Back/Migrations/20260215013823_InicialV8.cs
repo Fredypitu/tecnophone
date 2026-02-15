@@ -5,7 +5,7 @@
 namespace Back.Migrations
 {
     /// <inheritdoc />
-    public partial class AjustesFinalesModelo : Migration
+    public partial class InicialV8 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
