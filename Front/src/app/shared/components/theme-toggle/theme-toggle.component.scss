@@ -1,0 +1,104 @@
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 2px solid #dee2e6;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #212529;
+  min-height: 44px;
+  min-width: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #0d6efd;
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+.theme-toggle-btn.dark-mode {
+  background: #212529;
+  border-color: #6c757d;
+  color: #f8f9fa;
+}
+
+.theme-toggle-btn.dark-mode .icon-container {
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+}
+
+.theme-toggle-btn.dark-mode .icon-container i {
+  color: #1a1d29;
+}
+
+.theme-toggle-btn.dark-mode:hover {
+  border-color: #ffd700;
+}
+
+.theme-toggle-btn.dark-mode:focus {
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
+}
+
+.icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.icon-container i {
+  font-size: 0.875rem;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.icon-container i.rotate {
+  transform: rotate(360deg);
+}
+
+.theme-text {
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .theme-text {
+    display: none;
+  }
+
+   .theme-toggle-btn { 
+    padding: 8px 8px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .theme-toggle-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .theme-toggle-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+  }
+}

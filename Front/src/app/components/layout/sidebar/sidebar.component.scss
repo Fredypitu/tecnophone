@@ -75,14 +75,8 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       object-fit: cover;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      border: 2px solid rgba(255, 255, 255, 0.3);
       transition: all 0.3s ease;
       margin-right: 1rem;
-      
-      &:hover {
-        transform: scale(1.05);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-      }
     }
 
     .brand {
@@ -298,6 +292,34 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
     gap: 1rem;
   }
 
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; // Espacio entre hora y toggle
+
+    .mobile-time {
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      
+      i {
+        font-size: 0.85rem;
+        color: #64ffda;
+      }
+
+      span {
+        font-weight: 600;
+      }
+
+      // Ocultar la hora en pantallas MUY pequeñas (opcional, por si no cabe)
+      @media (max-width: 360px) {
+        display: none; 
+      }
+    }
+  }
+
   .hamburger {
     display: flex;
     flex-direction: column;
@@ -363,10 +385,6 @@ $border-color-dark: rgba(255, 255, 255, 0.1);
 
       .brand {
         color: $sidebar-text-dark;
-        
-        &:hover {
-          color: $accent-color-dark;
-        }
       }
     }
 

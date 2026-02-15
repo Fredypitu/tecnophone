@@ -13,7 +13,7 @@ $footer-height: 60px;
   position: relative;
   flex-direction: column; // Cambiar a columna para mejor manejo del footer
   
-  @media (min-width: 769px) {
+  @media (min-width: 768px) {
     flex-direction: row; // En desktop mantener fila
   }
 }

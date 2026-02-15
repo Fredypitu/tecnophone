@@ -7,10 +7,14 @@ import { Router } from '@angular/router';
   styleUrls: ['./sidebar.component.scss']
 })
 
-export class SidebarComponent {
+export class SidebarComponent implements OnInit {
   sidebarOpen = false;
+  currentTime: string = '';
 
   constructor(private router: Router) {}
+  ngOnInit(): void {
+    this.startClock();
+  }
 
   toggleSidebar() {
     this.sidebarOpen = !this.sidebarOpen;
@@ -22,5 +26,19 @@ export class SidebarComponent {
 
   logOut() {
     this.router.navigate(['/login']);
+  }
+
+  private startClock() {
+    this.updateTime(); 
+    setInterval(() => {
+      this.updateTime();
+    }, 1000);
+  }
+
+  private updateTime() {
+    this.currentTime = new Date().toLocaleTimeString('es-ES', { 
+      hour: '2-digit', 
+      minute: '2-digit' 
+    });
   }
 }
