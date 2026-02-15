@@ -42,15 +42,12 @@
     z-index: 2;
     
     .logo-wrapper {
-      width: 200px;
-      height: 200px;
+
       margin: 0 auto 2rem;
-      background: rgba(255, 255, 255, 0.95);
       border-radius: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
       backdrop-filter: blur(10px);
       animation: pulse 3s infinite ease-in-out;
       
@@ -223,10 +220,12 @@
       
       .input-wrapper {
         position: relative;
-        
+        display: flex;
+        align-items: center;
+
         .form-input {
           width: 100%;
-          padding: 1rem 3rem 1rem 1rem;
+          padding: 1rem 3rem 1rem 1rem; 
           border: 2px solid #e9ecef;
           border-radius: 12px;
           font-size: 1rem;
@@ -249,12 +248,26 @@
           right: 1rem;
           top: 50%;
           transform: translateY(-50%);
-          color: #adb5bd;
-          pointer-events: none;
-          transition: color 0.3s ease;
+          
+
+          z-index: 10;                     
+          cursor: pointer;
+          pointer-events: auto;
+          user-select: none;
+          padding: 5px;
+          transition: all 0.2s ease;
           
           i {
-            font-size: 1rem;
+            font-size: 1.1rem;
+          }
+
+          &:hover {
+            color: #667eea;
+            transform: translateY(-50%) scale(1.1);
+          }
+          
+          &:active {
+            transform: translateY(-50%) scale(0.95);
           }
         }
         
@@ -438,11 +451,7 @@
   
   .login-logo-section {
     .logo-content {
-      .logo-wrapper {
-        background: rgba(30, 30, 30, 0.95);
-      }
-      
-      .logo-text {
+        .logo-text {
         .brand-title {
           color: #e2e8f0;
         }

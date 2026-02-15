@@ -14,6 +14,7 @@ import { FormHelper } from '../../helpers/form-helper';
 export class LoginComponent {
   loginForm: FormGroup;
   errorMessage: string = '';
+  isPasswordVisible: boolean = false;
 
   constructor(
     private fb: FormBuilder,
@@ -27,6 +28,10 @@ export class LoginComponent {
       password: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
+
+  togglePasswordVisibility(): void {
+  this.isPasswordVisible = !this.isPasswordVisible;
+}
 
   // Usar FormHelper para verificar errores
   hasError(controlName: string, errorName: string): boolean {
