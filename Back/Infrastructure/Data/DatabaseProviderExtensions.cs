@@ -13,10 +13,11 @@ public static class DatabaseProviderExtensions
             ?? "SqlServer";
 
         // Obtener connection string con prioridad a variables de entorno
+        // CORRECCIÓN 1: Usar GetConnectionString para leer correctamente del appsettings.json
         var connectionString =
             Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
             ?? Environment.GetEnvironmentVariable("DATABASE_URL") // Railway usa DATABASE_URL
-            ?? configuration["ConnectionStrings:ConnectionStrings__DefaultConnection"];
+            ?? configuration.GetConnectionString("DefaultConnection"); 
 
         // Logs de diagnóstico
         Console.WriteLine("=== DATABASE CONFIGURATION ===");
@@ -71,13 +72,18 @@ public static class DatabaseProviderExtensions
         try
         {
             var uri = new Uri(databaseUrl.Replace("postgres://", "postgresql://"));
-            var userInfo = uri.UserInfo.Split(':');
+            
+            // CORRECCIÓN 2: Limitar el split a 2 partes para no romper contraseñas con ':'
+            // y decodificar la contraseña por si tiene caracteres especiales (%20, etc)
+            var userInfo = uri.UserInfo.Split(new[] { ':' }, 2);
+            var username = userInfo[0];
+            var password = userInfo.Length > 1 ? System.Net.WebUtility.UrlDecode(userInfo[1]) : string.Empty;
             
             var connectionString = $"Host={uri.Host};" +
                                  $"Port={uri.Port};" +
                                  $"Database={uri.LocalPath.TrimStart('/')};" +
-                                 $"Username={userInfo[0]};" +
-                                 $"Password={userInfo[1]};" +
+                                 $"Username={username};" +
+                                 $"Password={password};" +
                                  $"SSL Mode=Require;" +
                                  $"Trust Server Certificate=true";
             
