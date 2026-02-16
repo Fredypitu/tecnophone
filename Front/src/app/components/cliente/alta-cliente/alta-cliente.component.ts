@@ -165,8 +165,8 @@ export class AltaClienteComponent implements OnInit {
   }
 
   onCancel(): void {
-    FormHelper.resetForm(this.clienteForm);
-    this.notificationService.showInfo('Formulario limpiado', 'Información');
+    this.clienteForm.reset();
+    this.router.navigate(['/dashboard']);
   }
   
   // === MÉTODOS PREMIUM ===

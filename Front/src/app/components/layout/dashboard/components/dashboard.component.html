@@ -23,38 +23,38 @@
   <section class="navigation-cards">
     <div class="nav-card clients-card" routerLink="/cliente">
       <div class="card-background">
-        <div class="card-icon">
-          <i class="fas fa-users"></i>
+        
+        <div class="icon-wrapper">
+          <div class="card-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <span class="stat-number">{{ totalClientes }}</span>
         </div>
+
         <div class="card-content">
           <h3>Gestión de Clientes</h3>
           <p>Administra la información de tus clientes y mantén un registro completo</p>
-          <div class="card-stats">
-            <span class="stat-number">{{ totalClientes }}</span>
-            <span class="stat-label">Clientes registrados</span>
           </div>
-        </div>
+
       </div>
     </div>
 
     <div class="nav-card orders-card" routerLink="/orden">
       <div class="card-background">
-        <div class="card-icon">
-          <i class="fas fa-tools"></i>
+        <div class="icon-wrapper">
+          <div class="card-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <span class="stat-number">{{ totalOrdenes }}</span>
         </div>
         <div class="card-content">
           <h3>Órdenes de Reparación</h3>
           <p>Gestiona las reparaciones de dispositivos y el seguimiento de trabajos</p>
-          <div class="card-stats">
-            <span>{{ totalOrdenes }}</span>
-            <span>Ordenes registradas</span>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Accesos Rápidos -->
   <section class="quick-actions">
     <h2 class="section-title">Accesos Rápidos</h2>
     <div class="quick-actions-grid">
