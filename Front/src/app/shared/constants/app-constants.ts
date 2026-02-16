@@ -161,14 +161,14 @@ export const APP_UTILS = {
   /**
    * Formatea un teléfono
    */
-  formatPhone: (phone: string): string => {
+/*   formatPhone: (phone: string): string => {
     if (!phone) return '';
     const cleanPhone = phone.replace(/\D/g, '');
     if (cleanPhone.length === 10) {
       return `(${cleanPhone.slice(0, 3)}) ${cleanPhone.slice(3, 6)}-${cleanPhone.slice(6)}`;
     }
     return phone;
-  },
+  }, */
 
   /**
    * Formatea un precio

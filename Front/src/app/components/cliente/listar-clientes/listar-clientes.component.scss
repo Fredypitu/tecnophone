@@ -71,6 +71,21 @@
     }
   }
   
+  .header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    
+    @media (max-width: 768px) {
+
+      flex-direction: row;
+      gap: 1rem;
+    }
+  }
+
   .header-stats {
     display: flex;
     gap: 1rem;

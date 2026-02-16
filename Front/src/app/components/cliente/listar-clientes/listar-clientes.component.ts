@@ -33,6 +33,7 @@ export class ListarClientesComponent implements OnInit, OnDestroy {
   totalRecords = 0;
   totalPages = 0;
   pageSizeOptions = APP_CONSTANTS.PAGINATION.PAGE_SIZE_OPTIONS;
+  isSearching = false;
 
   constructor(
     private clienteService: ClienteService,
@@ -51,48 +52,63 @@ export class ListarClientesComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.obtenerClientes();
 
-    // Escuchar cambios en el campo de búsqueda
-    this.searchForm
-      .get('searchTerm')
-      ?.valueChanges.pipe(
-        debounceTime(400),
-        distinctUntilChanged()
-      )
-      .subscribe(() => {
-        this.pageNumber = 1;
-        this.obtenerClientes();
-      });
+    this.obtenerClientes(true); 
+
+        this.searchForm
+          .get('searchTerm')
+          ?.valueChanges.pipe(
+            debounceTime(400),
+            distinctUntilChanged()
+          )
+          .subscribe(() => {
+            this.pageNumber = 1;
+            this.obtenerClientes(false); 
+          });
   }
 
-  async obtenerClientes(): Promise<void> {
-    try {
-      const searchTerm = this.searchForm.get('searchTerm')?.value?.trim() || '';
-
-      const response = await this.loadingService.executeWithLoading(
-        this.clienteService
+  async obtenerClientes(useGlobalLoading: boolean = true): Promise<void> {
+      try {
+        const searchTerm = this.searchForm.get('searchTerm')?.value?.trim() || '';
+        
+        const requestPromise = this.clienteService
           .getClientesPaginados(this.pageNumber, this.pageSize, searchTerm)
-          .toPromise()
-      );
+          .toPromise();
 
-      this.clientes = response.data;
-      this.totalRecords = response.totalRecords;
-      this.totalPages = response.totalPages;
-      this.cdr.markForCheck();
-    } catch (error) {
-      console.error('Error al cargar clientes', error);
+        let response;
+
+        if (useGlobalLoading) {
+          response = await this.loadingService.executeWithLoading(requestPromise);
+        } else {
+          this.isSearching = true;
+          this.cdr.markForCheck();
+          try {
+            response = await requestPromise;
+          } finally {
+            this.isSearching = false;
+            this.cdr.markForCheck();
+          }
+        }
+
+        this.clientes = response.data;
+        this.totalRecords = response.totalRecords;
+        this.totalPages = response.totalPages;
+        this.cdr.markForCheck();
+      } catch (error) {
+        console.error('Error al cargar clientes', error);
+        this.isSearching = false;
+      }
     }
-  }
 
   cambiarPagina(page: number): void {
     this.pageNumber = page;
-    this.obtenerClientes();
+    this.obtenerClientes(true);
   }
 
   cambiarTamanoPagina(event: any): void {
     const newSize = +(event.target as HTMLSelectElement).value;
     this.pageSize = newSize;
-    this.pageNumber = 1; // Resetear a la primera página
-    this.obtenerClientes();
+    this.pageNumber = 1; 
+    this.obtenerClientes(true); 
   }
 
   // Métodos de utilidad para el template
@@ -100,9 +116,9 @@ export class ListarClientesComponent implements OnInit, OnDestroy {
     return APP_UTILS.formatDNI(dni);
   } */
 
-  formatPhone(phone: string): string {
+/*   formatPhone(phone: string): string {
     return APP_UTILS.formatPhone(phone);
-  }
+  } */
 
   // Método para trackBy en *ngFor (mejora performance)
   trackByClienteId(_index: number, cliente: Cliente): number {
@@ -252,11 +268,9 @@ export class ListarClientesComponent implements OnInit, OnDestroy {
   }
 
   clearFilters(): void {
-    this.searchForm.patchValue({
-      searchTerm: '',
-    });
+    this.searchForm.patchValue({ searchTerm: '' });
     this.pageNumber = 1;
-    this.obtenerClientes();
+    this.obtenerClientes(true);
   }
 
   ngOnDestroy(): void {

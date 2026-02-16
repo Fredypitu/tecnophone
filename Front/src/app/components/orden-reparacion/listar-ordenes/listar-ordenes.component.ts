@@ -1,7 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { OrdenReparacionService } from 'src/app/services/orden-service/ordenReparacion.service';
 import { OrdenReparacion } from 'src/app/models/ordenReparacion';
-// import { EditOrdenDialogComponent } from 'src/app/shared/edit-orden-dialog/edit-orden-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -26,6 +25,7 @@ export class ListarOrdenesComponent implements OnInit {
   totalRecords = 0;
   totalPages = 0;
   pageSizeOptions = APP_CONSTANTS.PAGINATION.PAGE_SIZE_OPTIONS;
+  isSearching = false;
 
   constructor(
     private ordenService: OrdenReparacionService,
@@ -42,36 +42,48 @@ export class ListarOrdenesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.obtenerOrdenes();
+    this.obtenerOrdenes(true);
     
-    // Escuchar cambios en el campo de búsqueda
     this.searchForm
       .get('searchTerm')
       ?.valueChanges.pipe(debounceTime(300), distinctUntilChanged())
       .subscribe(() => {
         this.pageNumber = 1;
-        this.obtenerOrdenes();
+        this.obtenerOrdenes(false);
       });
     
-    // Escuchar cambios en el filtro de estado
     this.searchForm
       .get('estadoFilter')
       ?.valueChanges.pipe(distinctUntilChanged())
       .subscribe(() => {
         this.pageNumber = 1;
-        this.obtenerOrdenes();
+        this.obtenerOrdenes(true); 
       });
   }
 
-  async obtenerOrdenes(): Promise<void> {
+  async obtenerOrdenes(useGlobalLoading: boolean = true): Promise<void> {
     try {
       const searchTerm = this.searchForm.get('searchTerm')?.value?.trim() || '';
+      
+      // Preparamos la petición
+      const requestPromise = this.ordenService
+        .getOrdenesPaginados(this.pageNumber, this.pageSize, searchTerm)
+        .toPromise();
 
-      const response = await this.loadingService.executeWithLoading(
-        this.ordenService
-          .getOrdenesPaginados(this.pageNumber, this.pageSize, searchTerm)
-          .toPromise()
-      );
+      let response;
+
+      if (useGlobalLoading) {
+        response = await this.loadingService.executeWithLoading(requestPromise);
+      } else {
+        this.isSearching = true;
+        this.cdr.markForCheck();
+        try {
+          response = await requestPromise;
+        } finally {
+          this.isSearching = false;
+          this.cdr.markForCheck();
+        }
+      }
 
       this.ordenes = response.data;
       this.totalRecords = response.totalRecords;
@@ -79,12 +91,11 @@ export class ListarOrdenesComponent implements OnInit {
       this.cdr.markForCheck();
     } catch (error) {
       console.error('Error al cargar órdenes', error);
-      // El ErrorInterceptor ya maneja la notificación de error
+      this.isSearching = false;
     }
   }
 
   openEditDialog(orden: OrdenReparacion): void {
-    // Importar el componente de edición
     import('src/app/shared/edit-orden-dialog/edit-orden-dialog.component').then(({ EditOrdenDialogComponent }) => {
       const dialogRef = this.dialog.open(EditOrdenDialogComponent, {
         data: { orden },
@@ -96,12 +107,9 @@ export class ListarOrdenesComponent implements OnInit {
       dialogRef.afterClosed().subscribe(async (result) => {
         if (result) {
           try {
-            // Asegurar que el estado sea un número
             result.estado = Number(result.estado);
             
-            // Formatear la fecha de egreso si existe
             if (result.fechaEgreso) {
-              // Asegurar que la fecha esté en formato ISO
               const fecha = new Date(result.fechaEgreso);
               result.fechaEgreso = fecha.toISOString();
             }
@@ -120,7 +128,6 @@ export class ListarOrdenesComponent implements OnInit {
             this.obtenerOrdenes();
           } catch (error) {
             console.error('Error al actualizar la orden:', error);
-            // El ErrorInterceptor ya maneja la notificación
           }
         }
       });
@@ -129,17 +136,16 @@ export class ListarOrdenesComponent implements OnInit {
 
   cambiarPagina(page: number): void {
     this.pageNumber = page;
-    this.obtenerOrdenes();
+    this.obtenerOrdenes(true);
   }
 
   cambiarTamanoPagina(event: any): void {
     const newSize = +(event.target as HTMLSelectElement).value;
     this.pageSize = newSize;
-    this.pageNumber = 1; // Resetear a la primera página
-    this.obtenerOrdenes();
+    this.pageNumber = 1;
+    this.obtenerOrdenes(true);
   }
 
-  // Método para trackBy en *ngFor (mejora performance)
   trackByOrdenId(_index: number, orden: OrdenReparacion): number {
     return orden.ordenDeReparacionId;
   }
@@ -170,30 +176,24 @@ export class ListarOrdenesComponent implements OnInit {
     return clases[estadoNombre] ?? '';
   }
 
-  // Método para refrescar la lista
-  refrescarLista(): void {
+/*   refrescarLista(): void {
     this.pageNumber = 1;
     this.searchForm.get('searchTerm')?.setValue('');
     this.obtenerOrdenes();
     this.notificationService.showInfo('Lista actualizada', 'Información');
-  }
+  } */
 
-  // Método para calcular el máximo de registros mostrados
   getMaxRecords(): number {
     return Math.min(this.pageNumber * this.pageSize, this.totalRecords);
   }
 
-
-
-  // Virtual scrolling configuration
   readonly VIRTUAL_SCROLL_THRESHOLD = 50;
-  readonly ITEM_HEIGHT = 80; // Altura estimada de cada fila (más alta por más contenido)
+  readonly ITEM_HEIGHT = 80;
 
   get useVirtualScrolling(): boolean {
     return this.ordenes.length > this.VIRTUAL_SCROLL_THRESHOLD;
   }
 
-  // Performance optimizations
   private _paginationCache = new Map<string, any>();
 
   getPaginationInfo(): { start: number; end: number; total: number } {
@@ -211,7 +211,6 @@ export class ListarOrdenesComponent implements OnInit {
     return result;
   }
 
-  // Optimized date formatting
   readonly formatDate = (date: string): string => {
     if (!date) return '-';
     return new Date(date).toLocaleDateString('es-ES');
@@ -274,11 +273,10 @@ export class ListarOrdenesComponent implements OnInit {
       estadoFilter: ''
     });
     this.pageNumber = 1;
-    this.obtenerOrdenes();
+    this.obtenerOrdenes(true);
   }
   
   viewOrderDetails(orden: OrdenReparacion): void {
-    // TODO: Implementar vista de detalles
     this.notificationService.showInfo(
       `Detalles de la orden #${orden.ordenDeReparacionId}`,
       'Información'
@@ -287,7 +285,6 @@ export class ListarOrdenesComponent implements OnInit {
   }
   
   printOrder(orden: OrdenReparacion): void {
-    // TODO: Implementar impresión
     this.notificationService.showInfo(
       `Imprimiendo orden #${orden.ordenDeReparacionId}`,
       'Información'

@@ -14,33 +14,25 @@
         </div>
       </div>
 
-      <div class="header-stats">
-        <div class="stat-card">
-          <div class="stat-icon">
-            <i class="fas fa-clipboard-list"></i>
-          </div>
-          <div class="stat-info">
-            <span class="stat-number">{{ totalRecords }}</span>
-            <span class="stat-label">Total</span>
+      <div class="header-controls">        
+        <div class="header-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">{{ totalRecords }}</span>
+              <span class="stat-label">Total</span>
+            </div>
           </div>
         </div>
-
-       <!--  <div class="stat-card">
-          <div class="stat-icon active">
-            <i class="fas fa-cog"></i>
-          </div>
-          <div class="stat-info">
-            <span class="stat-number">{{ getActiveOrders() }}</span>
-            <span class="stat-label">Activas</span>
-          </div>
-        </div> -->
-      </div>
-
-      <div class="header-actions">
-        <a routerLink="/orden/alta-orden" class="btn-action primary-btn">
-          <i class="fas fa-plus"></i>
-          <span>Nueva Orden</span>
-        </a>
+  
+        <div class="header-actions">
+          <a routerLink="/orden/alta-orden" class="btn-action primary-btn">
+            <i class="fas fa-plus"></i>
+            <span>Nueva Orden</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -56,9 +48,15 @@
                 Buscar orden
             </label>
             <div class="search-wrapper">
+              
               <span class="search-icon">
-                <i class="fas fa-search"></i>
+                <i class="fas fa-circle-notch fa-spin" *ngIf="isSearching; else searchIcon"></i>
+                
+                <ng-template #searchIcon>
+                  <i class="fas fa-search"></i>
+                </ng-template>
               </span>
+
               <input
                 type="text"
                 id="searchTerm"
@@ -66,11 +64,11 @@
                 formControlName="searchTerm"
                 placeholder="Nº de orden"
               />
-              <!-- Icono X que aparece solo cuando hay texto -->
+
               <button 
                 type="button" 
                 class="search-clear-btn"
-                *ngIf="searchForm.get('searchTerm')?.value"
+                *ngIf="searchForm.get('searchTerm')?.value && !isSearching"
                 (click)="clearFilters()"
                 aria-label="Limpiar búsqueda"
               >

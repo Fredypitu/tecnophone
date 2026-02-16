@@ -12,26 +12,29 @@
         </div>
       </div>
       
-      <div class="header-stats">
-        <div class="stat-card">
-          <div class="stat-icon">
-            <i class="fas fa-user-friends"></i>
-          </div>
-          <div class="stat-info">
-            <span class="stat-number">{{ totalRecords }}</span>
-            <span class="stat-label">Total</span>
+      <div class="header-controls">
+        
+        <div class="header-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-user-friends"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number">{{ totalRecords }}</span>
+              <span class="stat-label">Total</span>
+            </div>
           </div>
         </div>
-      </div>
-      
-      <div class="header-actions">
-        <a routerLink="/cliente/alta-cliente" class="btn-action primary-btn">
-          <i class="fas fa-plus"></i>
-          <span>Nuevo Cliente</span>
-        </a>
+        
+        <div class="header-actions">
+          <a routerLink="/cliente/alta-cliente" class="btn-action primary-btn">
+            <i class="fas fa-plus"></i>
+            <span>Nuevo Cliente</span>
+          </a>
+        </div>
+
       </div>
     </div>
-  </div>
 
   <!-- Filtros Premium -->
   <div class="filters-section animate-slide-up" style="animation-delay: 0.1s">
@@ -44,9 +47,15 @@
               Buscar cliente
             </label>
             <div class="search-wrapper">
+              
               <span class="search-icon">
-                <i class="fas fa-search"></i>
+                <i class="fas fa-circle-notch fa-spin" *ngIf="isSearching; else searchIcon"></i>
+                
+                <ng-template #searchIcon>
+                  <i class="fas fa-search"></i>
+                </ng-template>
               </span>
+
               <input
                 type="text"
                 id="searchTerm"
@@ -54,10 +63,11 @@
                 formControlName="searchTerm"
                 placeholder="DNI, nombre, apellido o email..."
               />
+
               <button 
                 type="button" 
                 class="search-clear-btn"
-                *ngIf="searchForm.get('searchTerm')?.value"
+                *ngIf="searchForm.get('searchTerm')?.value && !isSearching" 
                 (click)="clearFilters()"
                 aria-label="Limpiar búsqueda"
               >
@@ -179,7 +189,7 @@
                 <div class="phone-cell">
                   <a [href]="'tel:' + cliente.telefono" class="phone-link">
                     <i class="fas fa-phone"></i>
-                    {{ formatPhone(cliente.telefono) }}
+                    {{ cliente.telefono }}
                   </a>
                 </div>
               </td>
@@ -272,7 +282,7 @@
               <i class="fas fa-phone"></i>
               <span class="detail-label">Teléfono:</span>
               <a [href]="'tel:' + cliente.telefono" class="detail-value phone">
-                {{ formatPhone(cliente.telefono) }}
+                {{ cliente.telefono }}
               </a>
             </div>
             
